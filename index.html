@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuperApp Nous • Autogestão Comercial, Econômica e Social | Nous Studios</title>
+  <meta name="description" content="SuperApp Nous: software livre e open source em Flutter para autogestão comercial, mensageria soberana, rede social, serviços públicos e economia coletiva sem Big Techs." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://www.nousstudios.com.br/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="SuperApp Nous • Nous Studios" />
+  <meta property="og:description" content="Software universal, descentralizado e de código aberto para autogestão comercial, econômica e social." />
+  <meta property="og:url" content="https://www.nousstudios.com.br/" />
+  <meta property="og:image" content="https://www.nousstudios.com.br/assets/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Nous Studios",
+        "url": "https://www.nousstudios.com.br",
+        "logo": "https://www.nousstudios.com.br/assets/logo.png",
+        "sameAs": [
+          "https://github.com/NousStudios/nous",
+          "https://linktr.ee/nous72"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SuperApp Nous",
+        "operatingSystem": "Windows, Android, Linux",
+        "applicationCategory": "BusinessApplication",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "downloadUrl": "https://github.com/NousStudios/nous/releases/latest"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#topo">
+        <img src="assets/logo.png" alt="Logo Nous Studios" width="34" height="34" />
+        <span>Nous Studios</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#download" data-i18n="navDownload">Download</a>
+        <a href="#modulos" data-i18n="navModules">Módulos &amp; Co-criação</a>
+        <a href="#audiovisual" data-i18n="navMedia">Audiovisual</a>
+        <a href="#ecossistema" data-i18n="navEcosystem">Ecossistema</a>
+        <a href="#governanca" data-i18n="navGovernance">Governança</a>
+      </nav>
+      <button id="langBtn" class="lang-btn" type="button" aria-label="Alternar idioma">EN</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <img class="hero-logo" src="assets/logo.png" alt="Logo SuperApp Nous" width="88" height="88" />
+        <div class="pill" data-i18n="pill">Software Livre • Autogestão • Flutter • Local-First</div>
+        <h1 data-i18n="heroTitle">SuperApp Nous: Autogestão Comercial, Econômica e Social</h1>
+        <p data-i18n="heroSub">Construído coletivamente em Flutter para libertar trabalhadores da dependência, da opacidade e da exploração — sem patrão, sem dono único e sem Big Techs.</p>
+        <div class="hero-ctas">
+          <a class="btn-outline btn-primary" href="#download" data-i18n="ctaDownload">Baixar SuperApp Nous</a>
+          <a class="btn-outline" href="https://github.com/NousStudios/nous" target="_blank" rel="noopener noreferrer" data-i18n="ctaGithub">Co-criar no GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="dlTitle">Central de Download Direto</h2>
+          <p data-i18n="dlSub">Conectada automaticamente à última release oficial publicada em NousStudios/nous.</p>
+        </div>
+        <div id="releaseMeta" class="release-meta" data-i18n="dlLoading">Carregando última versão do GitHub...</div>
+        <div class="download-actions">
+          <a id="btnExe" class="btn-outline btn-primary" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlWin">Baixar Instalador Windows (.exe)</a>
+          <a id="btnApk" class="btn-outline btn-primary" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlApk">Baixar APK Android (.apk)</a>
+          <a id="btnZip" class="btn-outline" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="dlZip">Baixar Pacote Portátil (.zip)</a>
+          <a class="btn-outline" href="https://github.com/NousStudios/nous/releases" target="_blank" rel="noopener noreferrer" data-i18n="dlAll">Ver todas as releases no GitHub</a>
+        </div>
+        <pre id="releaseNotes" class="changelog-box"></pre>
+      </div>
+    </section>
+
+    <section id="modulos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="modTitle">Módulos &amp; Co-criação Aberta</h2>
+          <p data-i18n="modSub">O utilizador não é um consumidor passivo: cada módulo evolui em conjunto com a comunidade.</p>
+        </div>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="card-tag" data-i18n="m1Tag">Comércio &amp; Serviços</span>
+            <h3 data-i18n="m1Title">PDV Completo &amp; Catálogo Web</h3>
+            <p data-i18n="m1Desc">Vendas, estoque, caixa, comandas térmicas, fiado e Catálogo Web em 1 clique para clientes via WhatsApp — com transparência financeira radical para toda a equipe.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag" data-i18n="m2Tag">Comunicação</span>
+            <h3 data-i18n="m2Title">Mensageria Soberana &amp; WebRTC</h3>
+            <p data-i18n="m2Desc">Chat direto criptografado, grupos, áudios, arquivos e chamadas de voz/vídeo na rede local ou via túnel, sem servidores corporativos intermediários.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag" data-i18n="m3Tag">Território &amp; Logística</span>
+            <h3 data-i18n="m3Title">Busca Regional, Mapa &amp; Fretes</h3>
+            <p data-i18n="m3Desc">Encontre lojas, serviços e fretes reais ao redor sem algoritmos pagos. Exposição justa e direta entre quem produz e quem precisa.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag" data-i18n="m4Tag">Sociedade Autogerida</span>
+            <h3 data-i18n="m4Title">Ágora, Educação &amp; Saúde</h3>
+            <p data-i18n="m4Desc">Deliberação coletiva em tempo real, cursos autogeridos e serviços públicos com Trindade Dialética e sigilo médico estrito.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag" data-i18n="m5Tag">Arquitetura</span>
+            <h3 data-i18n="m5Title">Local-First &amp; Malha de Autocura</h3>
+            <p data-i18n="m5Desc">SQLite soberano em cada aparelho, sincronização em tempo real na rede Wi-Fi, fila Outbox offline e backup completo em um único arquivo JSON.</p>
+          </article>
+          <article class="card">
+            <span class="card-tag" data-i18n="m6Tag">Participação</span>
+            <h3 data-i18n="m6Title">Co-criação Direta</h3>
+            <p data-i18n="m6Desc">Abra issues, sugira melhorias, audite o código-fonte e participe das decisões horizontais da plataforma.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="audiovisual" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="mediaTitle">Audiovisual &amp; Série Introdutória (22 Reels)</h2>
+          <p data-i18n="mediaSub">Vídeo-manifesto principal e série completa em 22 episódios verticais (9:16).</p>
+        </div>
+        <div id="mainVideoBox" class="video-frame"></div>
+        <div class="reels-box">
+          <div id="reelBox" class="reel-frame"></div>
+          <div class="reels-controls">
+            <button id="btnReelPrev" class="btn-outline" type="button" data-i18n="reelPrev">Anterior</button>
+            <span id="reelCounter" style="font-size:13px;color:var(--muted)">01 / 22</span>
+            <button id="btnReelNext" class="btn-outline" type="button" data-i18n="reelNext">Próximo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ecossistema" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="ecoTitle">Ecossistema Coletivo da Nous Studios</h2>
+          <p data-i18n="ecoSub">O SuperApp Nous é o núcleo central, acompanhado de projetos criativos livres da mesma coletividade.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3>Arkhein</h3>
+            <p style="margin-bottom:14px" data-i18n="arkDesc">Projeto conceitual e experimental do ecossistema coletivo da Nous Studios.</p>
+            <a class="btn-outline" href="https://drive.google.com/drive/folders/190oIPSsxj5SKzNNINE1Ol9LEt1DRN8Mr" target="_blank" rel="noopener noreferrer" data-i18n="openFolder">Abrir pasta oficial (Google Drive)</a>
+          </article>
+          <article class="card">
+            <h3>Friends versus Pigs</h3>
+            <p style="margin-bottom:14px" data-i18n="fvpDesc">Projeto de jogo independente desenvolvido coletivamente no ecossistema da Nous Studios.</p>
+            <a class="btn-outline" href="https://drive.google.com/drive/folders/1f_MMLodS3USsiucR4BqJo_mjtMvsbp-a" target="_blank" rel="noopener noreferrer" data-i18n="openFolder">Abrir pasta oficial (Google Drive)</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="governanca" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="govTitle">Governança Anarcocomunista &amp; Plataformismo Brasileiro</h2>
+          <p data-i18n="govSub">A Nous Studios não pertence a um único dono ou indivíduo (não pertence a Leonardo Tadeu Dalosa): pertence coletivamente a todas as pessoas que a constroem.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 data-i18n="govCard1Title">Plataformismo Brasileiro</h3>
+            <p data-i18n="govCard1Desc">Inspirado na Plataforma Organizacional de 1926 (Dielo Truda) aplicada à era digital: negação do Arkhon (tirano) mantendo o Arkhein (planejamento coletivo) por democracia direta.</p>
+          </article>
+          <article class="card">
+            <h3 data-i18n="govCard2Title">Princípio Fundacional</h3>
+            <p data-i18n="govCard2Desc">"Trabalhar todos, trabalhar menos, produzir o necessário, distribuir tudo." Transparência radical de custos e rendimentos, sem lucro privado nem patrão.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="financiamento" class="section" style="border-bottom:none">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="fundTitle">Financiamento Coletivo &amp; Autonomia</h2>
+          <p data-i18n="fundSub">Sem investidores corporativos. Contribuições transparentes mantêm a infraestrutura e o trabalho coletivo.</p>
+        </div>
+        <div class="card" style="max-width:680px;margin:0 auto">
+          <div class="pix-box" style="margin-top:0">
+            <div>
+              <div style="font-size:12px;color:var(--muted)">Pix Direto</div>
+              <div class="pix-key">nousstudios72@gmail.com</div>
+            </div>
+            <button id="btnCopyPix" class="btn-outline" type="button" data-i18n="copyPix">Copiar chave Pix</button>
+          </div>
+          <div style="margin-top:14px;text-align:center">
+            <a class="btn-outline" href="https://linktr.ee/nous72" target="_blank" rel="noopener noreferrer">linktr.ee/nous72</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://github.com/NousStudios/nous" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linktr.ee/nous72" target="_blank" rel="noopener noreferrer">linktr.ee/nous72</a>
+        <a href="https://drive.google.com/drive/folders/190oIPSsxj5SKzNNINE1Ol9LEt1DRN8Mr" target="_blank" rel="noopener noreferrer">Arkhein</a>
+        <a href="https://drive.google.com/drive/folders/1f_MMLodS3USsiucR4BqJo_mjtMvsbp-a" target="_blank" rel="noopener noreferrer">Friends versus Pigs</a>
+      </div>
+      <p data-i18n="footerNote">Nous Studios — Propriedade coletiva e autogestão aberta.</p>
+    </div>
+  </footer>
+
+  <script src="data/videos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
