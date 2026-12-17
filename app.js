@@ -141,10 +141,8 @@
     const mainBox = document.getElementById('mainVideoBox');
     const p = videos.principal || {};
     if (p.youtubeId) {
-      mainBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${p.youtubeId}" title="Nous" frameborder="0" allowfullscreen loading="lazy"></iframe>`;
-    } else {
-      const dict = I18N[lang] || I18N.pt;
-      mainBox.innerHTML = `<div><p style="color:var(--muted);font-size:14px;margin-bottom:14px">${dict.videoPlaceholder}</p><a class="btn-outline" href="${p.urlExterna || 'https://linktr.ee/nous72'}" target="_blank" rel="noopener noreferrer">linktr.ee/nous72</a></div>`;
+      mainBox.style.padding = '0';
+      mainBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${p.youtubeId}?rel=0" title="${p.titulo || 'Nous'}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
     }
 
     const reels = videos.reels || [];
@@ -152,12 +150,19 @@
     const item = reels[reelIndex];
     document.getElementById('reelCounter').textContent = `${String(item.ep).padStart(2, '0')} / ${String(reels.length).padStart(2, '0')}`;
     const reelBox = document.getElementById('reelBox');
-    const titulo = lang === 'pt' ? item.pt : item.en;
+    const titulo = item.titulo || '';
     if (item.youtubeId) {
-      reelBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${item.youtubeId}" title="${titulo}" frameborder="0" allowfullscreen loading="lazy"></iframe>`;
-    } else {
-      reelBox.innerHTML = `<div class="card-tag">Reels ${String(item.ep).padStart(2, '0')}/22</div><h3 style="margin-bottom:8px">${titulo}</h3><p style="color:var(--muted);font-size:13px">9:16 • @nous.studios72</p>`;
+      reelBox.style.padding = '0';
+      reelBox.innerHTML = `<iframe width="100%" height="100%" src="https://www.youtube-nocookie.com/embed/${item.youtubeId}?rel=0" title="${titulo}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`;
     }
+    let tituloEl = document.getElementById('reelTitleOriginal');
+    if (!tituloEl) {
+      tituloEl = document.createElement('div');
+      tituloEl.id = 'reelTitleOriginal';
+      tituloEl.style.cssText = 'font-size:13.5px;font-weight:600;margin-bottom:10px;color:var(--text);';
+      reelBox.parentNode.insertBefore(tituloEl, reelBox);
+    }
+    tituloEl.textContent = titulo;
   }
 
   async function loadLatestRelease() {
