@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Livro Nous • Leonardo Tadeu Dalosa | Nous Studios</title>
+  <meta name="description" content="Leitura integral do livro Nous — Plataformismo Brasileiro, por Leonardo Tadeu Dalosa." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    @font-face {
+      font-family: "Belleza";
+      src: url("assets/fonts/Belleza-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #000000;
+      --text: #ffffff;
+      --muted: #b3b3b3;
+      --subtle: #737373;
+      --hairline: rgba(255, 255, 255, 0.14);
+      --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); color-scheme: dark; scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--text);
+      z-index: 100;
+      transition: width 80ms linear;
+    }
+    .reader-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .reader-topbar-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 7px 14px;
+      border: 1px solid var(--hairline);
+      border-radius: 10px;
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+    }
+    .back-link:hover {
+      background: rgba(255, 255, 255, 0.11);
+      border-color: var(--text);
+    }
+    .back-link:active { transform: scale(0.97); }
+    .reader-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "Belleza", Georgia, serif;
+      font-size: 18px;
+      color: var(--muted);
+    }
+    .reader-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline);
+      object-fit: cover;
+    }
+    .book-container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 72px 24px 120px;
+    }
+    .book-header {
+      padding-bottom: 40px;
+      margin-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: center;
+    }
+    .book-header h1 {
+      font-family: "Belleza", Georgia, serif;
+      font-size: clamp(42px, 6vw, 64px);
+      font-weight: 400;
+      line-height: 1.05;
+      margin-bottom: 12px;
+    }
+    .book-header .book-author {
+      font-family: "Belleza", Georgia, serif;
+      font-size: 20px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .book-header .book-note {
+      font-size: 12.5px;
+      color: var(--subtle);
+      letter-spacing: 0.04em;
+    }
+    .book-content h2 {
+      font-family: "Belleza", Georgia, serif;
+      font-size: clamp(26px, 3.5vw, 34px);
+      font-weight: 400;
+      line-height: 1.2;
+      margin: 48px 0 22px;
+      color: var(--text);
+    }
+    .book-content h3 {
+      font-family: "Belleza", Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      margin: 36px 0 16px;
+      color: var(--text);
+    }
+    .book-content p {
+      color: #d9d9d9;
+      margin-bottom: 22px;
+      text-align: justify;
+      hyphens: auto;
+    }
+    .book-footer {
+      margin-top: 64px;
+      padding-top: 32px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .back-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
+  <header class="reader-topbar">
+    <div class="reader-topbar-inner">
+      <a class="back-link" href="index.html">← Voltar ao site</a>
+      <div class="reader-brand">
+        <img src="assets/logo.png" alt="Logo Nous" width="24" height="24" />
+        <span>Livro Nous</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="book-container">
+    <header class="book-header">
+      <h1>Nous</h1>
+      <p class="book-author">Leonardo Tadeu Dalosa</p>
+      <p class="book-note">Obra em produção • Plataformismo Brasileiro</p>
+    </header>
+    <article class="book-content">
+<h2>Introdu&#231;&#227;o</h2>
+<p>Nous (em grego antigo , νοῦς: &#39;intelecto&#39;, &#39;mente&#39;, &#39;raz&#227;o&#39;), termo filos&#243;fico grego que n&#227;o possui uma tradu&#231;&#227;o direta para a l&#237;ngua portuguesa, significa atividade do intelecto ou da raz&#227;o, em oposi&#231;&#227;o &#224; atividade dos sentidos. Muitos autores consideram o termo como sin&#244;nimo de &quot;intelig&#234;ncia&quot; ou “pensamento&quot;.</p>
+<p>A palavra &#233; tamb&#233;m utilizada para descrever uma forma de percep&#231;&#227;o que opera dentro da mente (o &quot;olho da mente&quot;) e n&#227;o apenas atrav&#233;s dos sentidos.</p>
+<p>O significado amb&#237;guo do termo &#233; resultado de sua constante apropria&#231;&#227;o por diversos fil&#243;sofos, para denominar diferentes conceitos e ideias. Nous pode referir-se, a depender do fil&#243;sofo e do contexto, a uma faculdade mental ou caracter&#237;stica; outras vezes, a uma correspondente qualidade do Universo ou de Deus.</p>
+<p>Homero usou o termo nous significando atividade mental em termos gerais, mas, entre os pr&#233;-socr&#225;ticos, o termo foi sendo gradualmente ligado ao saber da raz&#227;o, em contraste com o conhecimento derivado dos sentidos.</p>
+<p>Anax&#225;goras descreveu nous como a divina raz&#227;o universal que ordenou o mundo a partir do caos original, iniciando o desenvolvimento do cosmo.Anterior a ele, Herm&#243;timo de Claz&#244;menas foi atribu&#237;do por Arist&#243;teles como proponente dessa no&#231;&#227;o. Di&#243;genes de Apol&#244;nia tamb&#233;m adotou nous como atributo &#224; sua arch&#233; &quot;ar&quot;.</p>
+<p>Plat&#227;o define nous como a parte racional e imortal da alma e tamb&#233;m herda o conceito c&#243;smico de mente universal. &#201; o divino e atemporal pensamento no qual as grandes verdades e conclus&#245;es emergem imediatamente, sem necessidade de linguagem ou premissas.</p>
+<p>Arist&#243;teles, na Metaf&#237;sica (XII, 7, 1072 b), identifica o nous divino como o primeiro motor das coisas, aquilo que move o todo na qualidade de causa final, distinguindo entre nous ativo e passivo: o passivo &#233; afetado pelo conhecimento, enquanto o ativo (Da Alma, III, 5, 430 a) &#233; a eterna causa primeira de todas as subsequentes causas do mundo. Tamb&#233;m a Arist&#243;teles se deve a no&#231;&#227;o de nous como a faculdade da alma de intuir os princ&#237;pios indemonstr&#225;veis, o que &#233; traduzido por intelecto (&#201;tica a Nic&#244;maco, VI, 6, 1440 a 31 e seguintes). Arist&#243;teles considerava o intelecto como a parte imortal e perp&#233;tua da alma.</p>
+<p>Plotino (En&#233;adas, V, 9, 2-4; VI, 8, 17) descreveu nous como sendo umas das emana&#231;&#245;es do ser divino.</p>
+<p>Wikip&#233;dia</p>
+<p>Com o aux&#237;lio do texto acima, pretendo apresentar, nesta introdu&#231;&#227;o, alguns argumentos norteadores e uma defini&#231;&#227;o para este trabalho: a manifesta&#231;&#227;o computacional do conceito Nous. Tal manifesta&#231;&#227;o deve corresponder &#224; realidade pol&#237;tica, o Estado, mas agora configurado como uma plataforma que visa  unificar as institui&#231;&#245;es que fazem a ponte entre o cidad&#227;o e os recursos da sociedade, bem como a sua administra&#231;&#227;o. Exatamente do mesmo modo, o Nous, ao subsidiar e administrar cada experi&#234;ncia individual de nossa pr&#243;pria consci&#234;ncia, atua como um interpretador universal dos dados da sensibilidade. Ambas as ideias residem na Arch&#233;, na origem da pr&#243;pria condi&#231;&#227;o de exist&#234;ncia humana. O Estado, sendo a causa e condi&#231;&#227;o do animal pol&#237;tico e, portanto, da sociedade como um todo, e a mente ou o Nous, sendo o &#226;mago da experi&#234;ncia sens&#237;vel e, logo, causa e condi&#231;&#227;o da pr&#243;pria realidade.</p>
+<p>O intuito &#233; estabelecer um plataformismo com ajuda da aplica&#231;&#227;o, concebida como uma forte organiza&#231;&#227;o voltada &#224; tomada e &#224; reg&#234;ncia dos meios de produ&#231;&#227;o por parte da classe trabalhadora, para que possamos alcan&#231;ar o t&#227;o sonhado comunismo: uma sociedade global sem classes sociais, onde os meios de produ&#231;&#227;o pertencem aos trabalhadores. Isso significa conceder aos usu&#225;rios a ger&#234;ncia m&#225;xima dos sistemas internos da aplica&#231;&#227;o, ou melhor, da plataforma, que traduz de maneira visual toda a microgest&#227;o aprovada pelos pr&#243;prios usu&#225;rios no que hoje compreendemos ser a administra&#231;&#227;o dos recursos do Estado. Dessa forma, promove-se uma organiza&#231;&#227;o do poder pol&#237;tico descentralizada e despersonalizada, em dire&#231;&#227;o &#224; emancipa&#231;&#227;o dos trabalhadores.</p>
+<p>Neste livro, voc&#234; encontrar&#225; uma proposta para se chegar &#224; revolu&#231;&#227;o de forma org&#226;nica, conforme meu pr&#243;prio entendimento, a qual chamo de Plataformismo Brasileiro. A proposta visa orientar o desenvolvimento de um software que simule uma Mente Coletiva no que tange &#224; organiza&#231;&#227;o da estrutura social e econ&#244;mica, para que, pela primeira vez na hist&#243;ria da civiliza&#231;&#227;o, tenhamos um meio pelo qual cada cidad&#227;o deste planeta tenha igual peso na decis&#227;o das coisas que influenciam a sociedade como um todo, eliminando completamente a necessidade de uma classe governante atrav&#233;s da substitui&#231;&#227;o dos modelos de governo atuais pelo modelo plataformista — descentralizado e despersonalizado.</p>
+<p>Sobre o conceito de plataformismo, gostaria de apresentar alguns pontos necess&#225;rios logo na introdu&#231;&#227;o, especialmente ao se considerar que esta &#233; uma teoria da vertente anarquista, posi&#231;&#227;o com a qual me identifico e me inspiro para fazer este trabalho. O texto poder&#225;, inicialmente, parecer confuso ao leitor, tanto pela forma como uma proposta dessas se relaciona com o anarquismo — ou seja, como &#233; poss&#237;vel falar de anarquia e, ao mesmo tempo, prever a constru&#231;&#227;o de um governo mundial no formato de uma plataforma? — quanto pelo entendimento comum do termo. Afinal, o anarquismo tornou-se pejorativo, sin&#244;nimo de caos para o senso comum e motivo de riso para as correntes consolidadas no jogo pol&#237;tico como o entendemos hoje</p>
+<p>O primeiro ponto a ser comentado &#233; a proposta de estabelecimento de um &#39;governo&#39;, mesmo sendo o anarquismo uma posi&#231;&#227;o que nega explicitamente os governos e seus governantes, l&#237;deres, chefes e pr&#237;ncipes. Para isso, utilizarei algumas defini&#231;&#245;es consagradas e de dom&#237;nio do senso comum contempor&#226;neo, a fim de contextualizar e debater a palavra para, em seguida, apresentar uma defini&#231;&#227;o pr&#243;pria. &#201; bom lembrarmos que do ponto de vista cl&#225;ssico, o anarquismo sempre foi sin&#244;nimo de caos ou o t&#227;o famoso estado de natureza.</p>
+<p>Comecemos pela etimologia da palavra:</p>
+<p>Do Grego &#39;ἀναρχία&#39; (anarkhia): &#39;sem l&#237;der, estado desprovido de governo&#39;. A palavra &#233; formada pelo prefixo &#39;a&#39;, que significa &#39;negativo, sem, ausente&#39;, mais arkhos, &#39;l&#237;der, chefe, pr&#237;ncipe&#39;, derivado do verbo arkhein, &#39;governar, comandar&#39;.</p>
+<p>Enquanto arkh&#233; &#233; o substantivo que significa &#39;princ&#237;pio, origem ou governo&#39;, arkhein &#233; o verbo que significa &#39;come&#231;ar&#39; ou &#39;governar&#39;, &#39;comandar&#39;, &#39;ser o primeiro&#39;. Muitas palavras s&#227;o derivadas dessa raiz; na hist&#243;ria das tradu&#231;&#245;es, esse termo, que significa tanto primazia quanto regimento, chegou ao portugu&#234;s e est&#225; presente em nosso cotidiano em voc&#225;bulos como &#39;Arquivo&#39;, &#39;Arcaico&#39;, &#39;Arcanjo&#39;, &#39;Arconte&#39;, &#39;Arqueologia&#39;, &#39;Arqui-Inimigo&#39;, &#39;Arqu&#233;tipo&#39;, &#39;Monarquia&#39;, &#39;Hierarquia&#39;, &#39;Oligarca&#39;, &#39;Matriarca&#39;, &#39;Patriarca&#39;, entre outros.</p>
+<p>O importante &#233; notar que h&#225; uma figura com a qualidade de Arkha&#238;os (&#39;principal&#39;), ou seja, o Arkhon, que &#233; o pr&#237;ncipe, que se destaca, que d&#225; a ordem, em suma, o detentor do poder.</p>
+<p>O termo &#39;anarquismo&#39; tem origem na palavra grega &#39;ἀναρχος&#39; (anarkhos), que significa &#39;sem governantes&#39;, a partir do prefixo &#39;ἀν&#39; (an), &#39;sem&#39;, mais &#39;ἄρχή&#39; (arkh&#234;), &#39;soberania, reino, magistratura&#39;, e o sufixo &#39;ισμός&#39; (ism&#243;s). Este &#250;ltimo, da raiz verbal -izein (&#39;ιˊζειν&#39;), &#233; um sufixo comum no grego antigo usado para formar verbos a partir de substantivos ou adjetivos, conferindo-lhes o sentido de &#39;fazer&#39;, &#39;agir&#39; ou &#39;tornar-se&#39; algo. Em suma, o anarquismo &#233; um tornar sem governo ou governantes.&quot;</p>
+<p>J&#225; no Dicion&#225;rio B&#225;sico de Filosofia de Hilton Japiass&#250; e Danilo Marcondes, a defini&#231;&#227;o de anarquismo &#233;: “Doutrina pol&#237;tica que repousa no postulado de que pessoas s&#227;o, por natureza, boas e soci&#225;veis, devendo organizar-se em comunidades espont&#226;neas, sem nenhuma necessidade do Estado ou do governo. Trata-se de uma concep&#231;&#227;o pol&#237;tica que condena a pr&#243;pria exist&#234;ncia do Estado. ‘Repudiamos toda legisla&#231;&#227;o, toda autoridade e toda influ&#234;ncia privilegiada, patenteada, oficial e legal, mesmo oriunda do sufr&#225;gio universal, convencidos de que jamais poder&#225; funcionar se n&#227;o em proveito de uma minoria dominante e exploradora contra os interesses da imensa maioria submissa (bakunine). Assim, como conjunto de teorias sociais possuindo em comum a cren&#231;a no indiv&#237;duo e a desconfian&#231;a relativamente aos poderes que se exercem sobre ele, o anarquismo aprova o que dizia Proudhon: ‘Ser governado &#233; ser vigiado, inspecionado, espionado, dirigido, legiferado, regulamentado, enquadrado, doutrinado, pregado, controlado, rotulado.. por seres que n&#227;o possuem nem a ci&#234;ncia nem a virtude.’”</p>
+<p>Agora, quando pedimos a defini&#231;&#227;o de anarquismo para uma intelig&#234;ncia artificial entregue &#224; popula&#231;&#227;o, como a Gemini 2.5 Flash do Google, essa &#233; a resposta:</p>
+<p>“A Defini&#231;&#227;o de Anarquismo</p>
+<p>O anarquismo &#233; uma filosofia pol&#237;tica e social que se op&#245;e a todas as formas de governo e autoridade coercitiva. Sua palavra-chave &#233; &quot;aus&#234;ncia de governante&quot; (do grego an, &quot;sem&quot; + arkhos, &quot;governante&quot;).</p>
+<p>Em sua ess&#234;ncia, o anarquismo defende a ideia de que a sociedade deve ser organizada sem um Estado, hierarquias ou qualquer tipo de domina&#231;&#227;o de um grupo sobre outro. Para os anarquistas, o poder do Estado &#233; a fonte de opress&#227;o e desigualdade, pois ele controla a vida das pessoas, estabelece leis injustas e utiliza a for&#231;a para manter a ordem.</p>
+<p>Princ&#237;pios e Correntes do Anarquismo</p>
+<p>Apesar de ser frequentemente associado ao caos, o anarquismo busca uma sociedade organizada de forma diferente, baseada na coopera&#231;&#227;o volunt&#225;ria, na liberdade individual e na ajuda m&#250;tua.</p>
+<p>Dentro do anarquismo, existem v&#225;rias correntes de pensamento. As principais s&#227;o:</p>
+<p>Anarcocomunismo: Defende que a sociedade deve ser organizada em comunas livres, onde os bens s&#227;o coletivamente distribu&#237;dos e n&#227;o existe propriedade privada.</p>
+<p>Anarcosindicalismo: Busca a revolu&#231;&#227;o social por meio da organiza&#231;&#227;o dos trabalhadores em sindicatos para lutar contra o capitalismo e o Estado.</p>
+<p>Anarcoindividualismo: Prioriza a liberdade e a autonomia de cada indiv&#237;duo acima de tudo, em oposi&#231;&#227;o &#224; sociedade e suas institui&#231;&#245;es.</p>
+<p>Em resumo, o anarquismo &#233; a cren&#231;a de que a sociedade pode funcionar melhor sem um governo, com as pessoas se organizando de forma horizontal e cooperativa para resolver seus problemas.”Essa &#250;ltima resposta, gen&#233;rica, pecou ao utilizar apenas o termo &#39;propriedade privada&#39; na defini&#231;&#227;o de anarcocomunismo, quando, na realidade, o que est&#225; em discuss&#227;o &#233; o modo de produ&#231;&#227;o e, portanto, a organiza&#231;&#227;o econ&#244;mica e social de uma p&#243;lis — relativa &#224; propriedade dos meios de produ&#231;&#227;o. Embora esse seja um conceito b&#225;sico para quem j&#225; estuda pol&#237;tica h&#225; algum tempo, esta explica&#231;&#227;o se faz necess&#225;ria, visto que este livro &#233; elaborado para orientar o desenvolvimento da aplica&#231;&#227;o e para todas as pessoas que se depararem com o projeto. Outros pontos devem ser discutidos nos demais exemplos; contudo, apresento estas defini&#231;&#245;es por serem de fundamental import&#226;ncia para a compreens&#227;o da anarquia por parte de todos os envolvidos (ou meros leitores).</p>
+<p>&#201; preciso tamb&#233;m mencionar que estou retirando algumas dessas defini&#231;&#245;es da intelig&#234;ncia artificial do Google propositalmente para que eu possa demonstrar o entendimento que o senso comum ocidental ter&#225; ao fazer uma r&#225;pida pesquisa sobre o assunto, bem como ir&#227;o encontrar p&#225;ginas falando de anarcocapitalismo. Uma posi&#231;&#227;o como essa - o anarcocapitalismo - &#233; como algu&#233;m tentar acabar com a escravid&#227;o masturbando o dono do navio negreiro. Faz-se fundamental, portanto, ter alguma base cr&#237;tica para n&#227;o absorver absurdos que a ideologia dominante imp&#245;e ao confundir as massas, assim como estar atento a pequenos equ&#237;vocos que ajudam a reafirmar os preconceitos sobre o anarquismo.</p>
+<p>Dito isso, para finalizar estas defini&#231;&#245;es e apresentar a minha, uma das que mais me agrada &#233; a de Noam Chomsky, encontrada na colet&#226;nea &#39;Sobre o Anarquismo&#39;. Esta, em suma, reitera que o anarquismo &#233;, em sua ess&#234;ncia, uma tend&#234;ncia de pensamento c&#233;tica em rela&#231;&#227;o &#224; autoridade e &#224; domina&#231;&#227;o. Ele argumenta que qualquer forma de poder precisa justificar sua exist&#234;ncia e, caso n&#227;o o consiga, deve ser desmantelada.</p>
+<p>Embora eu n&#227;o tenha interesse em citar todas as defini&#231;&#245;es, contradit&#243;rias entre si, &#233; consenso que a nega&#231;&#227;o do governo, bem como de toda domina&#231;&#227;o e hierarquiza&#231;&#227;o econ&#244;mica e social, constitui a base desta filosofia. Esses s&#227;o princ&#237;pios que regem a cria&#231;&#227;o da plataforma, pensada para se infiltrar organicamente no sistema econ&#244;mico global e ser um meio efetivo pelo qual os seres humanos possam autogovernar-se como um todo em uma sociedade de bilh&#245;es de pessoas.</p>
+<p>Por fim, o anarquismo, em minha concep&#231;&#227;o, significa a nega&#231;&#227;o do governo do tirano e da centraliza&#231;&#227;o do poder por uma minoria, propondo organizar a p&#243;lis sem governantes. &#201; a nega&#231;&#227;o do Arkhon, mas n&#227;o do Arkhein. Penso ser necess&#225;ria a reuni&#227;o estrutural de uma pequena parte dos recursos que os cidad&#227;os possam oferecer &#224; sociedade para que haja um planejamento futuro, seja ele qual for. No entanto, &#233; preciso uma descentraliza&#231;&#227;o dos regimentos internos quanto &#224; obten&#231;&#227;o desses recursos, bem como processos legitimamente democr&#225;ticos referentes a esse planejamento. Em outras palavras: um governo sem uma classe de governantes; uma plataforma na qual todos os cidad&#227;os detenham, em tempo real, todo o fazer pol&#237;tico referente ao gerenciamento e usufruto da sociedade, &#224; vota&#231;&#227;o de projetos, &#224; aprova&#231;&#227;o de or&#231;amentos e utiliza&#231;&#227;o dos servi&#231;os que a sociedade oferece, entre outros aspectos.</p>
+<p>E o que &#233; governar sen&#227;o planejar? Planejamento &#233; fundamental. N&#227;o desconsiderando o ponto de vista de Proudhon, citado acima, mas a capacidade de condicionar (governar) a realidade para um estado adequado &#224;s necessidades dos seres humanos &#233; o que lhes permitiu estabelecerem-se em algum lugar. Essa &#233; a base do conceito de civiliza&#231;&#227;o e, portanto, o Estado, como esse &#243;rg&#227;o planejador, torna-se inexor&#225;vel. &#201; preciso lembrar que &#39;Estado&#39; &#233; apenas uma palavra ruim para P&#243;lis, assim como &#39;Cidade&#39;. Ambas refletem o meio humano, que &#233; sempre social e, com isso, econ&#244;mico, coordenado, planejado, pensado, administrado; em suma, teleol&#243;gico, possuidor de um T&#233;los, uma finalidade, um objetivo, uma meta.</p>
+<p>Expostos os pontos que considero preliminares ao entendimento da proposta que aqui apresentarei, venho, como j&#225; dito, apresentar o que chamei de Plataformismo Brasileiro. Trata-se de uma adapta&#231;&#227;o &#224; realidade brasileira contempor&#226;nea e, para isso, promovo mudan&#231;as em rela&#231;&#227;o ao Plataformismo no qual me inspiro: &#39;A Plataforma Organizacional da Uni&#227;o Geral dos Anarquistas&#39;, publicada originalmente na Fran&#231;a, em 1926, na revista Dielo Truda, pelo Grupo de Anarquistas Russos no Estrangeiro, do qual participavam Nestor Iv&#225;novitch Makhno, Piotr Andreyevich Arshinov, Ida Mett (pseud&#244;nimo de Ida Gilman), Jean Walecki (pseud&#244;nimo de Isaak Gurfinkiel) e Maxime Ranko (pseud&#244;nimo de Benjamin Goldberg).</p>
+<p>O plataformismo anarquista surge da reflex&#227;o sobre o fracasso dos movimentos anarquistas em serem t&#227;o influentes e s&#243;lidos quanto o Marxismo-Leninismo ou o Mao&#237;smo, a ponto de perdurar na hist&#243;ria com a perspectiva da consolida&#231;&#227;o do comunismo global e permanente. Ele diverge desses segmentos em muitas quest&#245;es, sempre denunciando que a proposta de transformar o Estado burgu&#234;s em uma ferramenta da revolu&#231;&#227;o, sob a ordem do partido, resultar&#225; apenas na reafirma&#231;&#227;o de uma pequena casta em detrimento das massas trabalhadoras. A cr&#237;tica &#233; a seguinte: Em &#250;ltima an&#225;lise, o agora Estado Socialista acabar&#225; agindo perfeitamente sob a l&#243;gica do ciclo capitalista, visto que, embora tenha o intuito de servir ao povo e n&#227;o &#224; classe burguesa, dever&#225; sobreviver tomando decis&#245;es em um mundo regido por pot&#234;ncias inimigas e por uma economia global capitalista.</p>
+<p>De qualquer modo, &#233; preciso compreender que, por mais que o anarquismo denuncie tal ponto — e &#233; nisso que se difere das vertentes socialistas —, a ideia de pensar a revolu&#231;&#227;o atrav&#233;s da tomada e transforma&#231;&#227;o do Estado burgu&#234;s &#233; alicerce &#224; implementa&#231;&#227;o deste plataformismo, perif&#233;rico tal qual toda vertente anarquista. Este, que em seus est&#225;gios mais avan&#231;ados, n&#227;o conseguir&#225; prosperar sem o veredicto de prote&#231;&#227;o por parte da sociedade legal. Contudo, o Plataformismo se insere no jogo pol&#237;tico e econ&#244;mico, apresentando-se como solu&#231;&#227;o em um movimento em prol da regulamenta&#231;&#227;o das redes sociais e dos direitos dos trabalhadores de aplicativos, al&#233;m de instigar o debate sobre a soberania digital do Brasil.</p>
+<p>Essa metodologia de revolu&#231;&#227;o org&#226;nica, que implementa em um primeiro momento uma ferramenta comercial para atender aos interesses dos trabalhadores de aplicativo e que, posteriormente, come&#231;a a anexar fun&#231;&#245;es de gest&#227;o comercial, social e pol&#237;tica, por mais que, no in&#237;cio, passe despercebida, inevitavelmente despertar&#225; o &#243;dio da burguesia. Isso ocorrer&#225; quando ela chamar a aten&#231;&#227;o por oferecer meios para organizar massivamente os trabalhadores com consci&#234;ncia de classe. Uma vez que esses trabalhadores conhecerem a plataforma e escolham vincular-se a ela, encontrar&#227;o as mesmas ferramentas digitais que utilizamos no cotidiano contempor&#226;neo, sem o vi&#233;s exclusivo do lucro por detr&#225;s do empreendimento e, o mais importante, por detr&#225;s da l&#243;gica de seu algoritmo.</p>
+<p>O mundo ocidental enfrenta uma crise de valores que &#233; incentivada pelas ferramentas digitais que utilizamos, as quais est&#227;o em posse de big techs que far&#227;o o poss&#237;vel para lucrar. N&#227;o h&#225; zelo pelo que &#233; oferecido aos usu&#225;rios e, em nome do lucro, temos uma internet repleta de propagandas e pornografia. Tudo isso para que, por meio do consumo desenfreado, sejam anestesiadas a consci&#234;ncia e a capacidade dos indiv&#237;duos de se revoltarem e de subverterem as estruturas de poder.</p>
+<p>Nous faz a l&#243;gica inversa. Nenhum dos sistemas internos da plataforma &#233; concebido para prender o usu&#225;rio em um ciclo de consumo sem fim ou para promover conte&#250;do irrelevante &#224; emancipa&#231;&#227;o da classe trabalhadora. Tudo dentro da aplica&#231;&#227;o busca a melhor solu&#231;&#227;o l&#243;gica para o cumprimento da demanda e s&#243;. No formato de uma rede social universal, o software oferece uma maneira simples de concentrar todos os tipos de informa&#231;&#227;o a que um cidad&#227;o deve ter direito simplesmente por ser parte da humanidade, sem a intermedia&#231;&#227;o de uma burocracia capitalista que segrega as informa&#231;&#245;es. A internet deve voltar a ser um acervo livre, com a responsabilidade de consumo, ao promover propositalmente conte&#250;do que seja proveitoso &#224; sociedade como um todo, para todos, e n&#227;o somente para aquele que pagar.</p>
+<p>A busca por emprego em comunidades de economia planificada, feita atrav&#233;s da plataforma, sem lucro ou patr&#227;o, onde a distribui&#231;&#227;o do trabalho &#233; coletiva e dividida em quantos turnos e com quantos funcion&#225;rios forem necess&#225;rios para o bom cumprimento da demanda, sem que o peso recaia sobre a classe trabalhadora — uma vez que ela pr&#243;pria agora tem ferramentas para se auto-organizar —, ser&#225; um processo de emancipa&#231;&#227;o que o software foi concebido para promover. Por si s&#243;s, os trabalhadores sem consci&#234;ncia de classe perceber&#227;o que outros, como eles, ao se inserirem nessas redes plataformistas, alcan&#231;am condi&#231;&#245;es de trabalho bem mais justas, simplesmente porque a escassez &#233; um projeto criado pela burguesia pautado no lucro de uma minoria.</p>
+<p>Em termos pr&#225;ticos, estamos falando de um “Super App” que re&#250;ne em uma s&#243; aplica&#231;&#227;o grande parte das ferramentas digitais que utilizamos no dia a dia. Em vez de ser necess&#225;rio baixar v&#225;rios aplicativos, cada um com uma fun&#231;&#227;o diferente, todas as funcionalidades estar&#227;o reunidas em un&#237;ssono de uma forma conscientemente pol&#237;tica dentro do Nous.</p>
+<p>Pedir comida e viagens, ou trabalhar com esses servi&#231;os, com a possibilidade de negociar o valor da rota — fun&#231;&#227;o muito requisitada pelos superexplorados trabalhadores de aplicativo —, &#233; algo b&#225;sico que a ferramenta oferece. Uma intelig&#234;ncia Artificial nomeada Hermes, Mapa, player para v&#237;deos, &#225;udio e leitura, contas banc&#225;rias, fun&#231;&#245;es de c&#226;mbio entre moedas e listas de cr&#233;dito, al&#233;m do que j&#225; foi citado, s&#227;o algumas entre as muitas funcionalidades que a plataforma trar&#225;, mas antes disso, o b&#225;sico e o pilar central da aplica&#231;&#227;o: as lojas.</p>
+<p>O usu&#225;rio encontrar&#225; um sistema de Ponto de Venda (PDV) gratuito, totalmente adapt&#225;vel a qualquer tipo de neg&#243;cio ou fun&#231;&#227;o social (a depender da categoria selecionada ao criar a loja), com um diferencial: a plataforma exp&#245;e de maneira completa a microgest&#227;o da atividade para todos os que est&#227;o envolvidos nela.</p>
+<p>Isso significa total transpar&#234;ncia sobre a situa&#231;&#227;o &#233;tica e econ&#244;mica da entidade com a qual o usu&#225;rio se relaciona, o que sugere a supera&#231;&#227;o de uma hierarquiza&#231;&#227;o da organiza&#231;&#227;o do trabalho e da rela&#231;&#227;o cliente-prestador de servi&#231;o, em favor de uma planifica&#231;&#227;o. Dessa forma, mesmo que o propriet&#225;rio n&#227;o opte pela forma de cooperativa, no caso de uma loja cl&#225;ssica, a pr&#243;pria plataforma mostrar&#225; aos funcion&#225;rios e aos clientes todos os rendimentos e gastos da empresa cadastrada na aplica&#231;&#227;o, promovendo uma consci&#234;ncia coletiva sobre as atividades praticadas.</p>
+<p>Essas e outras medidas ser&#227;o descritas detalhadamente no decorrer do livro, assim como in&#250;meros detalhes ainda necess&#225;rios &#224; minha pr&#243;pria compreens&#227;o. O que &#233; importante que o leitor tenha percebido at&#233; aqui &#233; que, em suma, o software n&#227;o visa ser apenas mais um produto digital competindo com muitos outros, mas sim o nascimento de um processo revolucion&#225;rio que pretende planificar a economia global, inserindo-se no com&#233;rcio comum e adaptando-se totalmente a ele, para progressivamente infundir uma nova l&#243;gica que resultar&#225; organicamente em redes econ&#244;micas paralelas ao lucro.</p>
+<p>&#192; medida que a aplica&#231;&#227;o ficar online e colocar sua log&#237;stica em funcionamento, servindo primariamente como sistema de Ponto de Venda (PDV) e gest&#227;o de delivery por meio de lojas para o com&#233;rcio local, organiza&#231;&#245;es sociais que j&#225; atuam alinhadas com essa vertente de socializa&#231;&#227;o dos meios de produ&#231;&#227;o — a exemplo das nascidas do coletivo Soberana, ONGs, partidos ou movimentos de resist&#234;ncia pol&#237;tica — que come&#231;arem a utilizar a plataforma como meio oficial para suas atividades, estar&#227;o contribuindo para a legitima&#231;&#227;o de uma empresa de tecnologia brasileira com potencial de big tech, que &#233; completamente cooperada e de c&#243;digo aberto (open source). Essa empresa ser&#225; administrada pelos pr&#243;prios usu&#225;rios, por meio do mesmo sistema que oferece a seus clientes para  administrarem seus pr&#243;prios neg&#243;cios. Todas as decis&#245;es internas da plataforma s&#227;o planificadas, o que despersonaliza completamente a fun&#231;&#227;o administrativa sobre ela, que passa a ser regida por quem a consome e n&#227;o por um &#250;nico grupo, isso considerando os desafios t&#233;cnicos do suporte dos profissionais que estar&#227;o por tr&#225;s da manuten&#231;&#227;o do c&#243;digo.</p>
+<p>E &#233; preciso acelerar a planifica&#231;&#227;o da economia global de alguma forma antes que outra guerra generalizada se desencadeie. Basta observar a repres&#225;lia dos Estados Unidos em rela&#231;&#227;o a uma ferramenta como o Pix, a qual se assemelha ao cruel bloqueio econ&#244;mico imposto a Cuba muitos anos atr&#225;s. Por essas e outras movimenta&#231;&#245;es que o Sul Global est&#225; fazendo, como o BRICS, o imperialismo norte-americano — fascista e disseminador de ideologia nazista — tamb&#233;m come&#231;a agora a se movimentar de maneira ainda mais acelerada e a matar pessoas diretamente na Am&#233;rica do Sul, como ocorreu na Venezuela, para onde navios estadunidenses foram enviados.</p>
+<p>Por sua vez, a China, em coletiva de imprensa, condenou as a&#231;&#245;es de Israel, o que de nada adianta sem uma a&#231;&#227;o imediatamente seguinte. Vestir camisetas de protesto, deixar Netanyahu falando sozinho em discurso na ONU quando, na realidade, ele deveria estar preso, ou apenas discutir sobre o assunto, n&#227;o surte efeito algum quando n&#227;o h&#225; uma a&#231;&#227;o efetiva para impedir o genoc&#237;dio do povo palestino. &#201; triste pensar que, talvez, at&#233; que esses engravatados da ONU consigam chegar a uma conclus&#227;o efetiva — se &#233; que chegar&#227;o —, o povo palestino j&#225; tenha sido aniquilado. Paradoxalmente, sob as condi&#231;&#245;es econ&#244;micas globais, o &#250;nico meio pragmaticamente efetivo contra a verdadeira face do capital, o fascismo, reside nos recursos do pr&#243;prio fascismo. Essa falsa diplomacia entre as na&#231;&#245;es est&#225; ancorada no potencial at&#244;mico dessas na&#231;&#245;es, e &#233; neste potencial e por causa dele que o embate n&#227;o &#233; puramente b&#233;lico, mas sim econ&#244;mico e &quot;diplom&#225;tico&quot;. Em termos simples, a arma do di&#225;logo &#233; a bomba at&#244;mica.</p>
+<p>A doen&#231;a nazista, representada pela ideologia norte-americana ou capitalista, &#233; um dos principais pontos de aten&#231;&#227;o a serem destacados neste livro. Nesse contexto, o nazismo n&#227;o &#233; somente uma forma de fascismo como movimento social da Alemanha durante o s&#233;culo XX — vis&#227;o do senso comum —, mas sim um impulso inconsciente e atemporal, coordenadamente estimulado, que se reflete no sistema econ&#244;mico global. De qualquer forma, trata-se de uma degenera&#231;&#227;o do pr&#243;prio esp&#237;rito humano, que assola toda a humanidade muito antes de recorrermos a nomes culturalmente e historicamente espec&#237;ficos, e ser&#225; nosso principal inimigo mesmo depois de novamente perdermos a mem&#243;ria sobre n&#243;s mesmos e nossos ancestrais.</p>
+<p>E este termo, “doen&#231;a nazista”, &#233; especial. Destaca um inimigo que &#233; sutil, um adoecimento da condi&#231;&#227;o mental, da raz&#227;o, do intelecto e do pensamento de um povo. Em forma de software, Nous deve representar a exposi&#231;&#227;o visual da mentalidade coletiva que gera a realidade pol&#237;tica e econ&#244;mica, e vice-versa. Todos os tr&#226;mites da sociedade legal devem ser expostos de forma p&#250;blica para uma Nova Era da civiliza&#231;&#227;o. A doen&#231;a nazista &#233; gerada em um processo dial&#233;tico onde os meios materiais formam a estrutura ideol&#243;gica ao mesmo tempo que as estruturas ideol&#243;gicas geram os meios materiais. Est&#225; nos detalhes da cultura do capital, no est&#237;mulo ao consumo que &#233; induzido &#224;s massas trabalhadoras. O inconsciente molda o consciente.</p>
+<p>E a doen&#231;a prolifera-se na escurid&#227;o. Toda corrup&#231;&#227;o &#233; intrinsecamente privada e se manifesta de modo oculto e silencioso. A resposta &#233; a exposi&#231;&#227;o cont&#237;nua e irrestrita &#224; luz de informa&#231;&#245;es que antes eram acess&#237;veis apenas aos Arkhons. A descentraliza&#231;&#227;o e a despersonaliza&#231;&#227;o do poder pol&#237;tico s&#227;o cruciais, uma vez que a emancipa&#231;&#227;o da classe trabalhadora deve estar ligada &#224; concretiza&#231;&#227;o imediata da revolu&#231;&#227;o, e n&#227;o a um ideal futuro p&#243;s etapa de transi&#231;&#227;o. &#201; de suma import&#226;ncia que a Plataforma se adapte integralmente &#224; economia global, enquanto, deliberadamente, apoia o interesse chin&#234;s em seu projeto de governo mundial e lideran&#231;a comunista, a fim de superar as limita&#231;&#245;es do socialismo em um &#250;nico pa&#237;s.</p>
+<p>A China, seguindo o Mao&#237;smo, construiu com o chamado Socialismo com Caracter&#237;sticas Chinesas uma experi&#234;ncia revolucion&#225;ria na defesa contra o imperialismo norte-americano e no progresso da emancipa&#231;&#227;o da classe trabalhadora. Por meio das suas muitas &quot;armas do di&#225;logo&quot;, impediu que os capitalistas estrangeiros dominassem seu povo e esgotassem seus recursos naturais, e colocou sua pr&#243;pria burguesia, ainda detentora dos meios de produ&#231;&#227;o, a servi&#231;o do partido. N&#227;o s&#227;o desrespeitosos com outras culturas nem se envolvem em guerras, sobretudo mantendo sua pr&#243;pria identidade ideol&#243;gica, mesmo sob agress&#227;o constante das m&#237;dias ocidentais. Um verdadeiro exemplo com o qual precisamos aprender ao fazermos essa congru&#234;ncia.</p>
+<p>Embora seja esse grande exemplo, &#233; pass&#237;vel de cr&#237;ticas no que tange &#224; posi&#231;&#227;o anarquista, pois, em vez da subvers&#227;o das estruturas de poder como prega o ideal comunista, o que ocorre na realidade &#233; a manuten&#231;&#227;o das mesmas sob a ordem do partido. O planejamento social e econ&#244;mico, a favor das for&#231;as produtivas e da classe trabalhadora, busca sanar a mis&#233;ria e oferecer condi&#231;&#245;es de vida b&#225;sicas melhores aos trabalhadores chineses em compara&#231;&#227;o &#224; maior parte dos outros pa&#237;ses, e est&#225; conseguindo, ao mesmo tempo que contrasta com cargas hor&#225;rias excessivamente penosas e muita burocracia.</p>
+<p>Concentra&#231;&#227;o de bilion&#225;rios e passividade ante o massacre do povo palestino s&#227;o s&#243; mais alguns dos pontos negativos que uma superpot&#234;ncia com ideais comunistas deveria ter sanado, onde, novamente, compreendo se atribuir a esse fato a necessidade de estar dentro do jogo econ&#244;mico global pela disputa ideol&#243;gica das classes trabalhadoras sob vias &quot;diplom&#225;ticas&quot;. Todos estes pontos formam o quadro de um pa&#237;s t&#227;o importante na consolida&#231;&#227;o do comunismo global, com a promessa de ser um pa&#237;s socialista moderno at&#233; 2049, onde pressup&#245;e-se a total aboli&#231;&#227;o da classe burguesa.</p>
+<p>De qualquer forma, como j&#225; argumentado, a realidade do socialismo chin&#234;s faz-se compreens&#237;vel dada a necessidade de sobreviv&#234;ncia dentro da geopol&#237;tica global, e mesmo assim serve como escudo e alicerce &#224; implementa&#231;&#227;o de um plataformismo como esse que, sendo primeiramente brasileiro, busca sanar quest&#245;es b&#225;sicas que afligem o Brasil, comercialmente falando, e aos poucos ir se expandindo at&#233; percebermos como ele atende completamente a um bloco econ&#244;mico como o BRICS. Atrav&#233;s da tecnologia e dos mecanismos econ&#244;micos do pr&#243;prio capitalismo, &#233; poss&#237;vel construir redes realmente emancipadoras das condi&#231;&#245;es de trabalho, muito al&#233;m do que a China conquistou at&#233; ent&#227;o, construindo redes primeiramente voltadas &#224; qualidade de vida do trabalhador e cumprimento de demandas locais.</p>
+<p>Considerar-me-ei bem-sucedido ao auxiliar na formula&#231;&#227;o das bases para a consolida&#231;&#227;o de uma sociedade sem classes governantes — seja a burguesia ou o partido —, uma sociedade mais harm&#244;nica e justa do que as at&#233; ent&#227;o conhecidas, pautada em um modelo plataformista capaz de descentralizar e despersonalizar o poder pol&#237;tico e econ&#244;mico.</p>
+<p>Vislumbro uma sociedade ideal em que todas as institui&#231;&#245;es funcionam ininterruptamente, sem que, para tal, haja a superexplora&#231;&#227;o de seus funcion&#225;rios. Considero fundamental que todos aqueles que possam, trabalhem, mas que o fa&#231;am organizados em redes comerciais planificadas, com o ideal de cargas hor&#225;rias de 4 horas di&#225;rias para fun&#231;&#245;es que n&#227;o exijam especializa&#231;&#227;o, sendo para isso indispens&#225;vel uma alta rotatividade de pessoas dentro de um &#250;nico ciclo comercial, a ser promovida e agenciada por meio dos sistemas que est&#227;o dentro da plataforma.</p>
+<p>Este ciclo comercial, para al&#233;m do cumprimento das demandas habituais do mercado, serve tamb&#233;m como uma ferramenta educativa aos cidad&#227;os, principalmente aos jovens. Ele auxilia na forma&#231;&#227;o de seu conhecimento sobre o funcionamento da pr&#243;pria sociedade que os cerca at&#233; que encontrem uma voca&#231;&#227;o e, mais do que isso, com intelig&#234;ncia pol&#237;tica, assegura o trabalho mediante planejamento social atrav&#233;s da plataforma. Isso o diferencia do trabalho como mero meio de sobreviv&#234;ncia individual ao se vender o pr&#243;prio tempo para o lucro do capitalista, como &#233; na realidade atual. Trabalho esse sem o qual o cidad&#227;o permanece desalocado, perif&#233;rico, miser&#225;vel, e com o qual se torna escravizado, doente, e alienado.</p>
+<p>Todas as ferramentas de gest&#227;o do trabalho e dos meios de produ&#231;&#227;o est&#227;o na plataforma e s&#227;o coletivas, e cujas regras econ&#244;micas internas s&#227;o definidas pelos pr&#243;prios usu&#225;rios atrav&#233;s da democracia direta. O regimento sai das m&#227;os de uma pequena casta e &#233; transferido diretamente para o trabalhador por meio da aplica&#231;&#227;o, aproximando-se do ideal de comunismo global e permanente, conforme prometido pelas linhas de frente do movimento comunista no mundo.</p>
+<p>A quest&#227;o &#233; que o comunismo global e permanente nunca se concretizou por meio da maneira convencional do fazer pol&#237;tico. Novamente, eu preciso dizer que o anarquismo aponta para uma revolu&#231;&#227;o hoje e n&#227;o amanh&#227;. A Uni&#227;o Sovi&#233;tica, de tamanha import&#226;ncia na emancipa&#231;&#227;o de diversos povos ao redor do globo e na vit&#243;ria contra os nazistas durante a primeira metade do s&#233;culo XX, desfez-se, aparentemente vencida pela ideologia burguesa. Enquanto o povo vem sendo nazificado inconscientemente pela cultura do livre mercado, essa mesma burguesia, sob sua forma sionista, promove um genocidio que &#233; transmitido em tempo real para assistirmos, inertes. Dessa forma,  em que a maioria da popula&#231;&#227;o se mostra confusa, aqueles j&#225; conscientes da situa&#231;&#227;o pol&#237;tica n&#227;o disp&#245;em de meios efetivos suficientes para combater o problema em sua raiz.</p>
+<p>N&#227;o h&#225; consenso enquanto perdurar o socialismo de um pa&#237;s s&#243;; bem como n&#227;o haver&#225; consenso enquanto o movimento anarquista n&#227;o internalizar a necessidade de uma forte organiza&#231;&#227;o, de um aparato organizacional robusto e n&#227;o f&#237;sico – um tipo de governan&#231;a sem governantes, despersonalizada e descentralizada, sem fronteiras ou dom&#237;nio – cujo &#250;nico prop&#243;sito seja gerenciar demandas por meio da democracia direta.</p>
+<p>Paralelamente, &#224; medida que essa organiza&#231;&#227;o promover redes comerciais que eliminem o lucro, estar&#225; contribuindo para a emancipa&#231;&#227;o dos trabalhadores que a elas pertencerem. Uma vez que n&#227;o h&#225; patr&#227;o, todo o excedente, o lucro, (anteriormente apropriado por uma minoria) &#233; direcionado diretamente aos trabalhadores, que, por meio da plataforma, passam a ter acesso total &#224; gest&#227;o atual e ao planejamento futuro de seu meio de trabalho, utilizando para isso o painel da loja integrado &#224; plataforma para votar nos caminhos a serem tomados pelo empreendimento em quest&#227;o.</p>
+<p>Assim, afirmo que o plataformismo &#233; a forma mais justa, at&#233; ent&#227;o concebida, de organizar a sociedade por todos e para todos. Neste modelo, o cidad&#227;o deixa de ser um agente passivo da realidade social e &#233; estimulado a se tornar ativo, desempenhando as fun&#231;&#245;es de votar e propor projetos – fun&#231;&#245;es que, hoje, s&#227;o exercidas apenas por uma pequena casta, como os atuais profissionais da pol&#237;tica.</p>
+<p>No plataformismo, n&#227;o existe uma classe que viva exclusivamente para desempenhar essas tarefas, uma vez que elas foram dilu&#237;das e integradas &#224; plataforma. Todos ter&#227;o de trabalhar nas fun&#231;&#245;es comuns do mercado. O papel pol&#237;tico, diferentemente do modelo atual (que se baseia na elei&#231;&#227;o de uma personalidade, viabilizada apenas por um marketing pessoal milion&#225;rio ou muito tempo na constru&#231;&#227;o de uma visibilidade org&#226;nica), passa a focar especificamente no projeto e n&#227;o no seu proponente. Portanto, neste modelo, n&#227;o existe a necessidade de uma classe pol&#237;tica.</p>
+<p>Para encaminhar a finaliza&#231;&#227;o desta introdu&#231;&#227;o, vejamos uma r&#225;pida defini&#231;&#227;o de Plataformismo, defini&#231;&#227;o que as massas ter&#227;o ao pesquisar sobre o assunto no mesmo Gemini 2.5 Flash.</p>
+<p>“O que &#233; o Plataformismo?</p>
+<p>O plataformismo &#233; uma vertente do anarquismo que defende a necessidade de uma organiza&#231;&#227;o anarquista coesa e unificada. Sua principal ideia &#233; que, para que o anarquismo tenha sucesso na luta contra o Estado e o capitalismo, os anarquistas precisam deixar de lado a falta de organiza&#231;&#227;o e a dispers&#227;o ideol&#243;gica.</p>
+<p>Essa corrente surgiu com o documento &quot;Plataforma Organizacional da Uni&#227;o Geral de Anarquistas&quot;, escrito em 1926 por anarquistas russos exilados, como N&#233;stor Makhno. Eles refletiram sobre o fracasso do movimento anarquista na Revolu&#231;&#227;o Russa e conclu&#237;ram que a desuni&#227;o e a falta de uma estrat&#233;gia comum foram os principais fatores.</p>
+<p>Princ&#237;pios Fundamentais</p>
+<p>O plataformismo se baseia em quatro pilares para a organiza&#231;&#227;o:</p>
+<p>Unidade Te&#243;rica: Todos os membros da organiza&#231;&#227;o devem ter um entendimento comum sobre os princ&#237;pios do anarquismo. Isso evita divis&#245;es internas e garante que todos estejam lutando pelos mesmos objetivos.</p>
+<p>Unidade T&#225;tica: As decis&#245;es sobre as a&#231;&#245;es a serem tomadas devem ser coletivas e respeitadas por todos os membros. A organiza&#231;&#227;o atua como uma for&#231;a unificada, em vez de um grupo de indiv&#237;duos agindo por conta pr&#243;pria.</p>
+<p>Responsabilidade Coletiva: Cada membro &#233; respons&#225;vel pelas a&#231;&#245;es e pelo desempenho da organiza&#231;&#227;o como um todo. As falhas n&#227;o s&#227;o de um &#250;nico indiv&#237;duo, mas de todo o grupo.</p>
+<p>Federalismo: Embora a organiza&#231;&#227;o seja unificada, ela &#233; estruturada de forma federativa. Isso permite que os grupos locais tenham autonomia para agir em suas regi&#245;es, contanto que sigam os princ&#237;pios gerais da plataforma.</p>
+<p>A principal diferen&#231;a do plataformismo para outras correntes anarquistas &#233; o foco na disciplina e na coes&#227;o. Enquanto outros anarquistas valorizam a autonomia individual acima de tudo, os plataformistas veem a organiza&#231;&#227;o como uma ferramenta essencial para a revolu&#231;&#227;o. Para eles, uma organiza&#231;&#227;o forte n&#227;o &#233; um sinal de autoritarismo, mas de seriedade na luta pela liberdade.”</p>
+<p>&#201; evidente que, na &#233;poca em que foi elaborada a Plataforma Organizacional da Uni&#227;o Geral dos Anarquistas, o contexto social e tecnol&#243;gico diferia substancialmente do atual. Portanto, embora este trabalho se inspire no modelo e nos princ&#237;pios contidos no texto supracitado, ele inova, diverge de muitos pontos e, sobretudo, os adapta &#224; realidade contempor&#226;nea. Por exemplo, a quest&#227;o da despersonaliza&#231;&#227;o e descentraliza&#231;&#227;o do poder seria impens&#225;vel naquela &#233;poca, pois n&#227;o havia um meio como a internet para distribu&#237;-lo de maneira pr&#225;tica para essa finalidade.</p>
+<p>Al&#233;m das quest&#245;es tecnol&#243;gicas, como bem diz o t&#237;tulo do documento, essa vertente foi pensada para organizar apenas os pr&#243;prios anarquistas, diferente da minha vis&#227;o, que considera de suma import&#226;ncia focar naqueles que j&#225; possuem consci&#234;ncia de classe, ao mesmo tempo em que oferece din&#226;micas preestabelecidas para quem deseja cadastrar um neg&#243;cio na plataforma, sem, contudo, planificar o empreendimento. De qualquer forma, estando sujeitos a l&#243;gica da aplica&#231;&#227;o, ter&#227;o seus dados de rendimento expostos aos trabalhadores, o que visa fomentar a consci&#234;ncia de classe e, consequentemente, mitigar a influ&#234;ncia da burguesia parasita.</p>
+<p>De fato, a proposta original difere significativamente da que &#233; apresentada neste trabalho, onde o conceito de plataforma se alinha perfeitamente &#224;s chamadas plataformas digitais, comandadas por big techs que, na pr&#225;tica, orientam o desenvolvimento tecnol&#243;gico mundial. Tamb&#233;m &#233; Plataformismo Brasileiro porque significa adaptar os conceitos e o software primeiramente para a demanda do Brasil, como j&#225; dito, mas tamb&#233;m para destacar o nome “brasileiro” na hist&#243;ria do pensamento anarquista no mundo.</p>
+<p>Por essas e por outras quest&#245;es que se tornar&#227;o mais evidentes durante o desenvolvimento do projeto, encerra-se a introdu&#231;&#227;o. Nela, buscou-se apresentar de forma sint&#233;tica os pontos fundamentais deste trabalho, dada a complexidade do tema, para que o leitor obtenha uma vis&#227;o m&#237;nima de como &#233; poss&#237;vel conceber a organiza&#231;&#227;o da sociedade por meio da tecnologia e sem uma classe de governantes. Portanto, torna-se essencial um aprofundamento sobre os conceitos de anarquia para que haja clareza sobre a raz&#227;o deste nome t&#227;o especial: Nous.</p>
+<p>Al&#233;m disso, Nous, como um est&#250;dio de tecnologia brasileiro, tem o objetivo de ramificar as atividades para a &#225;rea audiovisual, principalmente anima&#231;&#245;es e desenvolvimento de jogos eletr&#244;nicos, bem como buscar parcerias para desenvolver uma linha de tecnologia brasileira que utilize a plataforma como sistema operacional unificado. Essa iniciativa visa ser uma refer&#234;ncia para empresas de economia planificada, caracter&#237;stica a ser disseminada por este novo Plataformismo Brasileiro, sempre seguindo os ideais anarquistas e comunistas, que se alinham a preceitos como o que finaliza este texto:</p>
+<p>Trabalhar todos, trabalhar menos, produzir o necess&#225;rio, distribuir tudo.</p>
+<p>Nota aos leitores: Este livro est&#225; sendo escrito e postado em tempo real, portanto, at&#233; que ele seja finalizado, voc&#234; encontrar&#225; um texto incompleto, confuso e com erros dos mais b&#225;sicos dependendo do est&#225;gio da escrita. De qualquer modo, optei por esse m&#233;todo pois &#233; preciso atualizar os interessados o quanto antes dada a import&#226;ncia deste trabalho.</p>
+
+    </article>
+    <footer class="book-footer">
+      <a class="back-link" href="index.html">← Voltar para a página principal</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const bar = document.getElementById('progressBar');
+      function updateProgress() {
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const pct = height > 0 ? Math.min(100, Math.max(0, (scrollTop / height) * 100)) : 0;
+        bar.style.width = pct + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>
