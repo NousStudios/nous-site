@@ -1,0 +1,235 @@
+/* Estilos compartilhados das páginas detalhadas de módulos (modulos/*.html) */
+.mod-hero {
+  padding: 56px 0 40px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mod-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 24px;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.mod-back:hover {
+  color: var(--text);
+}
+
+.mod-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.mod-eyebrow strong {
+  color: var(--text);
+}
+
+.mod-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  font-weight: 400;
+  line-height: 1.08;
+  margin-bottom: 16px;
+}
+
+.mod-lead {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 720px;
+}
+
+.mod-section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mod-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.mod-section-sub {
+  color: var(--muted);
+  margin-bottom: 28px;
+  max-width: 680px;
+}
+
+.mod-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--hairline);
+  border: 1px solid var(--hairline);
+}
+
+.mod-feature {
+  background: var(--surface);
+  padding: 24px;
+}
+
+.mod-feature h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.mod-feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.mod-principles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.mod-principle {
+  border: 1px solid var(--hairline);
+  background: var(--surface-elevated);
+  padding: 22px;
+  border-radius: 10px;
+}
+
+.mod-principle strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--text);
+  font-size: 14.5px;
+}
+
+.mod-principle span {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.gallery-slot {
+  border: 1px dashed var(--hairline-strong);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 190px;
+  justify-content: space-between;
+}
+
+.gallery-slot-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--subtle);
+}
+
+.gallery-slot h3 {
+  font-size: 14.5px;
+  color: var(--text);
+}
+
+.gallery-slot p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gallery-slot code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 4px 8px;
+  align-self: flex-start;
+  word-break: break-all;
+}
+
+.mod-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 36px 0 64px;
+}
+
+.mod-nav a {
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  padding: 14px 20px;
+  border-radius: 10px;
+  min-width: 210px;
+  transition: border-color var(--t-fast) var(--ease-out), background var(--t-fast) var(--ease-out);
+}
+
+.mod-nav a:hover {
+  border-color: var(--hairline-strong);
+  background: var(--surface-elevated);
+}
+
+.mod-nav small {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 4px;
+}
+
+.mod-nav strong {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.mod-note {
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+/* Hover para cards clicáveis na index.html */
+.cell-link {
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.cell-link:hover {
+  background: var(--surface-elevated);
+}
+
+.cell-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  transition: color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.cell-link:hover .cell-cta {
+  color: var(--text);
+  transform: translateX(3px);
+}

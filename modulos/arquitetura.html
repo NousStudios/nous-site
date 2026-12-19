@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>06 • Arquitetura Local-First | SuperApp Nous</title>
+  <meta name="description" content="SQLite WAL soberano em cada dispositivo, sincronização em tempo real por Wi-Fi (WebSocket + REST + UDP), malha de autocura, assinatura Ed25519 e backup em um único JSON." />
+  <link rel="icon" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../modulos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Nous — Início">
+        <img src="../assets/logo.png" alt="Logo Nous" width="30" height="30" />
+        <span class="brand-name">Nous</span>
+      </a>
+      <nav class="nav" aria-label="Navegação">
+        <a href="../index.html#modulos">Todos os Módulos</a>
+        <a href="../index.html#download">Download</a>
+        <a href="https://github.com/NousStudios/nous" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="mod-hero">
+      <div class="container">
+        <a class="mod-back" href="../index.html#modulos">← Voltar para 03 / Infraestrutura Real</a>
+        <div class="mod-eyebrow"><strong>06 / 06</strong> <span>• Arquitetura</span></div>
+        <h1 class="mod-title">Local-First &amp; Malha de Autocura</h1>
+        <p class="mod-lead">
+          Cada dispositivo opera com seu próprio banco de dados SQLite em modo WAL e conversa diretamente com os outros aparelhos da rede Wi-Fi local — garantindo velocidade instantânea, soberania sobre os dados e funcionamento contínuo mesmo sem internet.
+        </p>
+      </div>
+    </section>
+
+    <section class="mod-section">
+      <div class="container">
+        <h2>Fundamentos técnicos em produção</h2>
+        <p class="mod-section-sub"><strong>265.055 linhas</strong> de código Dart em <strong>935 arquivos</strong> e <strong>524 testes automatizados</strong> validando integridade financeira, rede e segurança.</p>
+
+        <div class="mod-features">
+          <article class="mod-feature">
+            <h3>3 Escopos de Persistência</h3>
+            <p><strong>1) Hardware local</strong> (IP, impressora física, biometria); <strong>2) Cidadão / CPF</strong> (tema, fontes, privacidade sincronizada); <strong>3) Loja / Coletivo</strong> (LWW + tombstones + fiado monotônico).</p>
+          </article>
+          <article class="mod-feature">
+            <h3>WebSocket + REST + Descoberta UDP</h3>
+            <p>Mutações locais são persistidas no SQLite, enfileiradas em Outbox quando offline e despachadas em tempo real para todos os nós online da mesma rede Wi-Fi.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Malha de Autocura de Dados e Mídias</h3>
+            <p>Fotos, áudios e PDFs ausentes em um aparelho são recuperados automaticamente do servidor local quando o usuário abre a tela correspondente.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Assinaturas Ed25519 &amp; Backup Único</h3>
+            <p>Atestos de identidade assinados criptograficamente, validação de sandbox contra Path Traversal no servidor HTTP e backup/restauração completos em um único arquivo JSON.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-section">
+      <div class="container">
+        <h2>Portfólio visual (fotos e vídeos em preparação)</h2>
+        <div class="gallery-grid">
+          <div class="gallery-slot">
+            <span class="gallery-slot-tag">Captura 01 • Rede</span>
+            <h3>Painel de Rede Local e Terminais</h3>
+            <p>Dispositivos conectados no Wi-Fi, autorização manual e status de sincronização.</p>
+            <code>assets/portfolio/arquitetura/01-rede-local.png</code>
+          </div>
+          <div class="gallery-slot">
+            <span class="gallery-slot-tag">Captura 02 • Backup</span>
+            <h3>Backup JSON e Atualização In-App</h3>
+            <p>Exportação soberana de dados e atualização automática via GitHub Releases / Wi-Fi.</p>
+            <code>assets/portfolio/arquitetura/02-backup-update.png</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="mod-nav" aria-label="Navegação entre módulos">
+        <a href="cultura.html">
+          <small>Módulo anterior</small>
+          <strong>← 05 • Cultura &amp; Mídia</strong>
+        </a>
+        <a href="comercio.html">
+          <small>Recomeçar</small>
+          <strong>01 • Comércio &amp; Autogestão →</strong>
+        </a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>

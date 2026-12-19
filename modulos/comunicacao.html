@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 • Comunicação &amp; WebRTC | SuperApp Nous</title>
+  <meta name="description" content="Mensageria soberana estilo WhatsApp com envio otimista, fila offline, autoatendimento no chat e chamadas de vídeo estilo Discord via WebRTC na rede local." />
+  <link rel="icon" href="../assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../modulos.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html" aria-label="Nous — Início">
+        <img src="../assets/logo.png" alt="Logo Nous" width="30" height="30" />
+        <span class="brand-name">Nous</span>
+      </a>
+      <nav class="nav" aria-label="Navegação">
+        <a href="../index.html#modulos">Todos os Módulos</a>
+        <a href="../index.html#download">Download</a>
+        <a href="https://github.com/NousStudios/nous" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="mod-hero">
+      <div class="container">
+        <a class="mod-back" href="../index.html#modulos">← Voltar para 03 / Infraestrutura Real</a>
+        <div class="mod-eyebrow"><strong>02 / 06</strong> <span>• Comunicação</span></div>
+        <h1 class="mod-title">Mensageria Soberana &amp; WebRTC</h1>
+        <p class="mod-lead">
+          Chat completo no padrão visual do Nous com usabilidade familiar estilo WhatsApp, fila offline confiável, autoatendimento de pedidos direto na conversa e chamadas de voz/vídeo manipuláveis no estilo Discord.
+        </p>
+      </div>
+    </section>
+
+    <section class="mod-section">
+      <div class="container">
+        <h2>O que já opera hoje neste módulo</h2>
+        <p class="mod-section-sub">Recursos ativos na versão <strong>v1.2.12 (Build 214)</strong> para conversas pessoais, equipes de lojas e salas de aula.</p>
+
+        <div class="mod-features">
+          <article class="mod-feature">
+            <h3>Conversa Direta Única &amp; Escopos Isolados</h3>
+            <p>Entre duas pessoas (CPF A e CPF B) existe exatamente uma conversa canônica. Conversas de clientes pertencem à loja (<code>lojaId</code>) e nunca poluem o chat social pessoal.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Envio 0ms, Recibos &amp; Edição</h3>
+            <p>Envio otimista com fila offline (Outbox), confirmação visual de enviada/entregue/lida, edição pelo autor com histórico, exclusão para todos em até 1 minuto, favoritos e mensagens fixadas.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Autoatendimento Dentro do Chat</h3>
+            <p>Clientes podem abrir o catálogo da loja diretamente pela conversa, personalizar itens, montar carrinho e acompanhar a comanda sem sair do mensageiro.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Chamadas de Vídeo Estilo Discord</h3>
+            <p>Palco manipulável com alternância <strong>Grade ↔ Foco</strong>, faixa horizontal de miniaturas clicáveis, zoom em tela compartilhada e badge de quantas pessoas estão online na sala.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Mini Câmera Arrastável (PiP)</h3>
+            <p>Arraste livremente a própria câmera com encaixe magnético nos 4 cantos, redimensione com toque duplo, foque a si mesmo no palco ou recolha a miniatura em uma pílula lateral.</p>
+          </article>
+          <article class="mod-feature">
+            <h3>Compartilhamento de Tela &amp; Controle</h3>
+            <p>Seletor de monitor/janela no desktop, mute individual local por participante, botão para destacar qualquer usuário na tela e barra minimizada global para continuar navegando durante a chamada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mod-section">
+      <div class="container">
+        <h2>Portfólio visual (fotos e vídeos em preparação)</h2>
+        <p class="mod-section-sub">Espaços preparados para prints reais e gravações curtas das conversas e chamadas WebRTC.</p>
+
+        <div class="gallery-grid">
+          <div class="gallery-slot">
+            <span class="gallery-slot-tag">Captura 01 • Chat</span>
+            <h3>Lista de Conversas e Chat Ativo</h3>
+            <p>Recibos de leitura, mensagens de áudio, imagens, PDFs e filtros personalizados.</p>
+            <code>assets/portfolio/comunicacao/01-chat-lista.png</code>
+          </div>
+          <div class="gallery-slot">
+            <span class="gallery-slot-tag">Captura 02 • WebRTC</span>
+            <h3>Chamada em Vídeo Estilo Discord</h3>
+            <p>Badge online, alternância Grade ↔ Foco e mini câmera arrastável.</p>
+            <code>assets/portfolio/comunicacao/02-chamada-discord.png</code>
+          </div>
+          <div class="gallery-slot">
+            <span class="gallery-slot-tag">Vídeo 01 • Demonstração</span>
+            <h3>Reorganizando a Chamada ao Vivo</h3>
+            <p>Arrastando a mini tela entre os cantos, expandindo e alternando o participante em foco.</p>
+            <code>assets/portfolio/comunicacao/03-demo-chamada.mp4</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <nav class="mod-nav" aria-label="Navegação entre módulos">
+        <a href="comercio.html">
+          <small>Módulo anterior</small>
+          <strong>← 01 • Comércio &amp; Autogestão</strong>
+        </a>
+        <a href="territorio.html">
+          <small>Próximo módulo</small>
+          <strong>03 • Território &amp; Logística →</strong>
+        </a>
+      </nav>
+    </div>
+  </main>
+</body>
+</html>
