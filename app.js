@@ -367,7 +367,7 @@
   applyI18n();
   loadLatestRelease();
   initReveal();
-  // Carrosséis horizontais (botões ‹ / › + scroll suave com rodinha do mouse)
+  // Carrosséis horizontais: setas ‹/›, drag com o mouse e scroll suave com rodinha
   document.querySelectorAll('[data-carousel-target]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const targetId = btn.getAttribute('data-carousel-target');
@@ -382,6 +382,34 @@
   ['hwCarousel', 'roadmapCarousel'].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
+
+    let pressionado = false;
+    let startX = 0;
+    let scrollInicial = 0;
+
+    el.addEventListener('mousedown', (e) => {
+      pressionado = true;
+      el.classList.add('is-dragging');
+      startX = e.pageX - el.offsetLeft;
+      scrollInicial = el.scrollLeft;
+    });
+
+    const soltar = () => {
+      pressionado = false;
+      el.classList.remove('is-dragging');
+    };
+
+    window.addEventListener('mouseup', soltar);
+    el.addEventListener('mouseleave', soltar);
+
+    el.addEventListener('mousemove', (e) => {
+      if (!pressionado) return;
+      e.preventDefault();
+      const x = e.pageX - el.offsetLeft;
+      const deslocamento = (x - startX) * 1.15;
+      el.scrollLeft = scrollInicial - deslocamento;
+    });
+
     el.addEventListener(
       'wheel',
       (e) => {
@@ -401,4 +429,46 @@
       { passive: false }
     );
   });
+
+  // Menu lateral expansível no celular (ao clicar no ícone Nous à esquerda)
+  const brandMenuBtn = document.getElementById('brandMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const mobileDrawerOverlay = document.getElementById('mobileDrawerOverlay');
+  const mobileDrawerClose = document.getElementById('mobileDrawerClose');
+
+  function fecharMenuLateral() {
+    if (!mobileDrawer || !mobileDrawerOverlay) return;
+    mobileDrawer.classList.remove('is-open');
+    mobileDrawerOverlay.classList.remove('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    mobileDrawerOverlay.setAttribute('aria-hidden', 'true');
+  }
+
+  function abrirMenuLateral() {
+    if (!mobileDrawer || !mobileDrawerOverlay) return;
+    mobileDrawer.classList.add('is-open');
+    mobileDrawerOverlay.classList.add('is-open');
+    mobileDrawer.setAttribute('aria-hidden', 'false');
+    mobileDrawerOverlay.setAttribute('aria-hidden', 'false');
+  }
+
+  if (brandMenuBtn && mobileDrawer) {
+    brandMenuBtn.addEventListener('click', (e) => {
+      if (window.innerWidth <= 820) {
+        e.preventDefault();
+        if (mobileDrawer.classList.contains('is-open')) {
+          fecharMenuLateral();
+        } else {
+          abrirMenuLateral();
+        }
+      }
+    });
+  }
+  if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', fecharMenuLateral);
+  if (mobileDrawerOverlay) mobileDrawerOverlay.addEventListener('click', fecharMenuLateral);
+  if (mobileDrawer) {
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', fecharMenuLateral);
+    });
+  }
 })();

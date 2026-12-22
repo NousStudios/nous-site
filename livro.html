@@ -165,11 +165,12 @@
   <div id="progressBar" class="progress-bar" aria-hidden="true"></div>
   <header class="reader-topbar">
     <div class="reader-topbar-inner">
-      <a class="back-link" href="index.html">← Voltar ao site</a>
+      <a id="backTopBtn" class="back-link" href="index.html">← Voltar ao site</a>
       <div class="reader-brand">
         <img src="assets/logo.png" alt="Logo Nous" width="24" height="24" />
-        <span>Livro Nous</span>
+        <span id="readerTitle">Livro Nous</span>
       </div>
+      <button id="bookLangBtn" class="back-link" type="button" aria-label="Alternar idioma">EN</button>
     </div>
   </header>
 
@@ -177,9 +178,9 @@
     <header class="book-header">
       <h1>Nous</h1>
       <p class="book-author">Leonardo Tadeu Dalosa</p>
-      <p class="book-note">Obra em produção • Plataformismo Brasileiro</p>
+      <p id="bookNote" class="book-note">Obra em produção • Plataformismo Brasileiro</p>
     </header>
-    <article class="book-content">
+    <article id="bookContentPt" class="book-content">
 <h2>Introdu&#231;&#227;o</h2>
 <p>Nous (em grego antigo , νοῦς: &#39;intelecto&#39;, &#39;mente&#39;, &#39;raz&#227;o&#39;), termo filos&#243;fico grego que n&#227;o possui uma tradu&#231;&#227;o direta para a l&#237;ngua portuguesa, significa atividade do intelecto ou da raz&#227;o, em oposi&#231;&#227;o &#224; atividade dos sentidos. Muitos autores consideram o termo como sin&#244;nimo de &quot;intelig&#234;ncia&quot; ou “pensamento&quot;.</p>
 <p>A palavra &#233; tamb&#233;m utilizada para descrever uma forma de percep&#231;&#227;o que opera dentro da mente (o &quot;olho da mente&quot;) e n&#227;o apenas atrav&#233;s dos sentidos.</p>
@@ -268,11 +269,13 @@
 <p>Nota aos leitores: Este livro est&#225; sendo escrito e postado em tempo real, portanto, at&#233; que ele seja finalizado, voc&#234; encontrar&#225; um texto incompleto, confuso e com erros dos mais b&#225;sicos dependendo do est&#225;gio da escrita. De qualquer modo, optei por esse m&#233;todo pois &#233; preciso atualizar os interessados o quanto antes dada a import&#226;ncia deste trabalho.</p>
 
     </article>
+    <article id="bookContentEn" class="book-content" hidden></article>
     <footer class="book-footer">
-      <a class="back-link" href="index.html">← Voltar para a página principal</a>
+      <a id="backFooterBtn" class="back-link" href="index.html">← Voltar para a página principal</a>
     </footer>
   </main>
 
+  <script src="data/livro-en.js"></script>
   <script>
     (function () {
       const bar = document.getElementById('progressBar');
@@ -284,6 +287,45 @@
       }
       window.addEventListener('scroll', updateProgress, { passive: true });
       updateProgress();
+
+      // Suporte PT / EN sincronizado com o site principal (nous_site_lang)
+      const ptEl = document.getElementById('bookContentPt');
+      const enEl = document.getElementById('bookContentEn');
+      const langBtn = document.getElementById('bookLangBtn');
+      const backTop = document.getElementById('backTopBtn');
+      const backFooter = document.getElementById('backFooterBtn');
+      const readerTitle = document.getElementById('readerTitle');
+      const bookNote = document.getElementById('bookNote');
+
+      if (enEl && window.NOUS_BOOK_EN) {
+        enEl.innerHTML = window.NOUS_BOOK_EN;
+      }
+
+      let lang = localStorage.getItem('nous_site_lang') || (navigator.language.startsWith('pt') ? 'pt' : 'en');
+      function aplicarIdioma() {
+        const ehEn = lang === 'en';
+        document.documentElement.lang = ehEn ? 'en' : 'pt-BR';
+        if (ptEl) ptEl.hidden = ehEn;
+        if (enEl) enEl.hidden = !ehEn;
+        if (langBtn) langBtn.textContent = ehEn ? 'PT-BR' : 'EN';
+        if (backTop) backTop.textContent = ehEn ? '← Back to site' : '← Voltar ao site';
+        if (backFooter) backFooter.textContent = ehEn ? '← Back to main page' : '← Voltar para a página principal';
+        if (readerTitle) readerTitle.textContent = ehEn ? 'Nous Book' : 'Livro Nous';
+        if (bookNote) {
+          bookNote.textContent = ehEn
+            ? 'Work in progress • Brazilian Platformism'
+            : 'Obra em produção • Plataformismo Brasileiro';
+        }
+        updateProgress();
+      }
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          lang = lang === 'pt' ? 'en' : 'pt';
+          localStorage.setItem('nous_site_lang', lang);
+          aplicarIdioma();
+        });
+      }
+      aplicarIdioma();
     })();
   </script>
 </body>
