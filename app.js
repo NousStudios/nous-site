@@ -113,7 +113,7 @@
       spec5Price: '~ R$ 950,00 / un. (R$ 2.850,00 os 3)',
       spec5Desc: 'Integrados à mesa de trabalho já existente no estúdio.',
 
-      ops1Label: 'Agentes de IA & ferramentas',
+      ops1Label: 'Agentes de IA e ferramentas',
       ops2Label: 'Internet dedicada',
       ops3Label: 'Registro INPI (Marca + Software)',
 
@@ -240,7 +240,7 @@
       spec5Price: '~ R$ 950.00 / unit (R$ 2,850.00 total)',
       spec5Desc: 'Integrated into the studio’s existing workstation desk.',
 
-      ops1Label: 'AI agents & dev tools',
+      ops1Label: 'AI agents and dev tools',
       ops2Label: 'Dedicated internet',
       ops3Label: 'INPI Brazil (Trademark + Software)',
 
@@ -367,4 +367,38 @@
   applyI18n();
   loadLatestRelease();
   initReveal();
+  // Carrosséis horizontais (botões ‹ / › + scroll suave com rodinha do mouse)
+  document.querySelectorAll('[data-carousel-target]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-carousel-target');
+      const dir = Number(btn.getAttribute('data-carousel-dir') || '1');
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollBy({ left: dir * 340, behavior: 'smooth' });
+      }
+    });
+  });
+
+  ['hwCarousel', 'roadmapCarousel'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener(
+      'wheel',
+      (e) => {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          const maxScroll = el.scrollWidth - el.clientWidth;
+          if (maxScroll <= 0) return;
+          const indoDir = e.deltaY > 0;
+          const podeRolar = indoDir
+            ? el.scrollLeft < maxScroll - 1
+            : el.scrollLeft > 1;
+          if (podeRolar) {
+            e.preventDefault();
+            el.scrollLeft += e.deltaY;
+          }
+        }
+      },
+      { passive: false }
+    );
+  });
 })();

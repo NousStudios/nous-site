@@ -1297,14 +1297,9 @@ button:focus-visible {
 /* Financiamento Coletivo */
 .funding-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
-}
-
-@media (min-width: 900px) {
-  .funding-grid {
-    grid-template-columns: 1.25fr 0.85fr;
-  }
+  max-width: 100%;
 }
 
 .funding-specs,
@@ -1313,6 +1308,86 @@ button:focus-visible {
   border-radius: 16px;
   padding: 30px;
   background: var(--surface);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.funding-contribute {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.funding-contribute .pix-box {
+  justify-content: space-between;
+  text-align: left;
+}
+
+.funding-contribute .contrib-links {
+  justify-content: center;
+}
+
+.carousel-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.carousel-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  background: var(--surface-elevated);
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.carousel-arrow-btn:hover {
+  background: var(--surface-hover);
+  transform: scale(1.06);
+}
+
+.hw-carousel,
+.roadmap-grid {
+  max-width: 100%;
+  min-width: 0;
+  width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hw-carousel::-webkit-scrollbar,
+.roadmap-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.hw-carousel::-webkit-scrollbar-track,
+.roadmap-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 99px;
+}
+
+.hw-carousel::-webkit-scrollbar-thumb,
+.roadmap-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 99px;
 }
 
 .specs-header {

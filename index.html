@@ -392,9 +392,15 @@
               <span class="specs-source" data-i18n="specsSource">2 opções fortes de mercado por item</span>
             </div>
 
-            <span class="hw-scroll-hint">↔ Deslize para explorar cada peça e comparar as 2 opções</span>
+            <div class="carousel-toolbar">
+              <span class="hw-scroll-hint" style="margin-bottom: 0;">↔ Deslize ou use as setas para comparar as 2 opções</span>
+              <div class="carousel-arrows">
+                <button class="carousel-arrow-btn" type="button" data-carousel-target="hwCarousel" data-carousel-dir="-1" aria-label="Rolar peças para a esquerda">‹</button>
+                <button class="carousel-arrow-btn" type="button" data-carousel-target="hwCarousel" data-carousel-dir="1" aria-label="Rolar peças para a direita">›</button>
+              </div>
+            </div>
 
-            <div class="hw-carousel" role="region" aria-label="Comparativo interativo das peças do estúdio">
+            <div id="hwCarousel" class="hw-carousel" role="region" aria-label="Comparativo interativo das peças do estúdio">
               <article class="hw-card">
                 <div class="hw-media">
                   <img src="assets/hardware/cpu.jpg" alt="Processador de alta performance" loading="lazy" />
@@ -555,11 +561,15 @@
             </div>
 
             <div class="domain-badge-ok">✓ Domínio oficial <strong>nousstudios.com.br</strong> já garantido por 10 anos</div>
-            <div style="margin-top: 10px;">
-              <span class="hw-scroll-hint">↔ Deslize para ver cada etapa até o banco digital oficial</span>
+            <div class="carousel-toolbar" style="margin-top: 10px;">
+              <span class="hw-scroll-hint" style="margin-bottom: 0;">↔ Deslize ou use as setas para ver cada etapa até o banco digital oficial</span>
+              <div class="carousel-arrows">
+                <button class="carousel-arrow-btn" type="button" data-carousel-target="roadmapCarousel" data-carousel-dir="-1" aria-label="Rolar etapas para a esquerda">‹</button>
+                <button class="carousel-arrow-btn" type="button" data-carousel-target="roadmapCarousel" data-carousel-dir="1" aria-label="Rolar etapas para a direita">›</button>
+              </div>
             </div>
 
-            <div class="roadmap-grid" role="region" aria-label="Etapas para ficarmos online">
+            <div id="roadmapCarousel" class="roadmap-grid" role="region" aria-label="Etapas para ficarmos online">
               <article class="roadmap-card">
                 <div class="roadmap-step-top">
                   <span class="roadmap-num">01</span>
