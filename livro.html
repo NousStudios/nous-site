@@ -159,6 +159,44 @@
       html { scroll-behavior: auto; }
       .back-link { transition: none; }
     }
+    .book-content p {
+      text-align: justify;
+      hyphens: auto;
+    }
+    .book-epigraph {
+      margin: 24px 0 36px;
+      padding: 18px 22px 14px;
+      border-left: 2px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .book-epigraph p {
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+    .book-epigraph p:last-of-type {
+      margin-bottom: 8px;
+    }
+    .book-source {
+      display: block;
+      text-align: right;
+      font-style: italic;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      color: var(--subtle);
+      margin-top: 6px;
+    }
+    @media (max-width: 640px) {
+      .book-content p,
+      .book-epigraph p {
+        text-align: left;
+      }
+      .book-epigraph {
+        padding: 14px 16px 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -182,6 +220,7 @@
     </header>
     <article id="bookContentPt" class="book-content">
 <h2>Introdu&#231;&#227;o</h2>
+<blockquote class="book-epigraph">
 <p>Nous (em grego antigo , νοῦς: &#39;intelecto&#39;, &#39;mente&#39;, &#39;raz&#227;o&#39;), termo filos&#243;fico grego que n&#227;o possui uma tradu&#231;&#227;o direta para a l&#237;ngua portuguesa, significa atividade do intelecto ou da raz&#227;o, em oposi&#231;&#227;o &#224; atividade dos sentidos. Muitos autores consideram o termo como sin&#244;nimo de &quot;intelig&#234;ncia&quot; ou “pensamento&quot;.</p>
 <p>A palavra &#233; tamb&#233;m utilizada para descrever uma forma de percep&#231;&#227;o que opera dentro da mente (o &quot;olho da mente&quot;) e n&#227;o apenas atrav&#233;s dos sentidos.</p>
 <p>O significado amb&#237;guo do termo &#233; resultado de sua constante apropria&#231;&#227;o por diversos fil&#243;sofos, para denominar diferentes conceitos e ideias. Nous pode referir-se, a depender do fil&#243;sofo e do contexto, a uma faculdade mental ou caracter&#237;stica; outras vezes, a uma correspondente qualidade do Universo ou de Deus.</p>
@@ -190,7 +229,8 @@
 <p>Plat&#227;o define nous como a parte racional e imortal da alma e tamb&#233;m herda o conceito c&#243;smico de mente universal. &#201; o divino e atemporal pensamento no qual as grandes verdades e conclus&#245;es emergem imediatamente, sem necessidade de linguagem ou premissas.</p>
 <p>Arist&#243;teles, na Metaf&#237;sica (XII, 7, 1072 b), identifica o nous divino como o primeiro motor das coisas, aquilo que move o todo na qualidade de causa final, distinguindo entre nous ativo e passivo: o passivo &#233; afetado pelo conhecimento, enquanto o ativo (Da Alma, III, 5, 430 a) &#233; a eterna causa primeira de todas as subsequentes causas do mundo. Tamb&#233;m a Arist&#243;teles se deve a no&#231;&#227;o de nous como a faculdade da alma de intuir os princ&#237;pios indemonstr&#225;veis, o que &#233; traduzido por intelecto (&#201;tica a Nic&#244;maco, VI, 6, 1440 a 31 e seguintes). Arist&#243;teles considerava o intelecto como a parte imortal e perp&#233;tua da alma.</p>
 <p>Plotino (En&#233;adas, V, 9, 2-4; VI, 8, 17) descreveu nous como sendo umas das emana&#231;&#245;es do ser divino.</p>
-<p>Wikip&#233;dia</p>
+<cite class="book-source">Wikip&#233;dia</cite>
+</blockquote>
 <p>Com o aux&#237;lio do texto acima, pretendo apresentar, nesta introdu&#231;&#227;o, alguns argumentos norteadores e uma defini&#231;&#227;o para este trabalho: a manifesta&#231;&#227;o computacional do conceito Nous. Tal manifesta&#231;&#227;o deve corresponder &#224; realidade pol&#237;tica, o Estado, mas agora configurado como uma plataforma que visa  unificar as institui&#231;&#245;es que fazem a ponte entre o cidad&#227;o e os recursos da sociedade, bem como a sua administra&#231;&#227;o. Exatamente do mesmo modo, o Nous, ao subsidiar e administrar cada experi&#234;ncia individual de nossa pr&#243;pria consci&#234;ncia, atua como um interpretador universal dos dados da sensibilidade. Ambas as ideias residem na Arch&#233;, na origem da pr&#243;pria condi&#231;&#227;o de exist&#234;ncia humana. O Estado, sendo a causa e condi&#231;&#227;o do animal pol&#237;tico e, portanto, da sociedade como um todo, e a mente ou o Nous, sendo o &#226;mago da experi&#234;ncia sens&#237;vel e, logo, causa e condi&#231;&#227;o da pr&#243;pria realidade.</p>
 <p>O intuito &#233; estabelecer um plataformismo com ajuda da aplica&#231;&#227;o, concebida como uma forte organiza&#231;&#227;o voltada &#224; tomada e &#224; reg&#234;ncia dos meios de produ&#231;&#227;o por parte da classe trabalhadora, para que possamos alcan&#231;ar o t&#227;o sonhado comunismo: uma sociedade global sem classes sociais, onde os meios de produ&#231;&#227;o pertencem aos trabalhadores. Isso significa conceder aos usu&#225;rios a ger&#234;ncia m&#225;xima dos sistemas internos da aplica&#231;&#227;o, ou melhor, da plataforma, que traduz de maneira visual toda a microgest&#227;o aprovada pelos pr&#243;prios usu&#225;rios no que hoje compreendemos ser a administra&#231;&#227;o dos recursos do Estado. Dessa forma, promove-se uma organiza&#231;&#227;o do poder pol&#237;tico descentralizada e despersonalizada, em dire&#231;&#227;o &#224; emancipa&#231;&#227;o dos trabalhadores.</p>
 <p>Neste livro, voc&#234; encontrar&#225; uma proposta para se chegar &#224; revolu&#231;&#227;o de forma org&#226;nica, conforme meu pr&#243;prio entendimento, a qual chamo de Plataformismo Brasileiro. A proposta visa orientar o desenvolvimento de um software que simule uma Mente Coletiva no que tange &#224; organiza&#231;&#227;o da estrutura social e econ&#244;mica, para que, pela primeira vez na hist&#243;ria da civiliza&#231;&#227;o, tenhamos um meio pelo qual cada cidad&#227;o deste planeta tenha igual peso na decis&#227;o das coisas que influenciam a sociedade como um todo, eliminando completamente a necessidade de uma classe governante atrav&#233;s da substitui&#231;&#227;o dos modelos de governo atuais pelo modelo plataformista — descentralizado e despersonalizado.</p>

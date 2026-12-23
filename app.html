@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>O Aplicativo • Nous Studios</title>
+  <meta name="description" content="Download e módulos do SuperApp Nous: PDV, mensageria soberana, mapa aberto, ágora e laboratório real Laricas." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a id="brandMenuBtn" class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Nous" width="30" height="30" />
+        <span class="brand-name">Nous</span>
+        <span class="brand-menu-hint" aria-hidden="true">▾</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+        <a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a>
+        <a href="obra.html" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</a>
+        <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
+        <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="langBtn" class="lang-btn" type="button">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="mobile-drawer-brand"><img src="assets/logo.png" alt="Logo Nous" width="28" height="28" /><span>Nous</span></div>
+      <button id="mobileDrawerClose" class="mobile-drawer-close" type="button">×</button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+      <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
+      <a href="obra.html" data-pt="Jogos, Audiovisual e Livro" data-en="Games, Media and Book">Jogos, Audiovisual e Livro</a>
+      <a href="livro.html" data-pt="Ler Livro Nous" data-en="Read Nous Book">Ler Livro Nous</a>
+      <a href="comunidade.html" data-pt="Comunidade e Meta 72" data-en="Community and Goal 72">Comunidade e Meta 72</a>
+      <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section id="download" class="editorial-hero">
+      <div class="editorial-narrow editorial-hero-center">
+        <p class="editorial-kicker" data-pt="Download oficial" data-en="Official download">Download oficial</p>
+        <h1 class="editorial-h1" data-pt="O Aplicativo" data-en="The App">O Aplicativo</h1>
+        <p class="editorial-lead" data-pt="Funciona offline, sincroniza pelo Wi-Fi local e publica sua vitrine na internet em um clique via túnel Cloudflare." data-en="Works offline, syncs over local Wi-Fi, and publishes your storefront online in one click via Cloudflare tunnel.">Funciona offline, sincroniza pelo Wi-Fi local e publica sua vitrine na internet em um clique via túnel Cloudflare.</p>
+        <p id="releaseMeta" class="work-meta" style="margin-top: 14px;" data-pt="Buscando última versão..." data-en="Checking latest release...">Buscando última versão...</p>
+        <div class="editorial-actions">
+          <a id="btnDlWin" class="btn btn-primary" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Baixar para Windows" data-en="Download for Windows">Baixar para Windows</a>
+          <a id="btnDlApk" class="btn btn-outline" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Baixar APK Android" data-en="Download Android APK">Baixar APK Android</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="editorial-wrap">
+        <p class="editorial-kicker" data-pt="O que já existe dentro do Nous" data-en="What is already inside Nous">O que já existe dentro do Nous</p>
+        <h2 class="editorial-h2" data-pt="Seis frentes reais" data-en="Six real pillars">Seis frentes reais</h2>
+        <div class="open-grid">
+          <article class="open-item">
+            <h3 data-pt="PDV Participativo e Financeiro" data-en="Participatory POS and Finance">PDV Participativo e Financeiro</h3>
+            <p data-pt="Caixa, estoque, impressão térmica, catálogo web e livro-caixa aberto para todos os trabalhadores." data-en="Cash register, inventory, thermal printing, web catalog, and open ledger for all workers.">Caixa, estoque, impressão térmica, catálogo web e livro-caixa aberto para todos os trabalhadores.</p>
+            <a class="open-item-link" href="modulos/comercio.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+          <article class="open-item">
+            <h3 data-pt="Mensageria Soberana e WebRTC" data-en="Sovereign Messaging and WebRTC">Mensageria Soberana e WebRTC</h3>
+            <p data-pt="Conversas diretas, grupos, áudio, documentos e chamadas com tela compartilhada." data-en="Direct chats, groups, audio, documents, and calls with screen sharing.">Conversas diretas, grupos, áudio, documentos e chamadas com tela compartilhada.</p>
+            <a class="open-item-link" href="modulos/comunicacao.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+          <article class="open-item">
+            <h3 data-pt="Mapa Aberto e Fretes" data-en="Open Maps and Delivery">Mapa Aberto e Fretes</h3>
+            <p data-pt="Rotas reais sem Google Maps, negociação direta e transparência nas entregas." data-en="Real routes without Google Maps, direct negotiation, and transparent deliveries.">Rotas reais sem Google Maps, negociação direta e transparência nas entregas.</p>
+            <a class="open-item-link" href="modulos/territorio.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+          <article class="open-item">
+            <h3 data-pt="Ágora, Educação e Saúde" data-en="Agora, Education and Health">Ágora, Educação e Saúde</h3>
+            <p data-pt="Deliberação pública, cursos autogeridos e atendimento sob sigilo estrito." data-en="Public deliberation, self-managed courses, and strictly confidential care.">Deliberação pública, cursos autogeridos e atendimento sob sigilo estrito.</p>
+            <a class="open-item-link" href="modulos/autogestao.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+          <article class="open-item">
+            <h3 data-pt="Timeline e Player Universal" data-en="Timeline and Universal Player">Timeline e Player Universal</h3>
+            <p data-pt="Feed sem algoritmo predatório, leitor de PDF, áudio e vídeo num só player." data-en="Feed without predatory algorithms, PDF reader, audio, and video in one player.">Feed sem algoritmo predatório, leitor de PDF, áudio e vídeo num só player.</p>
+            <a class="open-item-link" href="modulos/cultura.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+          <article class="open-item">
+            <h3 data-pt="Local-First e Autocura" data-en="Local-First and Self-Healing">Local-First e Autocura</h3>
+            <p data-pt="Identidade por CPF, banco local em cada aparelho e sincronização automática." data-en="Identity by CPF, local database on each device, and automatic sync.">Identidade por CPF, banco local em cada aparelho e sincronização automática.</p>
+            <a class="open-item-link" href="modulos/arquitetura.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="editorial-wrap">
+        <div class="split-feature">
+          <img src="assets/laricas.png" alt="Logo do restaurante autogerido Laricas" width="150" height="150" />
+          <div class="editorial-prose">
+            <p class="editorial-kicker" data-pt="Prática real" data-en="Real-world practice">Prática real</p>
+            <h2 class="editorial-h2">Laricas</h2>
+            <p data-pt="Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no Nous no dia a dia e fortalece a cultura periférica local." data-en="Worker self-managed delivery restaurant — focused on açaí, cupuaçu, and meals — already running daily on Nous and strengthening local grassroots culture.">Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no Nous no dia a dia e fortalece a cultura periférica local.</p>
+            <a class="open-item-link" href="https://apoia.se/laricas" target="_blank" rel="noopener noreferrer" data-pt="Apoiar o Laricas no APOIA.se →" data-en="Support Laricas on APOIA.se →">Apoiar o Laricas no APOIA.se →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="assets/logo.png" alt="Nous" width="24" height="24" /><span data-pt="Nous Studios — Propriedade coletiva e autogestão aberta." data-en="Nous Studios — Collective ownership and open self-management.">Nous Studios — Propriedade coletiva e autogestão aberta.</span></div>
+      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="obra.html" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a></div>
+    </div>
+  </footer>
+  <script src="site-shell.js"></script>
+</body>
+</html>

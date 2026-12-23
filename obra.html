@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jogos, Audiovisual e Livro • Nous Studios</title>
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a id="brandMenuBtn" class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Nous" width="30" height="30" />
+        <span class="brand-name">Nous</span>
+        <span class="brand-menu-hint" aria-hidden="true">▾</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+        <a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a>
+        <a href="obra.html" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</a>
+        <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
+        <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
+      </nav>
+      <div class="topbar-actions"><button id="langBtn" class="lang-btn" type="button">EN</button></div>
+    </div>
+  </header>
+
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="mobile-drawer-brand"><img src="assets/logo.png" alt="Logo Nous" width="28" height="28" /><span>Nous</span></div>
+      <button id="mobileDrawerClose" class="mobile-drawer-close" type="button">×</button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+      <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
+      <a href="obra.html" data-pt="Jogos, Audiovisual e Livro" data-en="Games, Media and Book">Jogos, Audiovisual e Livro</a>
+      <a href="livro.html" data-pt="Ler Livro Nous" data-en="Read Nous Book">Ler Livro Nous</a>
+      <a href="comunidade.html" data-pt="Comunidade e Meta 72" data-en="Community and Goal 72">Comunidade e Meta 72</a>
+      <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="editorial-hero">
+      <div class="editorial-narrow editorial-hero-center">
+        <p class="editorial-kicker" data-pt="Cultura e ficção" data-en="Culture and fiction">Cultura e ficção</p>
+        <h1 class="editorial-h1" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</h1>
+        <p class="editorial-lead" data-pt="Antes do software, nasceu a vontade de contar histórias. Os jogos e o livro carregam a mesma raiz política do Nous." data-en="Before the software came the desire to tell stories. Our games and book carry the same political root as Nous.">Antes do software, nasceu a vontade de contar histórias. Os jogos e o livro carregam a mesma raiz política do Nous.</p>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="editorial-wrap">
+        <article class="work-feature">
+          <img src="assets/arkhein.jpg" alt="Arte de Arkhein" />
+          <div class="editorial-prose">
+            <p class="work-meta" data-pt="Jogo principal • Em desenvolvimento" data-en="Flagship game • In development">Jogo principal • Em desenvolvimento</p>
+            <h2 class="editorial-h2">Arkhein</h2>
+            <p data-pt="Uma obra autoral nascida da pergunta que originou tudo: o que significa governar (planejar) sem uma classe governante? Um dos focos centrais da nossa meta de 72 desenvolvedores." data-en="An original work born from the question that started it all: what does it mean to govern (plan) without a ruling class? One of the core focuses of our goal of 72 developers.">Uma obra autoral nascida da pergunta que originou tudo: o que significa governar (planejar) sem uma classe governante? Um dos focos centrais da nossa meta de 72 desenvolvedores.</p>
+          </div>
+        </article>
+
+        <article class="work-feature">
+          <img src="assets/friends-vs-pigs.jpg" alt="Arte de Friends vs Pigs" />
+          <div class="editorial-prose">
+            <p class="work-meta" data-pt="Jogo autoral • Estúdio Nous" data-en="Original game • Nous Studio">Jogo autoral • Estúdio Nous</p>
+            <h2 class="editorial-h2">Friends vs Pigs</h2>
+            <p data-pt="Parte da caminhada criativa da Nous Studios, unindo crítica social, humor ácido e direção de arte independente." data-en="Part of Nous Studios' creative journey, uniting social critique, sharp humor, and independent art direction.">Parte da caminhada criativa da Nous Studios, unindo crítica social, humor ácido e direção de arte independente.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="editorial-narrow editorial-prose" style="text-align: center;">
+        <p class="editorial-kicker" data-pt="Leitura aberta" data-en="Open reading">Leitura aberta</p>
+        <h2 class="editorial-h2" data-pt="Livro Nous — Plataformismo Brasileiro" data-en="Nous Book — Brazilian Platformism">Livro Nous — Plataformismo Brasileiro</h2>
+        <p data-pt="Escrito e publicado em tempo real por Leonardo Tadeu Dalosa. Disponível em português e inglês." data-en="Written and published in real time by Leonardo Tadeu Dalosa. Available in Portuguese and English.">Escrito e publicado em tempo real por Leonardo Tadeu Dalosa. Disponível em português e inglês.</p>
+        <div class="editorial-actions">
+          <a class="btn btn-primary" href="livro.html" data-pt="Abrir leitura do livro" data-en="Open book reader">Abrir leitura do livro</a>
+          <a class="btn btn-outline" href="https://www.youtube.com/@NousStudios" target="_blank" rel="noopener noreferrer" data-pt="Canal no YouTube" data-en="YouTube channel">Canal no YouTube</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="assets/logo.png" alt="Nous" width="24" height="24" /><span data-pt="Nous Studios — Propriedade coletiva e autogestão aberta." data-en="Nous Studios — Collective ownership and open self-management.">Nous Studios — Propriedade coletiva e autogestão aberta.</span></div>
+      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a></div>
+    </div>
+  </footer>
+  <script src="site-shell.js"></script>
+</body>
+</html>

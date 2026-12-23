@@ -1,0 +1,350 @@
+/* ==========================================================================
+   Nous Studios — Sistema Editorial (Menos caixas, mais espaço, mais alma)
+   ========================================================================== */
+
+.editorial-wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.editorial-narrow {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.editorial-hero {
+  padding: 88px 0 64px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.editorial-hero-center {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.editorial-logo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  border: 1px solid var(--hairline-strong);
+  margin-bottom: 22px;
+  object-fit: cover;
+}
+
+.editorial-kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--subtle);
+  margin-bottom: 14px;
+}
+
+.editorial-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(46px, 9vw, 84px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.editorial-lead {
+  margin-top: 20px;
+  font-size: clamp(16px, 2.2vw, 20px);
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 640px;
+}
+
+.editorial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.editorial-section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.editorial-section:last-of-type {
+  border-bottom: none;
+}
+
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 18px;
+  color: var(--text);
+}
+
+.editorial-prose p {
+  color: #d4d4d4;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 18px;
+}
+
+.editorial-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-quote {
+  margin: 34px 0;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid var(--text);
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3.4vw, 30px);
+  line-height: 1.3;
+  color: var(--text);
+}
+
+/* Índice de Portas (substitui cards genéricos por linhas editoriais) */
+.door-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--hairline);
+}
+
+.door-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 26px 8px;
+  border-bottom: 1px solid var(--hairline);
+  transition: padding-left 220ms var(--ease-out), background 220ms var(--ease-out);
+}
+
+.door-item:hover {
+  padding-left: 18px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.door-num {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--subtle);
+}
+
+.door-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3.6vw, 32px);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.door-desc {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.door-arrow {
+  font-size: 22px;
+  color: var(--muted);
+  transition: transform 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+.door-item:hover .door-arrow {
+  transform: translateX(6px);
+  color: var(--text);
+}
+
+/* Lista aberta de módulos / itens sem caixinhas fechadas */
+.open-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 40px;
+  margin-top: 28px;
+}
+
+.open-item {
+  border-top: 1px solid var(--hairline);
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.open-item h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.open-item p {
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.open-item-link {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: gap 180ms var(--ease-out);
+}
+
+.open-item-link:hover {
+  gap: 10px;
+}
+
+/* Bloco de Destaque do Laboratório (Laricas) */
+.split-feature {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 32px;
+  align-items: center;
+}
+
+.split-feature img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--hairline);
+}
+
+/* Jogos em vitrine limpa */
+.work-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  padding: 36px 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.work-feature:last-child {
+  border-bottom: none;
+}
+
+.work-feature img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid var(--hairline);
+  transition: transform 420ms var(--ease-out);
+}
+
+.work-feature:hover img {
+  transform: scale(1.02);
+}
+
+.work-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+}
+
+/* Meta 72 limpa, respirando direto no preto */
+.meta-72-open {
+  text-align: center;
+  padding: 56px 12px 24px;
+}
+
+.meta-72-open .meta-72-number {
+  font-family: var(--font-display);
+  font-size: clamp(112px, 22vw, 196px);
+  line-height: 0.86;
+  color: var(--text);
+  display: block;
+  margin: 12px 0 18px;
+}
+
+.meta-72-open .meta-72-progress {
+  max-width: 360px;
+  margin: 0 auto 20px;
+}
+
+/* Linha limpa de apoio / pix sem caixas apertadas */
+.pix-clean {
+  margin: 28px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.pix-clean-key {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  color: var(--text);
+  word-break: break-all;
+}
+
+/* Mobile-first impecável */
+@media (max-width: 760px) {
+  .editorial-wrap,
+  .editorial-narrow {
+    padding: 0 18px;
+  }
+
+  .editorial-hero {
+    padding: 52px 0 42px;
+  }
+
+  .editorial-section {
+    padding: 46px 0;
+  }
+
+  .door-item {
+    grid-template-columns: 36px 1fr auto;
+    gap: 12px;
+    padding: 20px 2px;
+  }
+
+  .open-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .split-feature,
+  .work-feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .split-feature img {
+    width: 112px;
+    height: 112px;
+  }
+
+  .editorial-actions {
+    width: 100%;
+  }
+
+  .editorial-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pix-clean .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
