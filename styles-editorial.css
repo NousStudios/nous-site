@@ -144,6 +144,152 @@
   display: block;
 }
 
+/* ==========================================================================
+   Rede Nous — Órbita Circular Interativa
+   ========================================================================== */
+.orbit-stage {
+  position: relative;
+  width: min(460px, 88vw);
+  height: min(460px, 88vw);
+  margin: 28px auto 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orbit-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px dashed rgba(255, 255, 255, 0.18);
+  animation: nousOrbitSpin 28s linear infinite;
+}
+
+.orbit-stage:hover .orbit-ring {
+  animation-play-state: paused;
+}
+
+.orbit-stage:hover .orbit-node-inner {
+  animation-play-state: paused;
+}
+
+.orbit-center {
+  position: absolute;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: #000000;
+  border: 1px solid var(--hairline-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 36px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.orbit-center img {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.orbit-node {
+  position: absolute;
+  width: 108px;
+  height: 108px;
+  margin-left: -54px;
+  margin-top: -54px;
+  top: 50%;
+  left: 50%;
+  text-decoration: none;
+  z-index: 3;
+}
+
+.orbit-node-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  animation: nousOrbitCounterSpin 28s linear infinite;
+}
+
+.orbit-logo {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--hairline-strong);
+  background: #000000;
+  transition: transform 220ms var(--ease-out), border-color 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
+}
+
+.orbit-node:hover .orbit-logo {
+  transform: scale(1.12);
+  border-color: var(--text);
+  box-shadow: 0 0 28px rgba(255, 255, 255, 0.3);
+}
+
+.orbit-label {
+  font-family: var(--font-display);
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+@keyframes nousOrbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes nousOrbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+@media (max-width: 520px) {
+  .orbit-center {
+    width: 72px;
+    height: 72px;
+  }
+  .orbit-center img {
+    width: 44px;
+    height: 44px;
+  }
+  .orbit-node {
+    width: 88px;
+    height: 88px;
+    margin-left: -44px;
+    margin-top: -44px;
+  }
+  .orbit-logo {
+    width: 68px;
+    height: 68px;
+  }
+}
+
+.store-hero-logo {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--hairline-strong);
+  margin-bottom: 22px;
+}
+
+.store-note {
+  margin-top: 16px;
+  font-size: 12.5px;
+  color: var(--subtle);
+  max-width: 460px;
+}
+
 .editorial-actions {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rede Nous • Negócios e Coletivos no SuperApp</title>
+  <meta name="description" content="Conheça os comércios e coletivos que já operam com autonomia no SuperApp Nous." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-editorial.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a id="brandMenuBtn" class="brand" href="index.html">
+        <img src="assets/logo.png" alt="Logo Nous" width="32" height="32" />
+        <span class="brand-menu-hint" aria-hidden="true">▾</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+        <a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a>
+        <a href="rede.html" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</a>
+        <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
+        <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
+        <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
+      </nav>
+      <div class="topbar-actions"><button id="langBtn" class="lang-btn" type="button">PT-BR</button></div>
+    </div>
+  </header>
+
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="mobile-drawer-brand"><img src="assets/logo.png" alt="Logo Nous" width="28" height="28" /><span>Nous</span></div>
+      <button id="mobileDrawerClose" class="mobile-drawer-close" type="button">×</button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+      <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
+      <a href="rede.html" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</a>
+      <a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a>
+      <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+      <a href="comunidade.html" data-pt="Comunidade e os 72" data-en="Community and the 72">Comunidade e os 72</a>
+      <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="editorial-hero" style="border-bottom: none;">
+      <div class="editorial-narrow editorial-hero-center">
+        <p class="editorial-kicker" data-pt="Prática real" data-en="Real-world practice">Prática real</p>
+        <h1 class="editorial-h1" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</h1>
+        <p class="editorial-lead" data-pt="Negócios e coletivos que já operam no SuperApp. Toque em uma logo para conhecer a história, os horários, as redes e o catálogo." data-en="Businesses and collectives already running on the SuperApp. Tap a logo to explore their story, hours, socials, and catalog.">Negócios e coletivos que já operam no SuperApp. Toque em uma logo para conhecer a história, os horários, as redes e o catálogo.</p>
+
+        <div class="orbit-stage" aria-label="Órbita circular da Rede Nous">
+          <div class="orbit-center">
+            <img src="assets/logo.png" alt="Nous" width="58" height="58" />
+          </div>
+          <div class="orbit-ring" id="orbitRing">
+            <a class="orbit-node" href="lojas/laricas.html" data-angle="0" aria-label="Laricas">
+              <div class="orbit-node-inner">
+                <img class="orbit-logo" src="assets/laricas.png" alt="Logo Laricas" />
+                <span class="orbit-label">Laricas</span>
+              </div>
+            </a>
+            <a class="orbit-node" href="lojas/providence.html" data-angle="180" aria-label="Providence Refeições">
+              <div class="orbit-node-inner">
+                <img class="orbit-logo" src="assets/providence.png" alt="Logo Providence Refeições" />
+                <span class="orbit-label">Providence</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="editorial-section">
+      <div class="editorial-wrap">
+        <nav class="door-list" aria-label="Lojas da Rede Nous">
+          <a class="door-item" href="lojas/laricas.html">
+            <span class="door-num">01</span>
+            <div>
+              <div class="door-title">Laricas</div>
+              <div class="door-desc" data-pt="Restaurante delivery autogerido — açaí, cupuaçu e refeições." data-en="Worker self-managed delivery restaurant — açaí, cupuaçu, and meals.">Restaurante delivery autogerido — açaí, cupuaçu e refeições.</div>
+            </div>
+            <span class="door-arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="door-item" href="lojas/providence.html">
+            <span class="door-num">02</span>
+            <div>
+              <div class="door-title">Providence Refeições</div>
+              <div class="door-desc" data-pt="Marmitaria delivery no Parque Residencial da Lealdade — comida caseira." data-en="Homemade meal delivery at Parque Residencial da Lealdade.">Marmitaria delivery no Parque Residencial da Lealdade — comida caseira.</div>
+            </div>
+            <span class="door-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><img src="assets/logo.png" alt="Nous" width="24" height="24" /><span data-pt="Nous Studios — Propriedade coletiva e autogestão aberta." data-en="Nous Studios — Collective ownership and open self-management.">Nous Studios — Propriedade coletiva e autogestão aberta.</span></div>
+      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a><a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a></div>
+    </div>
+  </footer>
+
+  <script src="site-shell.js"></script>
+  <script>
+    (function () {
+      const ring = document.getElementById('orbitRing');
+      if (!ring) return;
+      const nodes = ring.querySelectorAll('.orbit-node');
+      function positionNodes() {
+        const radius = ring.offsetWidth / 2;
+        nodes.forEach((node, i) => {
+          const angleDeg = (360 / nodes.length) * i;
+          const rad = (angleDeg * Math.PI) / 180;
+          node.style.transform = `translate(${Math.cos(rad) * radius}px, ${Math.sin(rad) * radius}px)`;
+        });
+      }
+      window.addEventListener('resize', positionNodes);
+      positionNodes();
+    })();
+  </script>
+</body>
+</html>
