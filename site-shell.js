@@ -149,12 +149,15 @@
       .catch(() => {});
   }
 
-  // Vídeo manifesto e série de 22 episódios em obra.html
+  // Vídeo manifesto e série de 22 episódios em obra.html (chaves reais de data/videos.js)
   const mainVideoBox = document.getElementById('mainVideoBox');
   const reelBox = document.getElementById('reelBox');
-  if (mainVideoBox && window.NOUS_VIDEOS && window.NOUS_VIDEOS.main) {
-    const id = window.NOUS_VIDEOS.main;
-    mainVideoBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Manifesto Nous" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  if (mainVideoBox && window.NOUS_VIDEOS && window.NOUS_VIDEOS.principal) {
+    const p = window.NOUS_VIDEOS.principal;
+    const id = p.youtubeId;
+    if (id) {
+      mainVideoBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${p.titulo || 'Manifesto Nous'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    }
   }
   if (reelBox && window.NOUS_VIDEOS && Array.isArray(window.NOUS_VIDEOS.reels) && window.NOUS_VIDEOS.reels.length) {
     const reels = window.NOUS_VIDEOS.reels;
@@ -165,9 +168,11 @@
     const nextBtn = document.getElementById('btnReelNext');
     function renderReel() {
       const item = reels[idx];
-      const vid = typeof item === 'string' ? item : item.id;
-      const ttl = typeof item === 'object' && item.title ? item.title : '';
-      reelBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${ttl || 'Episódio'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      const vid = item.youtubeId || '';
+      const ttl = item.titulo || '';
+      if (vid) {
+        reelBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${ttl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      }
       if (titleEl) titleEl.textContent = ttl;
       if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(reels.length).padStart(2, '0')}`;
     }
