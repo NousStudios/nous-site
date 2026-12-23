@@ -61,6 +61,26 @@
   max-width: 640px;
 }
 
+.editorial-thesis {
+  margin-top: 12px;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.6vw, 25px);
+  line-height: 1.4;
+  color: #e8e8e8;
+  max-width: 680px;
+}
+
+.editorial-actions .btn {
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.editorial-kicker-top {
+  margin-bottom: 18px;
+}
+
 .editorial-actions {
   display: flex;
   flex-wrap: wrap;

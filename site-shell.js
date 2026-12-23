@@ -5,7 +5,7 @@
 
   function applyI18n() {
     document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
-    if (langBtn) langBtn.textContent = lang === 'pt' ? 'EN' : 'PT-BR';
+    if (langBtn) langBtn.textContent = lang === 'pt' ? 'PT-BR' : 'EN';
     document.querySelectorAll('[data-pt][data-en]').forEach((el) => {
       const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-pt');
       if (val !== null) el.textContent = val;
