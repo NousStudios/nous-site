@@ -8,7 +8,9 @@
     if (langBtn) langBtn.textContent = lang === 'pt' ? 'PT-BR' : 'EN';
     document.querySelectorAll('[data-pt][data-en]').forEach((el) => {
       const val = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-pt');
-      if (val !== null) el.textContent = val;
+      if (val !== null && el.textContent !== val) {
+        el.textContent = val;
+      }
     });
   }
 

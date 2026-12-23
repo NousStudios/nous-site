@@ -147,11 +147,29 @@
 /* ==========================================================================
    Rede Nous — Órbita Circular Interativa
    ========================================================================== */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.topbar .nav {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+}
+
+@media (min-width: 821px) {
+  .topbar .nav {
+    display: flex;
+  }
+}
+
 .orbit-stage {
   position: relative;
-  width: min(460px, 88vw);
-  height: min(460px, 88vw);
-  margin: 28px auto 34px;
+  width: min(360px, calc(100vw - 110px));
+  height: min(360px, calc(100vw - 110px));
+  margin: 48px auto 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -254,23 +272,31 @@
 }
 
 @media (max-width: 520px) {
+  .orbit-stage {
+    width: 210px;
+    height: 210px;
+    margin: 42px auto 46px;
+  }
   .orbit-center {
-    width: 72px;
-    height: 72px;
+    width: 56px;
+    height: 56px;
   }
   .orbit-center img {
-    width: 44px;
-    height: 44px;
+    width: 34px;
+    height: 34px;
   }
   .orbit-node {
-    width: 88px;
-    height: 88px;
-    margin-left: -44px;
-    margin-top: -44px;
+    width: 72px;
+    height: 72px;
+    margin-left: -36px;
+    margin-top: -36px;
   }
   .orbit-logo {
-    width: 68px;
-    height: 68px;
+    width: 54px;
+    height: 54px;
+  }
+  .orbit-label {
+    font-size: 12px;
   }
 }
 
