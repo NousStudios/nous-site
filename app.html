@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>O Aplicativo • Nous Studios</title>
-  <meta name="description" content="Download e módulos do SuperApp Nous: PDV, mensageria soberana, mapa aberto, ágora e laboratório real Laricas." />
+  <meta name="description" content="Central de download e módulos reais do SuperApp Nous." />
   <link rel="icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,9 +26,7 @@
         <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
         <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
       </nav>
-      <div class="topbar-actions">
-        <button id="langBtn" class="lang-btn" type="button">PT-BR</button>
-      </div>
+      <div class="topbar-actions"><button id="langBtn" class="lang-btn" type="button">PT-BR</button></div>
     </div>
   </header>
 
@@ -41,61 +39,65 @@
     <nav class="mobile-drawer-nav">
       <a href="index.html" data-pt="Início" data-en="Home">Início</a>
       <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
-      <a href="obra.html" data-pt="Jogos, Audiovisual e Livro" data-en="Games, Media and Book">Jogos, Audiovisual e Livro</a>
-      <a href="livro.html" data-pt="Ler Livro Nous" data-en="Read Nous Book">Ler Livro Nous</a>
-      <a href="comunidade.html" data-pt="Comunidade e Meta 72" data-en="Community and Goal 72">Comunidade e Meta 72</a>
+      <a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a>
       <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+      <a href="comunidade.html" data-pt="Comunidade e os 72" data-en="Community and the 72">Comunidade e os 72</a>
+      <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
     </nav>
   </aside>
 
   <main>
     <section id="download" class="editorial-hero">
       <div class="editorial-narrow editorial-hero-center">
-        <p class="editorial-kicker" data-pt="Download oficial" data-en="Official download">Download oficial</p>
-        <h1 class="editorial-h1" data-pt="O Aplicativo" data-en="The App">O Aplicativo</h1>
-        <p class="editorial-lead" data-pt="Funciona offline, sincroniza pelo Wi-Fi local e publica sua vitrine na internet em um clique via túnel Cloudflare." data-en="Works offline, syncs over local Wi-Fi, and publishes your storefront online in one click via Cloudflare tunnel.">Funciona offline, sincroniza pelo Wi-Fi local e publica sua vitrine na internet em um clique via túnel Cloudflare.</p>
-        <p id="releaseMeta" class="work-meta" style="margin-top: 14px;" data-pt="Buscando última versão..." data-en="Checking latest release...">Buscando última versão...</p>
+        <p class="editorial-kicker" data-pt="Distribuição Direta" data-en="Direct Distribution">Distribuição Direta</p>
+        <h1 class="editorial-h1" data-pt="Central de Download" data-en="Download Center">Central de Download</h1>
+        <p class="editorial-lead" data-pt="Sincronizada automaticamente com a última release oficial publicada em NousStudios/nous." data-en="Automatically synchronized with the latest official release published on NousStudios/nous.">Sincronizada automaticamente com a última release oficial publicada em NousStudios/nous.</p>
+        <p id="releaseMeta" class="work-meta" style="margin-top: 14px;" data-pt="Carregando última versão do GitHub..." data-en="Loading latest version from GitHub...">Carregando última versão do GitHub...</p>
         <div class="editorial-actions">
-          <a id="btnDlWin" class="btn btn-primary" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Baixar para Windows" data-en="Download for Windows">Baixar para Windows</a>
-          <a id="btnDlApk" class="btn btn-outline" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Baixar APK Android" data-en="Download Android APK">Baixar APK Android</a>
+          <a id="btnDlWin" class="btn btn-primary" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Instalador Windows (.exe)" data-en="Windows Installer (.exe)">Instalador Windows (.exe)</a>
+          <a id="btnDlApk" class="btn btn-outline" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Aplicativo Android (.apk)" data-en="Android App (.apk)">Aplicativo Android (.apk)</a>
+          <a id="btnDlZip" class="btn btn-outline" href="https://github.com/NousStudios/nous/releases/latest" target="_blank" rel="noopener noreferrer" data-pt="Pacote Portátil (.zip)" data-en="Portable Package (.zip)">Pacote Portátil (.zip)</a>
+          <a class="btn btn-ghost" href="https://github.com/NousStudios/nous/releases" target="_blank" rel="noopener noreferrer" data-pt="Todas as releases" data-en="All releases">Todas as releases</a>
         </div>
+        <pre id="releaseNotes" class="changelog-box" style="width: 100%; text-align: left; margin-top: 22px; display: none;"></pre>
       </div>
     </section>
 
     <section class="editorial-section">
       <div class="editorial-wrap">
-        <p class="editorial-kicker" data-pt="O que já existe dentro do Nous" data-en="What is already inside Nous">O que já existe dentro do Nous</p>
-        <h2 class="editorial-h2" data-pt="Seis frentes reais" data-en="Six real pillars">Seis frentes reais</h2>
+        <p class="editorial-kicker" data-pt="Infraestrutura Real" data-en="Real Infrastructure">Infraestrutura Real</p>
+        <h2 class="editorial-h2" data-pt="O que já opera hoje no SuperApp" data-en="What already runs today in the SuperApp">O que já opera hoje no SuperApp</h2>
+        <p class="editorial-lead" style="margin-top: 0;" data-pt="Ferramentas operacionais de nível comercial que já funcionam offline e em rede local, sem mensalidade." data-en="Commercial-grade operational tools that already run offline and over local network, with no monthly fee.">Ferramentas operacionais de nível comercial que já funcionam offline e em rede local, sem mensalidade.</p>
         <div class="open-grid">
           <article class="open-item">
             <h3 data-pt="PDV Participativo e Financeiro" data-en="Participatory POS and Finance">PDV Participativo e Financeiro</h3>
-            <p data-pt="Caixa, estoque, impressão térmica, catálogo web e livro-caixa aberto para todos os trabalhadores." data-en="Cash register, inventory, thermal printing, web catalog, and open ledger for all workers.">Caixa, estoque, impressão térmica, catálogo web e livro-caixa aberto para todos os trabalhadores.</p>
-            <a class="open-item-link" href="modulos/comercio.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <p data-pt="Vendas, estoque multivariado (Kardex), turnos de caixa, mesas, fiado, impressão térmica 58/80mm, Catálogo Web com frete por km, túnel Cloudflare e DRE igualitário." data-en="Sales, multivariate inventory (Kardex), cash shifts, tables, tabs, 58/80mm thermal printing, Web Catalog with per-km delivery, Cloudflare tunnel, and egalitarian P&L.">Vendas, estoque multivariado (Kardex), turnos de caixa, mesas, fiado, impressão térmica 58/80mm, Catálogo Web com frete por km, túnel Cloudflare e DRE igualitário.</p>
+            <a class="open-item-link" href="modulos/comercio.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
           <article class="open-item">
             <h3 data-pt="Mensageria Soberana e WebRTC" data-en="Sovereign Messaging and WebRTC">Mensageria Soberana e WebRTC</h3>
-            <p data-pt="Conversas diretas, grupos, áudio, documentos e chamadas com tela compartilhada." data-en="Direct chats, groups, audio, documents, and calls with screen sharing.">Conversas diretas, grupos, áudio, documentos e chamadas com tela compartilhada.</p>
-            <a class="open-item-link" href="modulos/comunicacao.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <p data-pt="Chat estilo WhatsApp com fila offline, pedidos integrados na conversa, chamadas de vídeo estilo Discord (mini câmera arrastável, Grade ↔ Foco e contagem online) e isolamento pessoal/loja." data-en="WhatsApp-style chat with offline queue, orders integrated inside conversations, Discord-style video calls (draggable mini camera, Grid ↔ Focus, online counter), and personal/store isolation.">Chat estilo WhatsApp com fila offline, pedidos integrados na conversa, chamadas de vídeo estilo Discord (mini câmera arrastável, Grade ↔ Foco e contagem online) e isolamento pessoal/loja.</p>
+            <a class="open-item-link" href="modulos/comunicacao.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
           <article class="open-item">
-            <h3 data-pt="Mapa Aberto e Fretes" data-en="Open Maps and Delivery">Mapa Aberto e Fretes</h3>
-            <p data-pt="Rotas reais sem Google Maps, negociação direta e transparência nas entregas." data-en="Real routes without Google Maps, direct negotiation, and transparent deliveries.">Rotas reais sem Google Maps, negociação direta e transparência nas entregas.</p>
-            <a class="open-item-link" href="modulos/territorio.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <h3 data-pt="Mapa Aberto e Fretes Autônomos" data-en="Open Maps and Autonomous Delivery">Mapa Aberto e Fretes Autônomos</h3>
+            <p data-pt="OpenStreetMap com rotas 3D (OSRM), busca regional por distância real sem algoritmo pago e despacho direto de entregas e corridas com código de confirmação." data-en="OpenStreetMap with 3D routes (OSRM), regional search by real distance without paid algorithms, and direct dispatch of deliveries and rides with confirmation code.">OpenStreetMap com rotas 3D (OSRM), busca regional por distância real sem algoritmo pago e despacho direto de entregas e corridas com código de confirmação.</p>
+            <a class="open-item-link" href="modulos/territorio.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
           <article class="open-item">
             <h3 data-pt="Ágora, Educação e Saúde" data-en="Agora, Education and Health">Ágora, Educação e Saúde</h3>
-            <p data-pt="Deliberação pública, cursos autogeridos e atendimento sob sigilo estrito." data-en="Public deliberation, self-managed courses, and strictly confidential care.">Deliberação pública, cursos autogeridos e atendimento sob sigilo estrito.</p>
-            <a class="open-item-link" href="modulos/autogestao.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <p data-pt="Votação pública justificada, cursos autogeridos com bibliografia PDF (PPS) na rede local, WebRTC e 16 áreas de Serviços Públicos com prontuário sob sigilo estrito." data-en="Public justified voting, self-managed courses with local-network PDF bibliography (RSVP), WebRTC, and 16 Public Service areas with strictly confidential records.">Votação pública justificada, cursos autogeridos com bibliografia PDF (PPS) na rede local, WebRTC e 16 áreas de Serviços Públicos com prontuário sob sigilo estrito.</p>
+            <a class="open-item-link" href="modulos/autogestao.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
           <article class="open-item">
             <h3 data-pt="Timeline e Player Universal" data-en="Timeline and Universal Player">Timeline e Player Universal</h3>
-            <p data-pt="Feed sem algoritmo predatório, leitor de PDF, áudio e vídeo num só player." data-en="Feed without predatory algorithms, PDF reader, audio, and video in one player.">Feed sem algoritmo predatório, leitor de PDF, áudio e vídeo num só player.</p>
-            <a class="open-item-link" href="modulos/cultura.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <p data-pt="Fotos, Reels, músicas com letra e cifra, câmera frontal sem espelhamento com seletor estilo Instagram, stories 24h e leitor nativo de PDF (PPS ↔ Tradicional)." data-en="Photos, Reels, songs with lyrics and chords, non-mirrored front camera with Instagram-style picker, 24h stories, and native PDF reader (RSVP ↔ Traditional).">Fotos, Reels, músicas com letra e cifra, câmera frontal sem espelhamento com seletor estilo Instagram, stories 24h e leitor nativo de PDF (PPS ↔ Tradicional).</p>
+            <a class="open-item-link" href="modulos/cultura.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
           <article class="open-item">
-            <h3 data-pt="Local-First e Autocura" data-en="Local-First and Self-Healing">Local-First e Autocura</h3>
-            <p data-pt="Identidade por CPF, banco local em cada aparelho e sincronização automática." data-en="Identity by CPF, local database on each device, and automatic sync.">Identidade por CPF, banco local em cada aparelho e sincronização automática.</p>
-            <a class="open-item-link" href="modulos/arquitetura.html" data-pt="Ver detalhes →" data-en="View details →">Ver detalhes →</a>
+            <h3 data-pt="Local-First e Malha de Autocura" data-en="Local-First and Self-Healing Mesh">Local-First e Malha de Autocura</h3>
+            <p data-pt="SQLite WAL soberano em cada dispositivo, sincronização instantânea via Wi-Fi (WebSocket + REST), assinatura Ed25519, identidade por CPF e backup em JSON único." data-en="Sovereign SQLite WAL on every device, instant Wi-Fi sync (WebSocket + REST), Ed25519 signing, CPF identity, and single-JSON backup.">SQLite WAL soberano em cada dispositivo, sincronização instantânea via Wi-Fi (WebSocket + REST), assinatura Ed25519, identidade por CPF e backup em JSON único.</p>
+            <a class="open-item-link" href="modulos/arquitetura.html" data-pt="Explorar módulo →" data-en="Explore module →">Explorar módulo →</a>
           </article>
         </div>
       </div>
@@ -104,11 +106,11 @@
     <section class="editorial-section">
       <div class="editorial-wrap">
         <div class="split-feature">
-          <img src="assets/laricas.png" alt="Logo do restaurante autogerido Laricas" width="150" height="150" />
+          <img src="assets/laricas.png" alt="Logo oficial do Laricas" width="150" height="150" />
           <div class="editorial-prose">
-            <p class="editorial-kicker" data-pt="Prática real" data-en="Real-world practice">Prática real</p>
-            <h2 class="editorial-h2">Laricas</h2>
-            <p data-pt="Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no Nous no dia a dia e fortalece a cultura periférica local." data-en="Worker self-managed delivery restaurant — focused on açaí, cupuaçu, and meals — already running daily on Nous and strengthening local grassroots culture.">Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no Nous no dia a dia e fortalece a cultura periférica local.</p>
+            <p class="editorial-kicker" data-pt="Prática Real" data-en="Real-World Practice">Prática Real</p>
+            <h2 class="editorial-h2" data-pt="Laricas — Restaurante Autogerido" data-en="Laricas — Self-Managed Restaurant">Laricas — Restaurante Autogerido</h2>
+            <p data-pt="Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no SuperApp Nous e fortalece a cultura periférica local, patrocinando iniciativas como a Batalha dos Vagalumes. Sem patrão e com transparência radical, é o laboratório vivo da economia autogerida." data-en="Worker self-managed delivery restaurant — focused on açaí, cupuaçu, and meals — already running on the Nous SuperApp and strengthening local grassroots culture, sponsoring initiatives like Batalha dos Vagalumes. Without bosses and with radical transparency, it is the living laboratory of the self-managed economy.">Restaurante delivery autogerido pelos trabalhadores — focado em açaí, cupuaçu e refeições — que já opera no SuperApp Nous e fortalece a cultura periférica local, patrocinando iniciativas como a Batalha dos Vagalumes. Sem patrão e com transparência radical, é o laboratório vivo da economia autogerida.</p>
             <a class="open-item-link" href="https://apoia.se/laricas" target="_blank" rel="noopener noreferrer" data-pt="Apoiar o Laricas no APOIA.se →" data-en="Support Laricas on APOIA.se →">Apoiar o Laricas no APOIA.se →</a>
           </div>
         </div>
@@ -119,7 +121,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand"><img src="assets/logo.png" alt="Nous" width="24" height="24" /><span data-pt="Nous Studios — Propriedade coletiva e autogestão aberta." data-en="Nous Studios — Collective ownership and open self-management.">Nous Studios — Propriedade coletiva e autogestão aberta.</span></div>
-      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="obra.html" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a></div>
+      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a></div>
     </div>
   </footer>
   <script src="site-shell.js"></script>

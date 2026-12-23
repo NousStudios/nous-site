@@ -121,7 +121,7 @@
     );
   });
 
-  // Atualiza links de última release na página do App
+  // Atualiza links de última release e changelog na página do App
   const releaseMeta = document.getElementById('releaseMeta');
   if (releaseMeta) {
     fetch('https://api.github.com/repos/NousStudios/nous/releases/latest')
@@ -130,13 +130,49 @@
         if (!data || !data.tag_name) return;
         releaseMeta.textContent =
           (lang === 'en' ? 'Latest release: ' : 'Última versão: ') + data.tag_name;
-        const win = (data.assets || []).find((a) => a.name.endsWith('.exe'));
-        const apk = (data.assets || []).find((a) => a.name.endsWith('.apk'));
+        const assets = data.assets || [];
+        const win = assets.find((a) => a.name.endsWith('.exe'));
+        const apk = assets.find((a) => a.name.endsWith('.apk'));
+        const zip = assets.find((a) => a.name.endsWith('.zip'));
         const btnWin = document.getElementById('btnDlWin');
         const btnApk = document.getElementById('btnDlApk');
+        const btnZip = document.getElementById('btnDlZip');
+        const notes = document.getElementById('releaseNotes');
         if (btnWin && win) btnWin.href = win.browser_download_url;
         if (btnApk && apk) btnApk.href = apk.browser_download_url;
+        if (btnZip && zip) btnZip.href = zip.browser_download_url;
+        if (notes && data.body) {
+          notes.textContent = data.body;
+          notes.style.display = 'block';
+        }
       })
       .catch(() => {});
+  }
+
+  // Vídeo manifesto e série de 22 episódios em obra.html
+  const mainVideoBox = document.getElementById('mainVideoBox');
+  const reelBox = document.getElementById('reelBox');
+  if (mainVideoBox && window.NOUS_VIDEOS && window.NOUS_VIDEOS.main) {
+    const id = window.NOUS_VIDEOS.main;
+    mainVideoBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="Manifesto Nous" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+  }
+  if (reelBox && window.NOUS_VIDEOS && Array.isArray(window.NOUS_VIDEOS.reels) && window.NOUS_VIDEOS.reels.length) {
+    const reels = window.NOUS_VIDEOS.reels;
+    let idx = 0;
+    const titleEl = document.getElementById('reelTitleOriginal');
+    const counterEl = document.getElementById('reelCounter');
+    const prevBtn = document.getElementById('btnReelPrev');
+    const nextBtn = document.getElementById('btnReelNext');
+    function renderReel() {
+      const item = reels[idx];
+      const vid = typeof item === 'string' ? item : item.id;
+      const ttl = typeof item === 'object' && item.title ? item.title : '';
+      reelBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}" title="${ttl || 'Episódio'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if (titleEl) titleEl.textContent = ttl;
+      if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(reels.length).padStart(2, '0')}`;
+    }
+    if (prevBtn) prevBtn.addEventListener('click', () => { idx = (idx - 1 + reels.length) % reels.length; renderReel(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx + 1) % reels.length; renderReel(); });
+    renderReel();
   }
 })();

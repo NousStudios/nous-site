@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jogos, Audiovisual e Livro • Nous Studios</title>
+  <title>Jogos e Audiovisual • Nous Studios</title>
   <link rel="icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,53 +38,68 @@
     <nav class="mobile-drawer-nav">
       <a href="index.html" data-pt="Início" data-en="Home">Início</a>
       <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
-      <a href="obra.html" data-pt="Jogos, Audiovisual e Livro" data-en="Games, Media and Book">Jogos, Audiovisual e Livro</a>
-      <a href="livro.html" data-pt="Ler Livro Nous" data-en="Read Nous Book">Ler Livro Nous</a>
-      <a href="comunidade.html" data-pt="Comunidade e Meta 72" data-en="Community and Goal 72">Comunidade e Meta 72</a>
+      <a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a>
       <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+      <a href="comunidade.html" data-pt="Comunidade e os 72" data-en="Community and the 72">Comunidade e os 72</a>
+      <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
     </nav>
   </aside>
 
   <main>
     <section class="editorial-hero">
       <div class="editorial-narrow editorial-hero-center">
-        <p class="editorial-kicker" data-pt="Cultura e ficção" data-en="Culture and fiction">Cultura e ficção</p>
-        <h1 class="editorial-h1" data-pt="Jogos e Livro" data-en="Games and Book">Jogos e Livro</h1>
-        <p class="editorial-lead" data-pt="Antes do software, nasceu a vontade de contar histórias. Os jogos e o livro carregam a mesma raiz política do Nous." data-en="Before the software came the desire to tell stories. Our games and book carry the same political root as Nous.">Antes do software, nasceu a vontade de contar histórias. Os jogos e o livro carregam a mesma raiz política do Nous.</p>
+        <p class="editorial-kicker" data-pt="Criação Cultural" data-en="Cultural Creation">Criação Cultural</p>
+        <h1 class="editorial-h1" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</h1>
+        <p class="editorial-lead" data-pt="Além do SuperApp, a Nous Studios desenvolverá jogos independentes e obras conceituais em propriedade coletiva." data-en="Beyond the SuperApp, Nous Studios will develop independent games and conceptual works under collective ownership.">Além do SuperApp, a Nous Studios desenvolverá jogos independentes e obras conceituais em propriedade coletiva.</p>
       </div>
     </section>
 
     <section class="editorial-section">
       <div class="editorial-wrap">
-        <article class="work-feature">
-          <img src="assets/arkhein.jpg" alt="Arte de Arkhein" />
-          <div class="editorial-prose">
-            <p class="work-meta" data-pt="Jogo principal • Em desenvolvimento" data-en="Flagship game • In development">Jogo principal • Em desenvolvimento</p>
-            <h2 class="editorial-h2">Arkhein</h2>
-            <p data-pt="Uma obra autoral nascida da pergunta que originou tudo: o que significa governar (planejar) sem uma classe governante? Um dos focos centrais da nossa meta de 72 desenvolvedores." data-en="An original work born from the question that started it all: what does it mean to govern (plan) without a ruling class? One of the core focuses of our goal of 72 developers.">Uma obra autoral nascida da pergunta que originou tudo: o que significa governar (planejar) sem uma classe governante? Um dos focos centrais da nossa meta de 72 desenvolvedores.</p>
-          </div>
-        </article>
+        <p class="editorial-kicker" data-pt="Audiovisual" data-en="Audiovisual">Audiovisual</p>
+        <h2 class="editorial-h2" data-pt="Manifesto e Série Introdutória" data-en="Manifesto and Introductory Series">Manifesto e Série Introdutória</h2>
+        <p class="editorial-lead" style="margin-top: 0; margin-bottom: 28px;" data-pt="O vídeo-manifesto principal e a série completa de 22 episódios apresentando a visão do projeto." data-en="The main manifesto video and the complete 22-episode series presenting the project’s vision.">O vídeo-manifesto principal e a série completa de 22 episódios apresentando a visão do projeto.</p>
 
-        <article class="work-feature">
-          <img src="assets/friends-vs-pigs.jpg" alt="Arte de Friends vs Pigs" />
-          <div class="editorial-prose">
-            <p class="work-meta" data-pt="Jogo autoral • Estúdio Nous" data-en="Original game • Nous Studio">Jogo autoral • Estúdio Nous</p>
-            <h2 class="editorial-h2">Friends vs Pigs</h2>
-            <p data-pt="Parte da caminhada criativa da Nous Studios, unindo crítica social, humor ácido e direção de arte independente." data-en="Part of Nous Studios' creative journey, uniting social critique, sharp humor, and independent art direction.">Parte da caminhada criativa da Nous Studios, unindo crítica social, humor ácido e direção de arte independente.</p>
+        <div class="media-layout">
+          <div class="media-main">
+            <div class="media-label" data-pt="Ei Trabalhador! Este vídeo te interessa." data-en="Hey Worker! This video matters to you.">Ei Trabalhador! Este vídeo te interessa.</div>
+            <div id="mainVideoBox" class="video-frame"></div>
           </div>
-        </article>
+
+          <div class="media-reels">
+            <div class="media-label" data-pt="Série: Ei, Você! Este vídeo te interessa" data-en="Series: Hey, You! This video matters to you">Série: Ei, Você! Este vídeo te interessa</div>
+            <div id="reelTitleOriginal" class="reel-title"></div>
+            <div id="reelBox" class="reel-frame"></div>
+            <div class="reels-controls">
+              <button id="btnReelPrev" class="btn btn-outline btn-sm" type="button" data-pt="Anterior" data-en="Previous">Anterior</button>
+              <span id="reelCounter" class="reel-counter">01 / 22</span>
+              <button id="btnReelNext" class="btn btn-outline btn-sm" type="button" data-pt="Próximo" data-en="Next">Próximo</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="editorial-section">
-      <div class="editorial-narrow editorial-prose" style="text-align: center;">
-        <p class="editorial-kicker" data-pt="Leitura aberta" data-en="Open reading">Leitura aberta</p>
-        <h2 class="editorial-h2" data-pt="Livro Nous — Plataformismo Brasileiro" data-en="Nous Book — Brazilian Platformism">Livro Nous — Plataformismo Brasileiro</h2>
-        <p data-pt="Escrito e publicado em tempo real por Leonardo Tadeu Dalosa. Disponível em português e inglês." data-en="Written and published in real time by Leonardo Tadeu Dalosa. Available in Portuguese and English.">Escrito e publicado em tempo real por Leonardo Tadeu Dalosa. Disponível em português e inglês.</p>
-        <div class="editorial-actions">
-          <a class="btn btn-primary" href="livro.html" data-pt="Abrir leitura do livro" data-en="Open book reader">Abrir leitura do livro</a>
-          <a class="btn btn-outline" href="https://www.youtube.com/@NousStudios" target="_blank" rel="noopener noreferrer" data-pt="Canal no YouTube" data-en="YouTube channel">Canal no YouTube</a>
-        </div>
+      <div class="editorial-wrap">
+        <p class="editorial-kicker" data-pt="Jogos que iremos desenvolver" data-en="Games we will develop">Jogos que iremos desenvolver</p>
+        <article class="work-feature">
+          <img src="assets/arkhein.jpg" alt="Arte conceitual do jogo Arkhein" loading="lazy" />
+          <div class="editorial-prose">
+            <p class="work-meta" data-pt="PC • Em concepção" data-en="PC • In concept">PC • Em concepção</p>
+            <h2 class="editorial-h2">Arkhein</h2>
+            <p data-pt="MMORPG Dark Fantasy de Dominação Mundial em Eras Cíclicas" data-en="Dark Fantasy MMORPG of World Domination in Cyclical Eras">MMORPG Dark Fantasy de Dominação Mundial em Eras Cíclicas</p>
+          </div>
+        </article>
+
+        <article class="work-feature">
+          <img src="assets/friends-vs-pigs.jpg" alt="Arte conceitual do jogo Friends vs Pigs" loading="lazy" />
+          <div class="editorial-prose">
+            <p class="work-meta" data-pt="Mobile • Em concepção" data-en="Mobile • In concept">Mobile • Em concepção</p>
+            <h2 class="editorial-h2">Friends vs Pigs</h2>
+            <p data-pt="Hack and Slash de Combate Frenético e Sobrevivência contra Hordas de Neonazistas e Políticos Corruptos" data-en="Frenetic Hack and Slash Survival Combat against Hordes of Neo-Nazis and Corrupt Politicians">Hack and Slash de Combate Frenético e Sobrevivência contra Hordas de Neonazistas e Políticos Corruptos</p>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -92,9 +107,10 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="footer-brand"><img src="assets/logo.png" alt="Nous" width="24" height="24" /><span data-pt="Nous Studios — Propriedade coletiva e autogestão aberta." data-en="Nous Studios — Collective ownership and open self-management.">Nous Studios — Propriedade coletiva e autogestão aberta.</span></div>
-      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a><a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a></div>
+      <div class="footer-links"><a href="index.html" data-pt="Início" data-en="Home">Início</a><a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a><a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a><a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a></div>
     </div>
   </footer>
+  <script src="data/videos.js"></script>
   <script src="site-shell.js"></script>
 </body>
 </html>
