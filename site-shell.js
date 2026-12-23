@@ -59,6 +59,65 @@
     drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
   }
 
+  // Cabeçalho inteligente: recolhe ao rolar para baixo e reaparece suavemente
+  // assim que o usuário sobe a página por alguns poucos pixels.
+  const topbar = document.querySelector('.topbar');
+  if (topbar) {
+    let lastScrollY = window.scrollY || 0;
+    let upAccumulated = 0;
+    let downAccumulated = 0;
+    let ticking = false;
+    const hideThreshold = 80;
+    const revealDelta = 4;
+    const hideDelta = 8;
+
+    function updateTopbarVisibility() {
+      const currentY = Math.max(0, window.scrollY || 0);
+      const delta = currentY - lastScrollY;
+      lastScrollY = currentY;
+
+      const drawerOpen = drawer && drawer.classList.contains('is-open');
+      const focusInside = topbar.contains(document.activeElement);
+
+      if (currentY <= 16 || drawerOpen || focusInside) {
+        topbar.classList.remove('is-hidden');
+        upAccumulated = 0;
+        downAccumulated = 0;
+      } else if (delta < 0) {
+        upAccumulated += Math.abs(delta);
+        downAccumulated = 0;
+        if (upAccumulated >= revealDelta) {
+          topbar.classList.remove('is-hidden');
+        }
+      } else if (delta > 0) {
+        downAccumulated += delta;
+        upAccumulated = 0;
+        if (currentY > hideThreshold && downAccumulated >= hideDelta) {
+          topbar.classList.add('is-hidden');
+        }
+      }
+
+      ticking = false;
+    }
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(updateTopbarVisibility);
+        }
+      },
+      { passive: true }
+    );
+
+    topbar.addEventListener('focusin', () => {
+      topbar.classList.remove('is-hidden');
+      upAccumulated = 0;
+      downAccumulated = 0;
+    });
+  }
+
   // Botão copiar chave Pix
   const btnCopyPix = document.getElementById('btnCopyPix');
   if (btnCopyPix) {
