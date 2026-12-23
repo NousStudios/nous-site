@@ -182,7 +182,7 @@
     if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx + 1) % reels.length; renderReel(); });
     renderReel();
   }
-  // Frases rotativas da tela inicial (alinhadas à tela de Login do app Nous)
+  // Frases rotativas da tela inicial (12s, sem redundâncias, alinhadas ao LoginView)
   const rotatingEl = document.getElementById('rotatingThesis');
   if (rotatingEl) {
     const frases = [
@@ -191,28 +191,40 @@
         en: 'The “State” in the hands of the people, as software — literally. Built to abolish bourgeois political classes and the logic of capitalism.',
       },
       {
-        pt: 'Software Universal de Autogestão Comercial e Social.',
-        en: 'Universal Commercial and Social Self-Management Software.',
+        pt: 'Negação do Arkhon, mas não do Arkhein — leia o livro para entender.',
+        en: 'Denial of the Arkhon, but not of the Arkhein — read the book to understand.',
       },
       {
-        pt: 'O Estado na mão do povo! Literalmente.',
-        en: 'The State in the hands of the people! Literally.',
+        pt: 'Planejamento coletivo sem classe política. A internet de volta às mãos de quem a constrói.',
+        en: 'Collective planning without a political class. The internet back in the hands of those who build it.',
+      },
+      {
+        pt: 'Uma mente coletiva em código aberto.',
+        en: 'A collective mind in open source.',
+      },
+      {
+        pt: 'Trabalhar todos, trabalhar menos, produzir o necessário, distribuir tudo.',
+        en: 'Everyone works, works less, produces what is necessary, distributes everything.',
+      },
+      {
+        pt: 'Viva os 100 anos da Plataforma Organizacional da União Geral dos Anarquistas 🏴‍☠️',
+        en: 'Long live 100 years of the Organizational Platform of the General Union of Anarchists 🏴‍☠️',
+      },
+      {
+        pt: 'Organização sem hierarquia. Tecnologia sem dono.',
+        en: 'Organization without hierarchy. Technology without owners.',
+      },
+      {
+        pt: 'Organização massiva para a esquerda radical enfrentar coordenadamente o neonazismo emergente.',
+        en: 'Mass organization for the radical left to confront emerging neo-Nazism in a coordinated way.',
       },
       {
         pt: 'Um único software para todas as coisas.',
         en: 'A single software for everything.',
       },
       {
-        pt: 'Plataformismo Anarquista Brasileiro.',
-        en: 'Brazilian Anarchist Platformism.',
-      },
-      {
         pt: 'Feito pelo povo para o povo!',
         en: 'Made by the people for the people!',
-      },
-      {
-        pt: 'Independência das classes políticas e burguesas.',
-        en: 'Independence from political and bourgeois classes.',
       },
     ];
     let idxFrase = 0;
@@ -226,6 +238,6 @@
         rotatingEl.setAttribute('data-en', atual.en);
         rotatingEl.classList.remove('is-fading');
       }, 420);
-    }, 6500);
+    }, 12000);
   }
 })();
