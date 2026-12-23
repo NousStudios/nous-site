@@ -494,8 +494,10 @@ button:focus-visible {
    Topbar
    ========================================================================== */
 .topbar {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
   background: rgba(0, 0, 0, 0.86);
   backdrop-filter: blur(12px);
@@ -506,8 +508,13 @@ button:focus-visible {
   will-change: transform;
 }
 
+body:has(.topbar) {
+  padding-top: 64px;
+}
+
 .topbar.is-hidden {
   transform: translateY(-100%);
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -63,7 +63,17 @@
   // assim que o usuário sobe a página por alguns poucos pixels.
   const topbar = document.querySelector('.topbar');
   if (topbar) {
-    let lastScrollY = window.scrollY || 0;
+    const getScrollY = () =>
+      Math.max(
+        0,
+        window.scrollY ||
+          window.pageYOffset ||
+          document.documentElement.scrollTop ||
+          document.body.scrollTop ||
+          0
+      );
+
+    let lastScrollY = getScrollY();
     let upAccumulated = 0;
     let downAccumulated = 0;
     let ticking = false;
@@ -72,7 +82,7 @@
     const hideDelta = 8;
 
     function updateTopbarVisibility() {
-      const currentY = Math.max(0, window.scrollY || 0);
+      const currentY = getScrollY();
       const delta = currentY - lastScrollY;
       lastScrollY = currentY;
 
