@@ -182,4 +182,50 @@
     if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx + 1) % reels.length; renderReel(); });
     renderReel();
   }
+  // Frases rotativas da tela inicial (alinhadas à tela de Login do app Nous)
+  const rotatingEl = document.getElementById('rotatingThesis');
+  if (rotatingEl) {
+    const frases = [
+      {
+        pt: 'O “Estado” na mão do povo, em forma de software — literalmente. Construído para extinguir as classes políticas burguesas e a lógica do capitalismo.',
+        en: 'The “State” in the hands of the people, as software — literally. Built to abolish bourgeois political classes and the logic of capitalism.',
+      },
+      {
+        pt: 'Software Universal de Autogestão Comercial e Social.',
+        en: 'Universal Commercial and Social Self-Management Software.',
+      },
+      {
+        pt: 'O Estado na mão do povo! Literalmente.',
+        en: 'The State in the hands of the people! Literally.',
+      },
+      {
+        pt: 'Um único software para todas as coisas.',
+        en: 'A single software for everything.',
+      },
+      {
+        pt: 'Plataformismo Anarquista Brasileiro.',
+        en: 'Brazilian Anarchist Platformism.',
+      },
+      {
+        pt: 'Feito pelo povo para o povo!',
+        en: 'Made by the people for the people!',
+      },
+      {
+        pt: 'Independência das classes políticas e burguesas.',
+        en: 'Independence from political and bourgeois classes.',
+      },
+    ];
+    let idxFrase = 0;
+    setInterval(() => {
+      idxFrase = (idxFrase + 1) % frases.length;
+      rotatingEl.classList.add('is-fading');
+      setTimeout(() => {
+        const atual = frases[idxFrase];
+        rotatingEl.textContent = lang === 'en' ? atual.en : atual.pt;
+        rotatingEl.setAttribute('data-pt', atual.pt);
+        rotatingEl.setAttribute('data-en', atual.en);
+        rotatingEl.classList.remove('is-fading');
+      }, 420);
+    }, 6500);
+  }
 })();

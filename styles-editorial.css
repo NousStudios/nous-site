@@ -151,6 +151,26 @@ html,
 body {
   overflow-x: hidden;
   max-width: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.rotating-thesis {
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 420ms ease;
+}
+
+.rotating-thesis.is-fading {
+  opacity: 0;
 }
 
 .topbar .nav {
