@@ -324,9 +324,31 @@
         en: 'The establishment of an invisible dictatorship — as Bakunin teaches us.',
       },
     ];
+    const DURACAO_FRASE_MS = 12000;
+    const thesisStage = document.getElementById('thesisStage');
+    const thesisPrev = document.getElementById('thesisPrev');
+    const thesisNext = document.getElementById('thesisNext');
+    const thesisProgressBar = document.getElementById('thesisProgressBar');
+
     let idxFrase = 0;
-    setInterval(() => {
-      idxFrase = (idxFrase + 1) % frases.length;
+    let pausado = false;
+    let acumuladoMs = 0;
+    let ultimoTick = Date.now();
+    let trocando = false;
+
+    function atualizarBarra() {
+      if (!thesisProgressBar) return;
+      const pct = Math.min(1, Math.max(0, acumuladoMs / DURACAO_FRASE_MS));
+      thesisProgressBar.style.transform = `scaleX(${pct.toFixed(4)})`;
+    }
+
+    function irParaFrase(novoIndice) {
+      if (trocando) return;
+      trocando = true;
+      idxFrase = (novoIndice + frases.length) % frases.length;
+      acumuladoMs = 0;
+      ultimoTick = Date.now();
+      atualizarBarra();
       rotatingEl.classList.add('is-fading');
       setTimeout(() => {
         const atual = frases[idxFrase];
@@ -334,7 +356,46 @@
         rotatingEl.setAttribute('data-pt', atual.pt);
         rotatingEl.setAttribute('data-en', atual.en);
         rotatingEl.classList.remove('is-fading');
+        trocando = false;
       }, 420);
-    }, 12000);
+    }
+
+    if (thesisPrev) {
+      thesisPrev.addEventListener('click', () => irParaFrase(idxFrase - 1));
+    }
+    if (thesisNext) {
+      thesisNext.addEventListener('click', () => irParaFrase(idxFrase + 1));
+    }
+    if (thesisStage) {
+      thesisStage.addEventListener('mouseenter', () => {
+        pausado = true;
+      });
+      thesisStage.addEventListener('mouseleave', () => {
+        pausado = false;
+        ultimoTick = Date.now();
+      });
+      thesisStage.addEventListener('focusin', () => {
+        pausado = true;
+      });
+      thesisStage.addEventListener('focusout', () => {
+        pausado = false;
+        ultimoTick = Date.now();
+      });
+    }
+
+    atualizarBarra();
+
+    setInterval(() => {
+      const agora = Date.now();
+      const delta = agora - ultimoTick;
+      ultimoTick = agora;
+      if (pausado || trocando) return;
+      acumuladoMs += delta;
+      if (acumuladoMs >= DURACAO_FRASE_MS) {
+        irParaFrase(idxFrase + 1);
+      } else {
+        atualizarBarra();
+      }
+    }, 80);
   }
 })();
