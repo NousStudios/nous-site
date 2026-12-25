@@ -256,12 +256,12 @@
   if (rotatingEl) {
     const frases = [
       {
-        pt: 'O “Estado” na mão do povo, em forma de software — literalmente. Construído para extinguir as classes políticas burguesas e a lógica do capitalismo.',
-        en: 'The “State” in the hands of the people, as software — literally. Built to abolish bourgeois political classes and the logic of capitalism.',
+        pt: 'O “Estado” na mão do povo — literalmente — em forma de software. Construído para extinguir as classes políticas burguesas e a lógica do capitalismo.',
+        en: 'The “State” in the hands of the people — literally — as software. Built to abolish bourgeois political classes and the logic of capitalism.',
       },
       {
-        pt: 'Negação do Arkhon, mas não do Arkhein — leia o livro para entender.',
-        en: 'Denial of the Arkhon, but not of the Arkhein — read the book to understand.',
+        pt: 'Negação do Arkhon, mas não do Arkhein — leia o livro Nous.',
+        en: 'Denial of the Arkhon, but not of the Arkhein — read the Nous book.',
       },
       {
         pt: 'Planejamento coletivo sem classe política. A internet de volta às mãos de quem a constrói.',
@@ -284,8 +284,8 @@
         en: 'Organization without hierarchy. Technology without owners.',
       },
       {
-        pt: 'Organização massiva para a esquerda radical enfrentar coordenadamente o neonazismo emergente.',
-        en: 'Mass organization for the radical left to confront emerging neo-Nazism in a coordinated way.',
+        pt: 'Organização massiva e descentralizada para a esquerda radical.',
+        en: 'Mass and decentralized organization for the radical left.',
       },
       {
         pt: 'Um único software para todas as coisas.',
@@ -294,6 +294,34 @@
       {
         pt: 'Feito pelo povo para o povo!',
         en: 'Made by the people for the people!',
+      },
+      {
+        pt: 'Organização massiva para a esquerda radical enfrentar coordenadamente o neonazismo emergente.',
+        en: 'Mass organization for the radical left to confront emerging neo-Nazism in a coordinated way.',
+      },
+      {
+        pt: 'Descentralização e despersonalização da política.',
+        en: 'Decentralization and depersonalization of politics.',
+      },
+      {
+        pt: 'Educação autogestionária para subversão do poder.',
+        en: 'Self-managed education for the subversion of power.',
+      },
+      {
+        pt: 'Agricultura familiar massiva coordenada pela aplicação.',
+        en: 'Mass family farming coordinated by the application.',
+      },
+      {
+        pt: 'Construção de movimentos políticos, não de candidatos.',
+        en: 'Building political movements, not candidates.',
+      },
+      {
+        pt: 'Princípio cósmico inteligente, eterno e ilimitado, capaz de ordenar os elementos materiais que compõem o universo — Anaxágoras.',
+        en: 'Intelligent, eternal, and boundless cosmic principle, capable of ordering the material elements that compose the universe — Anaxagoras.',
+      },
+      {
+        pt: 'A instauração de uma ditadura invisível — como nos ensina Bakunin.',
+        en: 'The establishment of an invisible dictatorship — as Bakunin teaches us.',
       },
     ];
     let idxFrase = 0;

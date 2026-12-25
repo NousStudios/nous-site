@@ -11,7 +11,7 @@
 
       heroSubtitle: 'Software Universal de Autogestão Comercial e Social',
       studioEyebrow: 'Estúdio Anarcocomunista Brasileiro de Desenvolvimento de Software, Jogos e Audiovisual',
-      heroThesis: 'O “Estado” na mão do povo, em forma de software — construído para extinguir a classe política, a burguesia e qualquer poder hierárquico.',
+      heroThesis: 'O “Estado” na mão do povo — literalmente — em forma de software. Construído para extinguir as classes políticas burguesas e a lógica do capitalismo.',
       ctaDownload: 'Baixar SuperApp Nous',
       ctaDiscord: 'Participar no Discord',
       ctaGithub: 'Código-fonte no GitHub',
@@ -138,7 +138,7 @@
 
       heroSubtitle: 'Universal Commercial & Social Self-Management Software',
       studioEyebrow: 'Brazilian Anarcho-Communist Studio for Software, Games & Audiovisual Production',
-      heroThesis: 'The “State” in the hands of the people, as software — built to extinguish the political class, the bourgeoisie, and all hierarchical power.',
+      heroThesis: 'The “State” in the hands of the people — literally — as software. Built to abolish bourgeois political classes and the logic of capitalism.',
       ctaDownload: 'Download SuperApp Nous',
       ctaDiscord: 'Join Discord',
       ctaGithub: 'Source on GitHub',
