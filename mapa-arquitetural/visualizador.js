@@ -1,0 +1,418 @@
+/* ==========================================================================
+   Visualizador Didático + Código-Fonte (100% offline em file:/// e web)
+   Mostra:
+   - Explicação em português simples para leigos
+   - Prévia esquemática da tela (quando for View, Widget ou Dialog)
+   - Código-fonte real .dart com numeração de linhas, destaque, busca e cópia
+   ========================================================================== */
+(() => {
+  const PAPEL_DIDATICO = {
+    views: {
+      titulo: "Tela do aplicativo",
+      badge: "VISUAL",
+      explicacao: "Esta é uma tela que aparece diretamente para quem usa o Nous. Ela organiza os blocos, textos e botões que você vê e clica."
+    },
+    widgets: {
+      titulo: "Peça visual reutilizável",
+      badge: "COMPONENTE",
+      explicacao: "Este arquivo é um bloco visual menor (como um card, botão, barra ou lista) que é encaixado dentro de uma ou mais telas do app."
+    },
+    dialogs: {
+      titulo: "Janela / Diálogo",
+      badge: "POPUP",
+      explicacao: "Esta é uma janela centralizada que se abre por cima da tela atual para pedir uma confirmação, preencher dados ou mostrar detalhes."
+    },
+    state: {
+      titulo: "Memória e controle de estado",
+      badge: "CÉREBRO",
+      explicacao: "Este arquivo guarda o estado vivo da tela (o que está carregado, aberto ou alterado) e avisa a interface para atualizar na hora."
+    },
+    services: {
+      titulo: "Serviço de bastidores",
+      badge: "MOTOR",
+      explicacao: "Este arquivo trabalha nos bastidores: salva no banco local (SQLite), conversa pela rede Wi-Fi, sincroniza dados ou faz cálculos."
+    },
+    models: {
+      titulo: "Molde de dados",
+      badge: "ESTRUTURA",
+      explicacao: "Este arquivo define o formato de uma informação do sistema (como Cliente, Pedido, Mensagem ou Loja) e como ela é gravada e lida."
+    },
+    outros: {
+      titulo: "Arquivo de apoio",
+      badge: "APOIO",
+      explicacao: "Este arquivo reúne funções auxiliares, constantes ou regras de apoio usadas por outras partes do módulo."
+    }
+  };
+
+  const carregandoMods = new Set();
+  const modsCarregados = new Set();
+  let modalEl = null;
+  let arquivoAtual = null;
+  let abaAtual = "didatico";
+  let termoBuscaCodigo = "";
+  let callbacks = { onIrParaArquivo: null };
+
+  function escaparHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function destacarDart(linha) {
+    // Tokenizador leve e seguro para leitura agradável no tema preto editorial
+    const escaped = escaparHtml(linha);
+    const trimmed = linha.trimStart();
+    if (trimmed.startsWith("//")) {
+      return `<span class="tk-com">${escaped}</span>`;
+    }
+
+    const tokens = [];
+    const guardar = (cls, txt) => {
+      const idx = tokens.length;
+      tokens.push(`<span class="${cls}">${txt}</span>`);
+      return `\u0000T${idx}\u0000`;
+    };
+
+    let s = escaped;
+    // Strings
+    s = s.replace(/(&quot;[^&]*?&quot;|'[^'\\]*(?:\\.[^'\\]*)*')/g, m => guardar("tk-str", m));
+    // Comentários no fim da linha
+    s = s.replace(/(\/\/.*)$/g, m => guardar("tk-com", m));
+    // Annotations (@override etc.)
+    s = s.replace(/@[A-Za-z_][A-Za-z0-9_]*/g, m => guardar("tk-ann", m));
+    // Palavras-chave Dart
+    s = s.replace(
+      /\b(import|export|part|of|library|class|enum|mixin|extension|extends|implements|with|abstract|sealed|final|const|var|late|static|void|dynamic|Future|Stream|async|await|return|if|else|for|while|switch|case|default|break|continue|try|catch|finally|throw|new|this|super|true|false|null|required|get|set|bool|int|double|num|String|List|Map|Set|Widget|BuildContext|State|StatefulWidget|StatelessWidget)\b/g,
+      m => guardar("tk-kw", m)
+    );
+    // Tipos/Classes em PascalCase
+    s = s.replace(/\b([A-Z][A-Za-z0-9_]{2,})\b/g, m => guardar("tk-type", m));
+    // Números
+    s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, m => guardar("tk-num", m));
+
+    s = s.replace(/\u0000T(\d+)\u0000/g, (_, i) => tokens[Number(i)]);
+    return s;
+  }
+
+  function carregarCodigoModulo(modId) {
+    return new Promise((resolve, reject) => {
+      if (modsCarregados.has(modId)) {
+        resolve();
+        return;
+      }
+      if (carregandoMods.has(modId)) {
+        const timer = setInterval(() => {
+          if (modsCarregados.has(modId)) {
+            clearInterval(timer);
+            resolve();
+          }
+        }, 60);
+        setTimeout(() => { clearInterval(timer); reject(new Error("tempo esgotado")); }, 10000);
+        return;
+      }
+      carregandoMods.add(modId);
+      const slug = modId.replace(/\//g, "__");
+      const script = document.createElement("script");
+      const base = window.NOUS_MAPA_BASE || "";
+      script.src = `${base}codigos/${slug}.js`;
+      script.onload = () => {
+        modsCarregados.add(modId);
+        carregandoMods.delete(modId);
+        resolve();
+      };
+      script.onerror = () => {
+        carregandoMods.delete(modId);
+        reject(new Error(`Pacote codigos/${slug}.js não encontrado.`));
+      };
+      document.head.appendChild(script);
+    });
+  }
+
+  function garantirModal() {
+    if (modalEl) return modalEl;
+    modalEl = document.createElement("div");
+    modalEl.id = "nousCodeModal";
+    modalEl.className = "modal-overlay";
+    modalEl.setAttribute("aria-hidden", "true");
+    modalEl.innerHTML = `
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalArqTitulo">
+        <div class="modal-header">
+          <div class="modal-head-info">
+            <div id="modalArqKicker" class="insp-kicker">—</div>
+            <h2 id="modalArqTitulo" class="modal-title">—</h2>
+            <div id="modalArqCaminho" class="modal-path">—</div>
+          </div>
+          <div class="modal-head-actions">
+            <a id="modalLinkGithub" class="modal-action-btn" href="#" target="_blank" rel="noopener noreferrer">Abrir no GitHub ↗</a>
+            <button id="modalBtnFechar" class="stage-icon-btn" type="button" title="Fechar (Esc)">×</button>
+          </div>
+        </div>
+
+        <div class="modal-tabs">
+          <button class="modal-tab ativo" data-tab="didatico" type="button">Visão didática (leigos)</button>
+          <button class="modal-tab" data-tab="codigo" type="button">Código-fonte (.dart)</button>
+        </div>
+
+        <div id="modalBody" class="modal-body scroll-oculto"></div>
+      </div>
+    `;
+    document.body.appendChild(modalEl);
+
+    modalEl.addEventListener("click", e => {
+      if (e.target === modalEl) fechar();
+    });
+    modalEl.querySelector("#modalBtnFechar").onclick = fechar;
+    modalEl.querySelectorAll(".modal-tab").forEach(btn => {
+      btn.onclick = () => {
+        abaAtual = btn.dataset.tab;
+        modalEl.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("ativo", b === btn));
+        renderizarConteudo();
+      };
+    });
+
+    window.addEventListener("keydown", e => {
+      if (e.key === "Escape" && modalEl.classList.contains("aberto")) {
+        e.stopPropagation();
+        fechar();
+      }
+    }, true);
+
+    return modalEl;
+  }
+
+  function gerarResumoAmigavel(a, papel) {
+    if (a.summary && a.summary.trim().length > 0) {
+      return a.summary;
+    }
+    const nomeLimpo = a.name
+      .replace(/_/g, " ")
+      .replace(/\b(view|dialog|widget|service|provider|controller|helper|model)\b/gi, "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const alvo = nomeLimpo || a.name.replace(/_/g, " ");
+    if (a.layer === "views") return `Tela responsável por exibir e organizar “${alvo}” dentro do módulo ${a.mod}.`;
+    if (a.layer === "dialogs") return `Janela flutuante (diálogo) usada para ações e confirmações ligadas a “${alvo}”.`;
+    if (a.layer === "widgets") return `Componente visual que desenha a parte de “${alvo}” dentro das telas do módulo ${a.mod}.`;
+    if (a.layer === "state") return `Controlador que guarda e atualiza o estado de “${alvo}” enquanto você navega.`;
+    if (a.layer === "services") return `Serviço de bastidores que executa regras, gravações e sincronizações de “${alvo}”.`;
+    if (a.layer === "models") return `Definição dos dados (campos e formato JSON/SQLite) de “${alvo}”.`;
+    return papel.explicacao;
+  }
+
+  function renderizarAbaDidatica(body) {
+    const a = arquivoAtual;
+    const papel = PAPEL_DIDATICO[a.layer] || PAPEL_DIDATICO.outros;
+    const resumo = gerarResumoAmigavel(a, papel);
+    const classes = Array.isArray(a.classes) ? a.classes : [];
+    const textos = Array.isArray(a.texts) ? a.texts : [];
+    const ehVisual = a.layer === "views" || a.layer === "widgets" || a.layer === "dialogs";
+
+    const saudeTxt = a.lines > 800
+      ? "Grande (acima de 800 linhas) — bom candidato para dividir em arquivos menores."
+      : (a.lines > 500
+        ? "Médio (500 a 800 linhas) — vale ficar atento ao crescimento."
+        : "Saudável (até 500 linhas) — fácil de ler e manter.");
+
+    const previaTelaHtml = ehVisual ? `
+      <div class="did-section">
+        <div class="insp-sec-title"><span>Prévia esquemática da tela</span><span>${papel.badge}</span></div>
+        <div class="screen-mock">
+          <div class="screen-mock-bar">
+            <span class="mock-dots"><i></i><i></i><i></i></span>
+            <span class="mock-title">${escaparHtml(a.file)}</span>
+          </div>
+          <div class="screen-mock-content">
+            ${textos.length ? `
+              <p class="mock-hint">Textos e rótulos reais encontrados nesta ${a.layer === "dialogs" ? "janela" : (a.layer === "widgets" ? "peça visual" : "tela")}:</p>
+              <div class="mock-pills">
+                ${textos.map(t => `<span class="mock-pill">${escaparHtml(t)}</span>`).join("")}
+              </div>
+            ` : `
+              <p class="mock-hint">Este componente monta o layout visual usando dados dinâmicos e widgets filhos (sem textos fixos diretos neste arquivo).</p>
+            `}
+            <div class="mock-actions-row">
+              <button type="button" class="pill-btn ativo" id="btnVerCodigoFromMock">Abrir código real desta tela →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    ` : "";
+
+    body.innerHTML = `
+      <div class="did-grid">
+        <div class="did-card did-card-destaque">
+          <div class="did-label">Em português simples · ${papel.titulo}</div>
+          <p class="did-text-lg">${escaparHtml(resumo)}</p>
+          <p class="did-text-sub">${escaparHtml(papel.explicacao)}</p>
+        </div>
+
+        <div class="did-stats-row">
+          <div class="stat-box">
+            <div class="stat-label">Tamanho</div>
+            <div class="stat-val">${a.lines.toLocaleString("pt-BR")} linhas</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Usa outros arquivos</div>
+            <div class="stat-val">${a.outDeps.length}</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Usado por</div>
+            <div class="stat-val">${a.inDeps.length}</div>
+          </div>
+        </div>
+
+        <div class="did-note ${a.lines > 800 ? "perigo" : ""}">
+          <strong>Saúde modular:</strong> ${escaparHtml(saudeTxt)}
+        </div>
+
+        ${previaTelaHtml}
+
+        ${classes.length ? `
+          <div class="did-section">
+            <div class="insp-sec-title"><span>Peças principais dentro deste arquivo</span><span>${classes.length}</span></div>
+            <div class="layer-chips">
+              ${classes.map(c => `<span class="mock-pill mono">${escaparHtml(c)}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="did-section">
+          <div class="insp-sec-title"><span>Dica de leitura</span></div>
+          <p class="did-text-sub">
+            Não precisa saber programar para explorar: use a aba <strong>Código-fonte (.dart)</strong> acima se quiser conferir cada linha real com cores e busca interna, ou clique em <strong>Abrir no GitHub</strong> para ver o histórico de alterações.
+          </p>
+        </div>
+      </div>
+    `;
+
+    const btnMock = body.querySelector("#btnVerCodigoFromMock");
+    if (btnMock) {
+      btnMock.onclick = () => {
+        abaAtual = "codigo";
+        modalEl.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("ativo", b.dataset.tab === "codigo"));
+        renderizarConteudo();
+      };
+    }
+  }
+
+  async function renderizarAbaCodigo(body) {
+    const a = arquivoAtual;
+    body.innerHTML = `<div class="code-loading">Carregando código-fonte real de <span class="mono">${escaparHtml(a.file)}</span>...</div>`;
+
+    try {
+      await carregarCodigoModulo(a.mod);
+    } catch (err) {
+      body.innerHTML = `
+        <div class="did-note perigo">
+          Não foi possível carregar o pacote local de código (${escaparHtml(err.message)}).
+          Rode <span class="mono">atualizar_mapa.ps1</span> ou use o botão <strong>Abrir no GitHub</strong> acima.
+        </div>
+      `;
+      return;
+    }
+
+    const bruto = window.NOUS_MAPA_CODIGOS?.[a.id];
+    if (typeof bruto !== "string") {
+      body.innerHTML = `<div class="did-note perigo">Código não encontrado no pacote local. Rode <span class="mono">atualizar_mapa.ps1</span>.</div>`;
+      return;
+    }
+
+    const linhas = bruto.split(/\r?\n/);
+
+    body.innerHTML = `
+      <div class="code-toolbar">
+        <input id="codeSearchInput" type="text" class="code-search" placeholder="Buscar texto dentro deste arquivo..." value="${escaparHtml(termoBuscaCodigo)}" />
+        <div class="code-toolbar-right">
+          <span id="codeMatchInfo" class="code-meta">${linhas.length} linhas</span>
+          <button id="btnCopiarCodigo" class="pill-btn" type="button">Copiar código</button>
+        </div>
+      </div>
+      <div id="codeScrollBox" class="code-viewer scroll-oculto"></div>
+    `;
+
+    const scrollBox = body.querySelector("#codeScrollBox");
+    const matchInfo = body.querySelector("#codeMatchInfo");
+    const searchInput = body.querySelector("#codeSearchInput");
+    const btnCopiar = body.querySelector("#btnCopiarCodigo");
+
+    const desenharLinhas = () => {
+      const q = termoBuscaCodigo.trim().toLowerCase();
+      let matches = 0;
+      const html = linhas.map((ln, idx) => {
+        const hit = q.length > 0 && ln.toLowerCase().includes(q);
+        if (hit) matches++;
+        return `<div class="code-line ${hit ? "hit" : ""}"><span class="ln">${idx + 1}</span><span class="lc">${destacarDart(ln)}</span></div>`;
+      }).join("");
+      scrollBox.innerHTML = html;
+      matchInfo.textContent = q
+        ? `${matches} ocorrência(s) em ${linhas.length} linhas`
+        : `${linhas.length} linhas`;
+    };
+
+    desenharLinhas();
+
+    searchInput.addEventListener("input", () => {
+      termoBuscaCodigo = searchInput.value;
+      desenharLinhas();
+    });
+
+    btnCopiar.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(bruto);
+        btnCopiar.textContent = "Copiado ✓";
+        setTimeout(() => { btnCopiar.textContent = "Copiar código"; }, 1800);
+      } catch (_) {
+        btnCopiar.textContent = "Falha ao copiar";
+        setTimeout(() => { btnCopiar.textContent = "Copiar código"; }, 1800);
+      }
+    };
+  }
+
+  function renderizarConteudo() {
+    if (!modalEl || !arquivoAtual) return;
+    const body = modalEl.querySelector("#modalBody");
+    if (abaAtual === "didatico") {
+      renderizarAbaDidatica(body);
+    } else {
+      renderizarAbaCodigo(body);
+    }
+  }
+
+  function abrir(arquivo, tabInicial = "didatico") {
+    if (!arquivo) return;
+    garantirModal();
+    arquivoAtual = arquivo;
+    abaAtual = tabInicial;
+    termoBuscaCodigo = "";
+
+    const papel = PAPEL_DIDATICO[arquivo.layer] || PAPEL_DIDATICO.outros;
+    modalEl.querySelector("#modalArqKicker").textContent = `${papel.badge} · ${papel.titulo} · ${arquivo.mod}`;
+    modalEl.querySelector("#modalArqTitulo").textContent = arquivo.file;
+    modalEl.querySelector("#modalArqCaminho").textContent = `lib/src/${arquivo.id}`;
+    modalEl.querySelector("#modalLinkGithub").href = `https://github.com/NousStudios/nous/blob/main/lib/src/${arquivo.id}`;
+
+    modalEl.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("ativo", b.dataset.tab === abaAtual));
+
+    modalEl.classList.add("aberto");
+    modalEl.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    renderizarConteudo();
+  }
+
+  function fechar() {
+    if (!modalEl) return;
+    modalEl.classList.remove("aberto");
+    modalEl.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  window.NousVisualizador = {
+    abrir,
+    fechar,
+    estaAberto: () => Boolean(modalEl && modalEl.classList.contains("aberto")),
+    configurar: opts => { callbacks = { ...callbacks, ...opts }; }
+  };
+})();

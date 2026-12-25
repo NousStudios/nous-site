@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapa Arquitetural • Nous Studios</title>
+  <meta name="description" content="Explore visualmente todos os módulos, arquivos Dart, conexões e explicações didáticas do SuperApp Nous." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Belleza&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles-editorial.css" />
+  <link rel="stylesheet" href="mapa-arquitetural/mapa.css" />
+  <style>
+    /* Garante convivência limpa entre a topbar do site e o palco do mapa */
+    .mapa-site-wrap {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+    .mapa-site-wrap .hero-strip {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .mapa-site-wrap .editorial-h1 {
+      font-size: clamp(32px, 4.4vw, 52px);
+      text-align: left;
+    }
+    .mapa-site-wrap .editorial-lead {
+      font-size: 15px;
+      margin-top: 10px;
+      max-width: 680px;
+    }
+    @media (max-width: 640px) {
+      .mapa-site-wrap {
+        padding: 24px 16px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a id="brandMenuBtn" class="brand" href="index.html" aria-label="Nous — Abrir menu ou início">
+        <img src="assets/logo.png" alt="Logo Nous" width="32" height="32" />
+        <span class="brand-menu-hint" aria-hidden="true">▾</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+        <a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a>
+        <a href="mapa.html" data-pt="Mapa" data-en="Map">Mapa</a>
+        <a href="rede.html" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</a>
+        <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
+        <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
+        <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
+      </nav>
+      <div class="topbar-actions">
+        <button id="langBtn" class="lang-btn" type="button" aria-label="Alternar idioma">PT-BR</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobileDrawerOverlay" class="mobile-drawer-overlay" aria-hidden="true"></div>
+  <aside id="mobileDrawer" class="mobile-drawer" aria-label="Menu lateral" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <div class="mobile-drawer-brand">
+        <img src="assets/logo.png" alt="Logo Nous" width="28" height="28" />
+        <span>Nous</span>
+      </div>
+      <button id="mobileDrawerClose" class="mobile-drawer-close" type="button" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="mobile-drawer-nav">
+      <a href="index.html" data-pt="Início" data-en="Home">Início</a>
+      <a href="app.html" data-pt="O Aplicativo Nous" data-en="The Nous App">O Aplicativo Nous</a>
+      <a href="mapa.html" data-pt="Mapa Arquitetural" data-en="Architecture Map">Mapa Arquitetural</a>
+      <a href="rede.html" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</a>
+      <a href="livro.html" data-pt="O Livro Nous" data-en="The Nous Book">O Livro Nous</a>
+      <a href="apoio.html" data-pt="Apoio e Autonomia" data-en="Support and Autonomy">Apoio e Autonomia</a>
+      <a href="comunidade.html" data-pt="Comunidade e os 72" data-en="Community and the 72">Comunidade e os 72</a>
+      <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
+    </nav>
+  </aside>
+
+  <main class="mapa-site-wrap">
+    <section class="hero-strip">
+      <div>
+        <p class="editorial-kicker" data-pt="Transparência Radical · Código Aberto" data-en="Radical Transparency · Open Source">Transparência Radical · Código Aberto</p>
+        <h1 class="editorial-h1" data-pt="Anatomia Viva do SuperApp" data-en="Living Anatomy of the SuperApp">Anatomia Viva do SuperApp</h1>
+        <p class="editorial-lead" data-pt="Clique em qualquer módulo para ampliar e explorar arquivo por arquivo, suas camadas, resumos didáticos e o código-fonte real de lib/src/." data-en="Click any module to zoom in and explore file by file, its layers, plain-language summaries, and the real source code from lib/src/.">
+          Clique em qualquer módulo para ampliar e explorar <strong>arquivo por arquivo</strong>, suas camadas, resumos didáticos e o código-fonte real de <span style="font-family: var(--font-mono); color: var(--text);">lib/src/</span>.
+        </p>
+        <p style="margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--subtle);">
+          <span id="metaVersao">v—</span> · <span id="metaData">—</span>
+        </p>
+      </div>
+      <div class="metrics-row">
+        <div class="metric-cell">
+          <div class="metric-label" data-pt="Módulos" data-en="Modules">Módulos</div>
+          <div id="kpiModulos" class="metric-value">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label" data-pt="Arquivos Dart" data-en="Dart Files">Arquivos Dart</div>
+          <div id="kpiArquivos" class="metric-value">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label" data-pt="Linhas" data-en="Lines">Linhas</div>
+          <div id="kpiLinhas" class="metric-value">—</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-label" data-pt="Conexões" data-en="Connections">Conexões</div>
+          <div id="kpiConexoes" class="metric-value">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <nav id="breadcrumb" class="breadcrumb" aria-label="Caminho no mapa"></nav>
+      <div class="toolbar-controls">
+        <div class="search-wrap">
+          <input id="busca" type="text" class="search-input" placeholder="Buscar módulo ou arquivo .dart..." autocomplete="off" />
+          <div id="searchResults" class="search-results scroll-oculto"></div>
+        </div>
+        <div id="filterPills" class="filter-pills"></div>
+      </div>
+    </section>
+
+    <section class="workspace-grid">
+      <div id="stageShell" class="stage-shell">
+        <div class="stage-top-left">
+          <button id="btnVoltarStage" class="btn-back-stage" type="button">← Ecossistema (Esc)</button>
+        </div>
+        <div class="stage-top-right">
+          <button id="btnZoomIn" class="stage-icon-btn" type="button" title="Ampliar">+</button>
+          <button id="btnZoomOut" class="stage-icon-btn" type="button" title="Reduzir">−</button>
+          <button id="btnFit" class="stage-icon-btn" type="button" title="Enquadrar visão">⌖</button>
+          <button id="btnFullscreen" class="stage-icon-btn" type="button" title="Tela cheia">⤢</button>
+        </div>
+
+        <canvas id="grafo"></canvas>
+
+        <div class="stage-legend">
+          <div id="legendBox" class="legend-box"></div>
+          <div id="stageHint" class="stage-hint">Clique em um módulo para ampliar • Arraste para mover</div>
+        </div>
+      </div>
+
+      <aside id="inspector" class="inspector scroll-oculto"></aside>
+    </section>
+  </main>
+
+  <script>window.NOUS_MAPA_BASE = "mapa-arquitetural/";</script>
+  <script src="mapa-arquitetural/dados.js"></script>
+  <script src="mapa-arquitetural/visualizador.js"></script>
+  <script src="mapa-arquitetural/mapa.js"></script>
+  <script src="site-shell.js"></script>
+</body>
+</html>
