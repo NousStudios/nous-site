@@ -823,143 +823,49 @@
     return null;
   }
 
-  // Interações de mouse / toque (1 dedo: clique, arraste ou pan; 2 dedos: pinça para zoom)
+  // Interações de mouse / ponteiro e pinça multi-toque (1 dedo: clique/arrastar; 2 dedos: zoom de pinça + pan)
   let ptr = { ativo: false, movido: false, x0: 0, y0: 0, lastX: 0, lastY: 0, alvo: null };
   const ponteirosAtivos = new Map();
-  let pinch = { ativo: false, distAnterior: 0, midX: 0, midY: 0 };
+  let pinchEstado = null; // { dist, midX, midY }
 
-  function obterPontoLocal(e) {
-    const rect = canvas.getBoundingClientRect();
-    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
-  }
-
-  function calcularPinchAtual() {
-    const pts = Array.from(ponteirosAtivos.values());
-    if (pts.length < 2) return null;
-    const p1 = pts[0];
-    const p2 = pts[1];
+  function obterParPinch() {
+    const valores = Array.from(ponteirosAtivos.values());
+    if (valores.length < 2) return null;
+    const p1 = valores[0];
+    const p2 = valores[1];
     return {
-      dist: Math.hypot(p2.x - p1.x, p2.y - p1.y),
+      dist: Math.max(1, Math.hypot(p2.x - p1.x, p2.y - p1.y)),
       midX: (p1.x + p2.x) / 2,
       midY: (p1.y + p2.y) / 2
     };
   }
 
-  canvas.addEventListener("pointerdown", e => {
-    const p = obterPontoLocal(e);
-    ponteirosAtivos.set(e.pointerId, p);
-    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
-
-    if (ponteirosAtivos.size >= 2) {
-      const estadoPinch = calcularPinchAtual();
-      if (estadoPinch) {
-        pinch = {
-          ativo: true,
-          distAnterior: estadoPinch.dist,
-          midX: estadoPinch.midX,
-          midY: estadoPinch.midY
-        };
-      }
-      ptr.ativo = false;
-      ptr.movido = true;
-      ptr.alvo = null;
-      return;
-    }
-
-    const alvo = encontrarAlvo(p.x, p.y);
-    ptr = { ativo: true, movido: false, x0: p.x, y0: p.y, lastX: p.x, lastY: p.y, alvo };
-  });
-
-  canvas.addEventListener("pointermove", e => {
-    const p = obterPontoLocal(e);
-    if (ponteirosAtivos.has(e.pointerId)) {
-      ponteirosAtivos.set(e.pointerId, p);
-    }
-
-    if (ponteirosAtivos.size >= 2) {
-      const atual = calcularPinchAtual();
-      if (!atual) return;
-      if (!pinch.ativo || pinch.distAnterior <= 0) {
-        pinch = { ativo: true, distAnterior: atual.dist, midX: atual.midX, midY: atual.midY };
-        return;
-      }
-
-      const antes = telaParaMundo(pinch.midX, pinch.midY);
-      const fator = atual.dist / pinch.distAnterior;
-      const novoZoom = Math.max(0.18, Math.min(5.5, cam.zoom * fator));
-      cam.zoom = novoZoom;
-      cam.alvoZoom = novoZoom;
-
-      const depois = telaParaMundo(atual.midX, atual.midY);
-      cam.x += antes.x - depois.x;
-      cam.y += antes.y - depois.y;
-      cam.alvoX = cam.x;
-      cam.alvoY = cam.y;
-
-      pinch.distAnterior = atual.dist;
-      pinch.midX = atual.midX;
-      pinch.midY = atual.midY;
-      pedirFrame();
-      return;
-    }
-
-    if (ptr.ativo) {
-      const dx = p.x - ptr.lastX;
-      const dy = p.y - ptr.lastY;
-      if (Math.hypot(p.x - ptr.x0, p.y - ptr.y0) > 5) ptr.movido = true;
-
-      if (ptr.movido) {
-        if (ptr.alvo) {
-          ptr.alvo.x += dx / cam.zoom;
-          ptr.alvo.y += dy / cam.zoom;
-        } else {
-          cam.x -= dx / cam.zoom;
-          cam.y -= dy / cam.zoom;
-          cam.alvoX = cam.x;
-          cam.alvoY = cam.y;
-        }
-        pedirFrame();
-      }
-      ptr.lastX = p.x;
-      ptr.lastY = p.y;
-      return;
-    }
-
-    const hit = encontrarAlvo(p.x, p.y);
-    const novoHover = hit ? hit.id : null;
-    if (novoHover !== estado.hoverId) {
-      estado.hoverId = novoHover;
-      canvas.style.cursor = novoHover ? "pointer" : "grab";
-      if (estado.nivel === "modulos" && novoHover) {
-        estado.modSelecionado = novoHover;
-        atualizarInspector();
-      }
-      pedirFrame();
-    }
-  });
-
-  function finalizarPonteiro(e, cancelado) {
+  function encerrarPonteiro(e) {
     ponteirosAtivos.delete(e.pointerId);
     try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
 
-    if (pinch.ativo) {
-      if (ponteirosAtivos.size < 2) {
-        pinch.ativo = false;
-        pinch.distAnterior = 0;
-        if (ponteirosAtivos.size === 1) {
-          const restante = Array.from(ponteirosAtivos.values())[0];
-          ptr = { ativo: true, movido: true, x0: restante.x, y0: restante.y, lastX: restante.x, lastY: restante.y, alvo: null };
-        } else {
-          ptr.ativo = false;
-        }
+    if (ponteirosAtivos.size >= 2) {
+      pinchEstado = obterParPinch();
+      return;
+    }
+
+    if (pinchEstado) {
+      // Saiu da pinça: se restou 1 dedo, retoma pan sem pulo brusco e sem disparar clique
+      pinchEstado = null;
+      if (ponteirosAtivos.size === 1) {
+        const restante = ponteirosAtivos.values().next().value;
+        ptr = { ativo: true, movido: true, x0: restante.x, y0: restante.y, lastX: restante.x, lastY: restante.y, alvo: null };
+      } else {
+        ptr.ativo = false;
+        ptr.alvo = null;
       }
       return;
     }
 
-    if (!cancelado && ptr.ativo && !ptr.movido) {
+    if (e.type === "pointerup" && ptr.ativo && !ptr.movido) {
       if (ptr.alvo) {
         if (estado.nivel === "modulos") {
-          // Clique na bolinha do módulo -> amplia e abre arquivo por arquivo!
+          // Clique/toque na bolinha do módulo -> amplia e abre arquivo por arquivo!
           entrarNoModulo(ptr.alvo.id);
         } else {
           estado.arqSelecionado = ptr.alvo.id;
@@ -975,10 +881,96 @@
       }
     }
     ptr.ativo = false;
+    ptr.alvo = null;
   }
 
-  canvas.addEventListener("pointerup", e => finalizarPonteiro(e, false));
-  canvas.addEventListener("pointercancel", e => finalizarPonteiro(e, true));
+  canvas.addEventListener("pointerdown", e => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+    ponteirosAtivos.set(e.pointerId, { x: sx, y: sy });
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+
+    if (ponteirosAtivos.size >= 2) {
+      pinchEstado = obterParPinch();
+      ptr.movido = true;
+      ptr.alvo = null;
+      return;
+    }
+
+    const alvo = encontrarAlvo(sx, sy);
+    ptr = { ativo: true, movido: false, x0: sx, y0: sy, lastX: sx, lastY: sy, alvo };
+  });
+
+  canvas.addEventListener("pointermove", e => {
+    const rect = canvas.getBoundingClientRect();
+    const sx = e.clientX - rect.left;
+    const sy = e.clientY - rect.top;
+
+    if (ponteirosAtivos.has(e.pointerId)) {
+      ponteirosAtivos.set(e.pointerId, { x: sx, y: sy });
+    }
+
+    // Gesto de pinça com 2 dedos no celular/tablet
+    if (ponteirosAtivos.size >= 2) {
+      const atual = obterParPinch();
+      if (!pinchEstado) {
+        pinchEstado = atual;
+        return;
+      }
+      const antes = telaParaMundo(pinchEstado.midX, pinchEstado.midY);
+      const escala = atual.dist / pinchEstado.dist;
+      const novoZoom = Math.max(0.18, Math.min(5.5, cam.zoom * escala));
+      cam.zoom = novoZoom;
+      cam.alvoZoom = novoZoom;
+      const depois = telaParaMundo(atual.midX, atual.midY);
+      cam.x += antes.x - depois.x;
+      cam.y += antes.y - depois.y;
+      cam.alvoX = cam.x;
+      cam.alvoY = cam.y;
+      pinchEstado = atual;
+      ptr.movido = true;
+      pedirFrame();
+      return;
+    }
+
+    if (ptr.ativo) {
+      const dx = sx - ptr.lastX;
+      const dy = sy - ptr.lastY;
+      if (Math.hypot(sx - ptr.x0, sy - ptr.y0) > 5) ptr.movido = true;
+
+      if (ptr.movido) {
+        if (ptr.alvo) {
+          ptr.alvo.x += dx / cam.zoom;
+          ptr.alvo.y += dy / cam.zoom;
+        } else {
+          cam.x -= dx / cam.zoom;
+          cam.y -= dy / cam.zoom;
+          cam.alvoX = cam.x;
+          cam.alvoY = cam.y;
+        }
+        pedirFrame();
+      }
+      ptr.lastX = sx;
+      ptr.lastY = sy;
+      return;
+    }
+
+    const hit = encontrarAlvo(sx, sy);
+    const novoHover = hit ? hit.id : null;
+    if (novoHover !== estado.hoverId) {
+      estado.hoverId = novoHover;
+      canvas.style.cursor = novoHover ? "pointer" : "grab";
+      if (estado.nivel === "modulos" && novoHover) {
+        estado.modSelecionado = novoHover;
+        atualizarInspector();
+      }
+      pedirFrame();
+    }
+  });
+
+  canvas.addEventListener("pointerup", encerrarPonteiro);
+  canvas.addEventListener("pointercancel", encerrarPonteiro);
 
   // Zoom suave com scroll focado no ponteiro
   canvas.addEventListener("wheel", e => {
