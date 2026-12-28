@@ -323,6 +323,10 @@
         pt: 'A instauração de uma ditadura invisível — como nos ensina Bakunin.',
         en: 'The establishment of an invisible dictatorship — as Bakunin teaches us.',
       },
+      {
+        pt: 'Todo apoio ao EZLN (Exército Zapatista de Libertação Nacional)',
+        en: 'Full support for the EZLN (Zapatista Army of National Liberation)',
+      },
     ];
     const DURACAO_FRASE_MS = 12000;
     const thesisStage = document.getElementById('thesisStage');
