@@ -6,41 +6,58 @@
    - Código-fonte real .dart com numeração de linhas, destaque, busca e cópia
    ========================================================================== */
 (() => {
+  const isEn = () => localStorage.getItem("nous_site_lang") === "en";
+  const tr = (pt, en) => (isEn() ? en : pt);
+
   const PAPEL_DIDATICO = {
     views: {
       titulo: "Tela do aplicativo",
+      tituloEn: "App screen",
       badge: "VISUAL",
-      explicacao: "Esta é uma tela que aparece diretamente para quem usa o Nous. Ela organiza os blocos, textos e botões que você vê e clica."
+      explicacao: "Esta é uma tela que aparece diretamente para quem usa o Nous. Ela organiza os blocos, textos e botões que você vê e clica.",
+      explicacaoEn: "This is a screen shown directly to Nous users. It arranges the blocks, labels, and buttons you see and tap."
     },
     widgets: {
       titulo: "Peça visual reutilizável",
+      tituloEn: "Reusable UI component",
       badge: "COMPONENTE",
-      explicacao: "Este arquivo é um bloco visual menor (como um card, botão, barra ou lista) que é encaixado dentro de uma ou mais telas do app."
+      explicacao: "Este arquivo é um bloco visual menor (como um card, botão, barra ou lista) que é encaixado dentro de uma ou mais telas do app.",
+      explicacaoEn: "This file is a smaller visual piece (card, button, bar, or list) composed inside one or more screens."
     },
     dialogs: {
       titulo: "Janela / Diálogo",
+      tituloEn: "Dialog / Modal",
       badge: "POPUP",
-      explicacao: "Esta é uma janela centralizada que se abre por cima da tela atual para pedir uma confirmação, preencher dados ou mostrar detalhes."
+      explicacao: "Esta é uma janela centralizada que se abre por cima da tela atual para pedir uma confirmação, preencher dados ou mostrar detalhes.",
+      explicacaoEn: "A centered modal dialog opened over the current screen to confirm an action, enter data, or show details."
     },
     state: {
       titulo: "Memória e controle de estado",
+      tituloEn: "State & memory controller",
       badge: "CÉREBRO",
-      explicacao: "Este arquivo guarda o estado vivo da tela (o que está carregado, aberto ou alterado) e avisa a interface para atualizar na hora."
+      explicacao: "Este arquivo guarda o estado vivo da tela (o que está carregado, aberto ou alterado) e avisa a interface para atualizar na hora.",
+      explicacaoEn: "Holds the live state of the screen and notifies the UI to rebuild immediately when data changes."
     },
     services: {
       titulo: "Serviço de bastidores",
+      tituloEn: "Background service",
       badge: "MOTOR",
-      explicacao: "Este arquivo trabalha nos bastidores: salva no banco local (SQLite), conversa pela rede Wi-Fi, sincroniza dados ou faz cálculos."
+      explicacao: "Este arquivo trabalha nos bastidores: salva no banco local (SQLite), conversa pela rede Wi-Fi, sincroniza dados ou faz cálculos.",
+      explicacaoEn: "Works behind the scenes: persists to local SQLite, talks over Wi-Fi, syncs data, or runs business rules."
     },
     models: {
       titulo: "Molde de dados",
+      tituloEn: "Data model",
       badge: "ESTRUTURA",
-      explicacao: "Este arquivo define o formato de uma informação do sistema (como Cliente, Pedido, Mensagem ou Loja) e como ela é gravada e lida."
+      explicacao: "Este arquivo define o formato de uma informação do sistema (como Cliente, Pedido, Mensagem ou Loja) e como ela é gravada e lida.",
+      explicacaoEn: "Defines the shape of a system record (Customer, Order, Message, Store) and how it is serialized and loaded."
     },
     outros: {
       titulo: "Arquivo de apoio",
+      tituloEn: "Support file",
       badge: "APOIO",
-      explicacao: "Este arquivo reúne funções auxiliares, constantes ou regras de apoio usadas por outras partes do módulo."
+      explicacao: "Este arquivo reúne funções auxiliares, constantes ou regras de apoio usadas por outras partes do módulo.",
+      explicacaoEn: "Collects helper functions, constants, or shared rules used by other parts of the module."
     }
   };
 
@@ -204,6 +221,8 @@
   function renderizarAbaDidatica(body) {
     const a = arquivoAtual;
     const papel = PAPEL_DIDATICO[a.layer] || PAPEL_DIDATICO.outros;
+    const papelTitulo = isEn() ? papel.tituloEn : papel.titulo;
+    const papelExp = isEn() ? papel.explicacaoEn : papel.explicacao;
     const resumo = gerarResumoAmigavel(a, papel);
     const resumoLongo = resumo.length > 200;
     const techDoc = (a.techDoc && a.techDoc.trim().length > 0) ? a.techDoc.trim() : "";
@@ -215,18 +234,18 @@
     const ehVisual = a.layer === "views" || a.layer === "widgets" || a.layer === "dialogs";
 
     const saudeTxt = a.lines > 800
-      ? "Grande (acima de 800 linhas) — bom candidato para dividir em arquivos menores."
+      ? tr("Grande (acima de 800 linhas) — bom candidato para dividir em arquivos menores.", "Large (over 800 lines) — good candidate to split into smaller files.")
       : (a.lines > 500
-        ? "Médio (500 a 800 linhas) — vale ficar atento ao crescimento."
-        : "Saudável (até 500 linhas) — fácil de ler e manter.");
+        ? tr("Médio (500 a 800 linhas) — vale ficar atento ao crescimento.", "Medium (500 to 800 lines) — worth monitoring growth.")
+        : tr("Saudável (até 500 linhas) — fácil de ler e manter.", "Healthy (up to 500 lines) — easy to read and maintain."));
 
     const origemBadge = a.curated
-      ? `<span class="did-origin-badge">Guia para leigos</span>`
-      : (techDoc === "" && a.summary ? `<span class="did-origin-badge">Doc. do código</span>` : "");
+      ? `<span class="did-origin-badge">${tr("Guia para leigos", "Plain-language guide")}</span>`
+      : (techDoc === "" && a.summary ? `<span class="did-origin-badge">${tr("Doc. do código", "Source doc")}</span>` : "");
 
     const previaTelaHtml = ehVisual ? `
       <div class="did-section">
-        <div class="insp-sec-title"><span>Prévia esquemática da tela</span><span>${papel.badge}</span></div>
+        <div class="insp-sec-title"><span>${tr("Prévia esquemática da tela", "Schematic screen preview")}</span><span>${papel.badge}</span></div>
         <div class="screen-mock">
           <div class="screen-mock-bar">
             <span class="mock-dots"><i></i><i></i><i></i></span>
@@ -234,15 +253,15 @@
           </div>
           <div class="screen-mock-content">
             ${textos.length ? `
-              <p class="mock-hint">Textos e rótulos reais encontrados nesta ${a.layer === "dialogs" ? "janela" : (a.layer === "widgets" ? "peça visual" : "tela")}:</p>
+              <p class="mock-hint">${tr("Textos e rótulos reais encontrados neste arquivo:", "Real labels found in this file:")}</p>
               <div class="mock-pills">
                 ${textos.map(t => `<span class="mock-pill">${escaparHtml(t)}</span>`).join("")}
               </div>
             ` : `
-              <p class="mock-hint">Este componente monta o layout visual usando dados dinâmicos e widgets filhos (sem textos fixos diretos neste arquivo).</p>
+              <p class="mock-hint">${tr("Este componente monta o layout visual usando dados dinâmicos e widgets filhos (sem textos fixos diretos neste arquivo).", "This component builds its layout dynamically from child widgets (no hardcoded text in this file).")}</p>
             `}
             <div class="mock-actions-row">
-              <button type="button" class="pill-btn ativo" id="btnVerCodigoFromMock">Abrir código real desta tela →</button>
+              <button type="button" class="pill-btn ativo" id="btnVerCodigoFromMock">${tr("Abrir código real desta tela →", "Open real source code →")}</button>
             </div>
           </div>
         </div>
@@ -252,8 +271,8 @@
     const techDocHtml = techDoc ? `
       <details class="did-accordion">
         <summary class="did-accordion-sum">
-          <span>Documentação técnica original do arquivo (.dart)</span>
-          <span class="did-accordion-hint">Expandir</span>
+          <span>${tr("Documentação técnica original do arquivo (.dart)", "Original technical documentation (.dart)")}</span>
+          <span class="did-accordion-hint">${tr("Expandir", "Expand")}</span>
         </summary>
         <div class="did-accordion-body">
           <p class="did-text-sub" style="margin-top:0;">${escaparHtml(techDoc)}</p>
@@ -263,11 +282,11 @@
 
     const infraHtml = (tabelas.length || endpoints.length) ? `
       <div class="did-section">
-        <div class="insp-sec-title"><span>Onde grava e como conversa</span><span>${tabelas.length + endpoints.length}</span></div>
+        <div class="insp-sec-title"><span>${tr("Onde grava e como conversa", "Storage and network")}</span><span>${tabelas.length + endpoints.length}</span></div>
         <div class="did-infra-grid">
           ${tabelas.length ? `
             <div class="did-infra-box">
-              <div class="stat-label">Tabelas SQLite (${tabelas.length})</div>
+              <div class="stat-label">${tr("Tabelas SQLite", "SQLite tables")} (${tabelas.length})</div>
               <div class="layer-chips" style="margin-top:8px;">
                 ${tabelas.map(t => `<span class="mock-pill mono">${escaparHtml(t)}</span>`).join("")}
               </div>
@@ -275,7 +294,7 @@
           ` : ""}
           ${endpoints.length ? `
             <div class="did-infra-box">
-              <div class="stat-label">Rotas da Rede Local (${endpoints.length})</div>
+              <div class="stat-label">${tr("Rotas da Rede Local", "Local network routes")} (${endpoints.length})</div>
               <div class="layer-chips" style="margin-top:8px;">
                 ${endpoints.map(ep => `<span class="mock-pill mono">${escaparHtml(ep)}</span>`).join("")}
               </div>
@@ -289,35 +308,35 @@
       <div class="did-grid">
         <div class="did-card did-card-destaque">
           <div class="did-label-row">
-            <div class="did-label" style="margin-bottom:0;">Em português simples · ${papel.titulo}</div>
+            <div class="did-label" style="margin-bottom:0;">${tr("Em português simples", "Plain language")} · ${papelTitulo}</div>
             ${origemBadge}
           </div>
           <p id="didResumoTexto" class="did-text-lg ${resumoLongo ? "recolhido" : ""}">${escaparHtml(resumo)}</p>
           ${resumoLongo ? `
             <button id="btnToggleDidResumo" class="btn-ler-mais" type="button" aria-expanded="false">
-              Ler descrição completa ↓
+              ${tr("Ler descrição completa ↓", "Read full description ↓")}
             </button>
           ` : ""}
-          <p class="did-text-sub">${escaparHtml(papel.explicacao)}</p>
+          <p class="did-text-sub">${escaparHtml(papelExp)}</p>
         </div>
 
         <div class="did-stats-row">
           <div class="stat-box">
-            <div class="stat-label">Tamanho</div>
-            <div class="stat-val">${a.lines.toLocaleString("pt-BR")} linhas</div>
+            <div class="stat-label">${tr("Tamanho", "Size")}</div>
+            <div class="stat-val">${a.lines.toLocaleString(isEn() ? "en-US" : "pt-BR")} ${tr("linhas", "lines")}</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Usa outros arquivos</div>
+            <div class="stat-label">${tr("Usa outros arquivos", "Imports")}</div>
             <div class="stat-val">${a.outDeps.length}</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">Usado por</div>
+            <div class="stat-label">${tr("Usado por", "Imported by")}</div>
             <div class="stat-val">${a.inDeps.length}</div>
           </div>
         </div>
 
         <div class="did-note ${a.lines > 800 ? "perigo" : ""}">
-          <strong>Saúde modular:</strong> ${escaparHtml(saudeTxt)}
+          <strong>${tr("Saúde modular:", "Modular health:")}</strong> ${escaparHtml(saudeTxt)}
         </div>
 
         ${techDocHtml}
@@ -328,7 +347,7 @@
 
         ${classes.length ? `
           <div class="did-section">
-            <div class="insp-sec-title"><span>Peças principais dentro deste arquivo</span><span>${classes.length}</span></div>
+            <div class="insp-sec-title"><span>${tr("Peças principais dentro deste arquivo", "Main classes inside this file")}</span><span>${classes.length}</span></div>
             <div class="layer-chips">
               ${classes.map(c => `<span class="mock-pill mono">${escaparHtml(c)}</span>`).join("")}
             </div>
@@ -337,7 +356,7 @@
 
         ${metodos.length ? `
           <div class="did-section">
-            <div class="insp-sec-title"><span>Principais funções públicas</span><span>${metodos.length}</span></div>
+            <div class="insp-sec-title"><span>${tr("Principais funções públicas", "Main public functions")}</span><span>${metodos.length}</span></div>
             <div class="layer-chips">
               ${metodos.map(fn => `<span class="mock-pill mono">${escaparHtml(fn)}()</span>`).join("")}
             </div>
@@ -345,9 +364,11 @@
         ` : ""}
 
         <div class="did-section">
-          <div class="insp-sec-title"><span>Dica de leitura</span></div>
+          <div class="insp-sec-title"><span>${tr("Dica de leitura", "Reading tip")}</span></div>
           <p class="did-text-sub">
-            Não precisa saber programar para explorar: use a aba <strong>Código-fonte (.dart)</strong> acima se quiser conferir cada linha real com cores e busca interna, ou clique em <strong>Abrir no GitHub</strong> para ver o histórico de alterações.
+            ${isEn()
+              ? `No coding knowledge required: switch to the <strong>Source code (.dart)</strong> tab above to inspect every real line with search, or click <strong>Open on GitHub</strong> to view its history.`
+              : `Não precisa saber programar para explorar: use a aba <strong>Código-fonte (.dart)</strong> acima se quiser conferir cada linha real com cores e busca interna, ou clique em <strong>Abrir no GitHub</strong> para ver o histórico de alterações.`}
           </p>
         </div>
       </div>
@@ -360,7 +381,7 @@
         const expandido = !resumoEl.classList.contains("recolhido");
         resumoEl.classList.toggle("recolhido", expandido);
         btnToggle.setAttribute("aria-expanded", String(!expandido));
-        btnToggle.textContent = expandido ? "Ler descrição completa ↓" : "Recolher texto ↑";
+        btnToggle.textContent = expandido ? tr("Ler descrição completa ↓", "Read full description ↓") : tr("Recolher texto ↑", "Show less ↑");
       };
     }
 
@@ -465,10 +486,16 @@
     termoBuscaCodigo = "";
 
     const papel = PAPEL_DIDATICO[arquivo.layer] || PAPEL_DIDATICO.outros;
-    modalEl.querySelector("#modalArqKicker").textContent = `${papel.badge} · ${papel.titulo} · ${arquivo.mod}`;
+    modalEl.querySelector("#modalArqKicker").textContent = `${papel.badge} · ${isEn() ? papel.tituloEn : papel.titulo} · ${arquivo.mod}`;
     modalEl.querySelector("#modalArqTitulo").textContent = arquivo.file;
     modalEl.querySelector("#modalArqCaminho").textContent = `lib/src/${arquivo.id}`;
+    modalEl.querySelector("#modalLinkGithub").textContent = tr("Abrir no GitHub ↗", "Open on GitHub ↗");
     modalEl.querySelector("#modalLinkGithub").href = `https://github.com/NousStudios/nous/blob/main/lib/src/${arquivo.id}`;
+
+    const tabDid = modalEl.querySelector(".modal-tab[data-tab='didatico']");
+    const tabCod = modalEl.querySelector(".modal-tab[data-tab='codigo']");
+    if (tabDid) tabDid.textContent = tr("Visão didática (leigos)", "Plain-language view");
+    if (tabCod) tabCod.textContent = tr("Código-fonte (.dart)", "Source code (.dart)");
 
     modalEl.querySelectorAll(".modal-tab").forEach(b => b.classList.toggle("ativo", b.dataset.tab === abaAtual));
 
@@ -478,6 +505,12 @@
 
     renderizarConteudo();
   }
+
+  window.addEventListener("nous-lang-change", () => {
+    if (modalEl && modalEl.classList.contains("aberto") && arquivoAtual) {
+      abrir(arquivoAtual, abaAtual);
+    }
+  });
 
   function fechar() {
     if (!modalEl) return;

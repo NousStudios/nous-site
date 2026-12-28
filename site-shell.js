@@ -12,6 +12,15 @@
         el.textContent = val;
       }
     });
+    document.querySelectorAll('[data-placeholder-pt][data-placeholder-en]').forEach((el) => {
+      const val = lang === 'en' ? el.getAttribute('data-placeholder-en') : el.getAttribute('data-placeholder-pt');
+      if (val !== null) el.setAttribute('placeholder', val);
+    });
+    document.querySelectorAll('[data-title-pt][data-title-en]').forEach((el) => {
+      const val = lang === 'en' ? el.getAttribute('data-title-en') : el.getAttribute('data-title-pt');
+      if (val !== null) el.setAttribute('title', val);
+    });
+    window.dispatchEvent(new CustomEvent('nous-lang-change', { detail: { lang } }));
   }
 
   if (langBtn) {

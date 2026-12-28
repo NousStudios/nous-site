@@ -3,14 +3,24 @@
   const MODULOS = window.NOUS_MAPA_MODULOS || [];
   const ARQUIVOS = window.NOUS_MAPA_ARQUIVOS || [];
 
+  const getLang = () => (localStorage.getItem("nous_site_lang") === "en" ? "en" : "pt");
+  const isEn = () => getLang() === "en";
+  const tr = (pt, en) => (isEn() ? en : pt);
+  const fmtNum = (n) => Number(n || 0).toLocaleString(isEn() ? "en-US" : "pt-BR");
+
   const CAMADAS = {
-    views:    { label: "Telas",     curto: "VIEWS",    estilo: "solido" },
-    widgets:  { label: "Widgets",   curto: "WIDGETS",  estilo: "anel" },
-    dialogs:  { label: "Diálogos",  curto: "DIALOGS",  estilo: "pontilhado" },
-    state:    { label: "Estado",    curto: "ESTADO",   estilo: "duplo" },
-    services: { label: "Serviços",  curto: "SERVICES", estilo: "brilho" },
-    models:   { label: "Modelos",   curto: "MODELS",   estilo: "anel-fino" },
-    outros:   { label: "Outros",    curto: "OUTROS",   estilo: "sutil" }
+    views:    { label: "Telas",     labelEn: "Screens",    curto: "VIEWS",    estilo: "solido" },
+    widgets:  { label: "Widgets",   labelEn: "Widgets",    curto: "WIDGETS",  estilo: "anel" },
+    dialogs:  { label: "Diálogos",  labelEn: "Dialogs",    curto: "DIALOGS",  estilo: "pontilhado" },
+    state:    { label: "Estado",    labelEn: "State",      curto: "ESTADO",   estilo: "duplo" },
+    services: { label: "Serviços",  labelEn: "Services",   curto: "SERVICES", estilo: "brilho" },
+    models:   { label: "Modelos",   labelEn: "Models",     curto: "MODELS",   estilo: "anel-fino" },
+    outros:   { label: "Outros",    labelEn: "Other",      curto: "OUTROS",   estilo: "sutil" }
+  };
+  const layerLabel = (k) => {
+    const c = CAMADAS[k];
+    if (!c) return k;
+    return isEn() ? c.labelEn : c.label;
   };
   const ORDEM_CAMADAS = ["views", "widgets", "dialogs", "state", "services", "models", "outros"];
 
@@ -213,13 +223,32 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Preenche KPIs e Meta
-  document.getElementById("metaVersao").textContent = META.versao ? `v${META.versao}` : "Nous";
-  document.getElementById("metaData").textContent = META.geradoEm ? `Atualizado em ${META.geradoEm}` : "";
-  document.getElementById("kpiModulos").textContent = (META.totalModulos || MODULOS.length).toLocaleString("pt-BR");
-  document.getElementById("kpiArquivos").textContent = (META.totalArquivos || ARQUIVOS.length).toLocaleString("pt-BR");
-  document.getElementById("kpiLinhas").textContent = (META.totalLinhas || 0).toLocaleString("pt-BR");
-  document.getElementById("kpiConexoes").textContent = (META.totalConexoesArquivos || modArestas.length).toLocaleString("pt-BR");
+  // Preenche KPIs e Meta (reexecutado ao trocar idioma)
+  function atualizarMetasTopo() {
+    setTxt("metaVersao", META.versao ? `v${META.versao}` : "Nous");
+    setTxt("metaData", META.geradoEm ? tr(`Atualizado em ${META.geradoEm}`, `Updated ${META.geradoEm}`) : "");
+    setTxt("kpiModulos", fmtNum(META.totalModulos || MODULOS.length));
+    setTxt("kpiArquivos", fmtNum(META.totalArquivos || ARQUIVOS.length));
+    setTxt("kpiLinhas", fmtNum(META.totalLinhas || 0));
+    setTxt("kpiConexoes", fmtNum(META.totalConexoesArquivos || modArestas.length));
+
+    setTxt("kpiTabelas", fmtNum(META.totalTabelasSqlite || 0));
+    setTxt("kpiEndpoints", fmtNum(META.totalEndpointsApi || 0));
+    setTxt("kpiEventosWs", fmtNum(META.totalEventosWs || 0));
+    setTxt("kpiTestes", fmtNum(META.totalArquivosTeste || 0));
+    setTxt("kpiSaudePct", `${(isEn() ? pctSaudaveis.toString() : pctSaudaveis.toLocaleString("pt-BR"))}%`);
+    setTxt("stackSdkMeta", META.sdkDart ? tr(`(SDK ${META.sdkDart} · ${META.totalDepsDiretas || 0} pacotes)`, `(SDK ${META.sdkDart} · ${META.totalDepsDiretas || 0} packages)`) : "");
+
+    const resumoTecEl = document.getElementById("resumoTecnicoRapido");
+    if (resumoTecEl) {
+      const linTotal = fmtNum(META.totalLinhasComMain || META.totalLinhas || 0);
+      const arqTotal = fmtNum(META.totalArquivosComMain || META.totalArquivos || 0);
+      const casos = fmtNum(META.totalCasosTeste || 0);
+      resumoTecEl.innerHTML = isEn()
+        ? `Flutter and Dart in a <strong>feature-first</strong> architecture (<strong>${arqTotal}</strong> files, <strong>${linTotal}</strong> lines including <code>main.dart</code>), state via <code>Provider</code>, local SQLite WAL with <strong>${META.totalTabelasSqlite || 0}</strong> tables, <strong>${META.totalEndpointsApi || 0}</strong> REST and WebSocket routes, <strong>${META.totalEventosWs || 0}</strong> real-time events, and <strong>${META.totalArquivosTeste || 0}</strong> test files (${casos} cases).`
+        : `Flutter e Dart em arquitetura <strong>feature-first</strong> (<strong>${arqTotal}</strong> arquivos, <strong>${linTotal}</strong> linhas incluindo <code>main.dart</code>), estado via <code>Provider</code>, banco SQLite WAL local com <strong>${META.totalTabelasSqlite || 0}</strong> tabelas, <strong>${META.totalEndpointsApi || 0}</strong> rotas REST e WebSocket, <strong>${META.totalEventosWs || 0}</strong> eventos em tempo real e <strong>${META.totalArquivosTeste || 0}</strong> arquivos de teste (${casos} casos).`;
+    }
+  }
 
   const setTxt = (id, val) => {
     const el = document.getElementById(id);
@@ -232,20 +261,7 @@
   };
   const totalArqBase = Math.max(1, META.totalArquivos || ARQUIVOS.length);
   const pctSaudaveis = Math.round((saude.saudaveis / totalArqBase) * 1000) / 10;
-
-  setTxt("kpiTabelas", (META.totalTabelasSqlite || 0).toLocaleString("pt-BR"));
-  setTxt("kpiEndpoints", (META.totalEndpointsApi || 0).toLocaleString("pt-BR"));
-  setTxt("kpiEventosWs", (META.totalEventosWs || 0).toLocaleString("pt-BR"));
-  setTxt("kpiTestes", (META.totalArquivosTeste || 0).toLocaleString("pt-BR"));
-  setTxt("kpiSaudePct", `${pctSaudaveis.toLocaleString("pt-BR")}%`);
-  setTxt("stackSdkMeta", META.sdkDart ? `(SDK ${META.sdkDart} · ${META.totalDepsDiretas || 0} pacotes)` : "");
-
-  const resumoTecEl = document.getElementById("resumoTecnicoRapido");
-  if (resumoTecEl) {
-    const linTotal = (META.totalLinhasComMain || META.totalLinhas || 0).toLocaleString("pt-BR");
-    const arqTotal = (META.totalArquivosComMain || META.totalArquivos || 0).toLocaleString("pt-BR");
-    resumoTecEl.innerHTML = `Flutter e Dart em arquitetura <strong>feature-first</strong> (<strong>${arqTotal}</strong> arquivos, <strong>${linTotal}</strong> linhas incluindo <code>main.dart</code>), estado via <code>Provider</code>, banco SQLite WAL local com <strong>${META.totalTabelasSqlite || 0}</strong> tabelas, <strong>${META.totalEndpointsApi || 0}</strong> rotas REST e WebSocket, <strong>${META.totalEventosWs || 0}</strong> eventos em tempo real e <strong>${META.totalArquivosTeste || 0}</strong> arquivos de teste (${(META.totalCasosTeste || 0).toLocaleString("pt-BR")} casos).`;
-  }
+  atualizarMetasTopo();
 
   function easeOutCubic(t) {
     return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
@@ -702,8 +718,10 @@
     const cena = estado.cenaArquivos;
     if (!cena) return;
 
-    // 1) Anéis e títulos dos clusters por camada
-    cena.clusters.forEach(c => {
+    // 1) Anéis e títulos dos clusters por camada (ordenados do maior para o menor para priorizar rótulos principais)
+    const rotulosClustersOcupados = [];
+    const clustersOrdenados = [...cena.clusters].sort((a, b) => b.count - a.count);
+    clustersOrdenados.forEach(c => {
       if (estado.filtroNivel2 !== "todos" && estado.filtroNivel2 !== "grandes" && c.key !== estado.filtroNivel2) {
         return;
       }
@@ -721,12 +739,26 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Rótulo da camada no topo do cluster
+      // Rótulo da camada no topo do cluster (com leve proteção contra sobreposição em telas estreitas)
+      const txtCluster = `${c.label} · ${c.count}`;
       ctx.font = `500 10px "JetBrains Mono", monospace`;
-      ctx.fillStyle = "rgba(255, 255, 255, 0.52)";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "bottom";
-      ctx.fillText(`${c.label} · ${c.count}`, p.x, p.y - r - 6);
+      const tw = ctx.measureText(txtCluster).width;
+      const ly = p.y - r - 6;
+      const rectLbl = { x1: p.x - tw / 2 - 4, x2: p.x + tw / 2 + 4, y1: ly - 12, y2: ly + 2 };
+      const bateu = rotulosClustersOcupados.some(
+        b => rectLbl.x1 < b.x2 && rectLbl.x2 > b.x1 && rectLbl.y1 < b.y2 && rectLbl.y2 > b.y1
+      );
+      if (!bateu || estado.filtroNivel2 === c.key) {
+        rotulosClustersOcupados.push(rectLbl);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.72)";
+        ctx.beginPath();
+        ctx.roundRect(rectLbl.x1, rectLbl.y1, rectLbl.x2 - rectLbl.x1, rectLbl.y2 - rectLbl.y1, 999);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255, 255, 255, 0.62)";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "bottom";
+        ctx.fillText(txtCluster, p.x, ly);
+      }
       ctx.restore();
     });
 
@@ -1038,12 +1070,12 @@
   function atualizarBreadcrumb() {
     const partes = [];
     const ehRaiz = estado.nivel === "modulos";
-    partes.push(`<button class="crumb-btn ${ehRaiz ? "ativo" : ""}" data-acao="raiz">Ecossistema Nous (${MODULOS.length})</button>`);
+    partes.push(`<button class="crumb-btn ${ehRaiz ? "ativo" : ""}" data-acao="raiz">${tr(`Ecossistema Nous (${MODULOS.length})`, `Nous Ecosystem (${MODULOS.length})`)}</button>`);
 
     if (estado.nivel === "arquivos" && estado.modAberto) {
       const m = modMap.get(estado.modAberto);
       partes.push(`<span class="crumb-sep">/</span>`);
-      partes.push(`<button class="crumb-btn ${!estado.arqSelecionado ? "ativo" : ""}" data-acao="mod">${m.id} (${m.files} arquivos)</button>`);
+      partes.push(`<button class="crumb-btn ${!estado.arqSelecionado ? "ativo" : ""}" data-acao="mod">${m.id} (${m.files} ${tr("arquivos", "files")})</button>`);
     }
     if (estado.arqSelecionado) {
       const a = arqMap.get(estado.arqSelecionado);
@@ -1070,7 +1102,7 @@
   function atualizarFiltros() {
     if (estado.nivel === "modulos") {
       const itens = [
-        { id: "todos", label: "Todos" },
+        { id: "todos", label: tr("Todos", "All") },
         { id: "feature", label: "Features" },
         { id: "core", label: "Core" }
       ];
@@ -1087,10 +1119,10 @@
     } else {
       const mod = modMap.get(estado.modAberto);
       const grandesCount = (arqsPorMod.get(estado.modAberto) || []).filter(a => a.lines > 500).length;
-      const itens = [{ id: "todos", label: "Todas" }];
+      const itens = [{ id: "todos", label: tr("Todas", "All") }];
       ORDEM_CAMADAS.forEach(k => {
         const q = mod?.layers?.[k] || 0;
-        if (q > 0) itens.push({ id: k, label: `${CAMADAS[k].label} (${q})` });
+        if (q > 0) itens.push({ id: k, label: `${layerLabel(k)} (${q})` });
       });
       if (grandesCount > 0) {
         itens.push({ id: "grandes", label: `> 500L (${grandesCount})`, alerta: true });
@@ -1114,13 +1146,13 @@
         <span class="legend-item"><span class="sym-feature"></span>Feature</span>
         <span class="legend-item"><span class="sym-core"></span>Core</span>
       `;
-      stageHintEl.textContent = "Clique em um módulo para ampliar e ver arquivo por arquivo";
+      stageHintEl.textContent = tr("Clique em um módulo para ampliar e ver arquivo por arquivo", "Click a module to zoom in and explore file by file");
     } else {
       legendBoxEl.innerHTML = `
-        <span class="legend-item"><span class="sym-feature"></span>Arquivo .dart</span>
-        <span class="legend-item"><span class="sym-danger"></span>Acima de 800 linhas</span>
+        <span class="legend-item"><span class="sym-feature"></span>${tr("Arquivo .dart", ".dart file")}</span>
+        <span class="legend-item"><span class="sym-danger"></span>${tr("Acima de 800 linhas", "Over 800 lines")}</span>
       `;
-      stageHintEl.textContent = "Scroll para zoom • Clique em um arquivo para ver conexões • Esc volta";
+      stageHintEl.textContent = tr("Scroll para zoom • Clique em um arquivo para ver conexões • Esc volta", "Scroll to zoom • Click a file to see connections • Esc goes back");
     }
   }
 
@@ -1135,7 +1167,7 @@
 
       const camadasHtml = ORDEM_CAMADAS
         .filter(k => (m.layers?.[k] || 0) > 0)
-        .map(k => `<button class="layer-chip" data-open-layer="${k}">${CAMADAS[k].label} · ${m.layers[k]}</button>`)
+        .map(k => `<button class="layer-chip" data-open-layer="${k}">${layerLabel(k)} · ${m.layers[k]}</button>`)
         .join("");
 
       const modDesc = m.desc || "";
@@ -1143,28 +1175,28 @@
 
       inspectorEl.innerHTML = `
         <div class="insp-head">
-          <div class="insp-kicker">${m.group === "feature" ? "Feature" : "Núcleo Core"}${m.label ? ` · ${escaparHtml(m.label)}` : ""}</div>
+          <div class="insp-kicker">${m.group === "feature" ? "Feature" : tr("Núcleo Core", "Core Module")}${m.label && !isEn() ? ` · ${escaparHtml(m.label)}` : ""}</div>
           <div class="insp-title">${escaparHtml(m.id)}</div>
           ${modDesc ? `
             <div id="inspDescTexto" class="insp-desc ${modDescLonga ? "recolhida" : ""}">${escaparHtml(modDesc)}</div>
-            ${modDescLonga ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">Ler mais ↓</button>` : ""}
+            ${modDescLonga ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">${tr("Ler mais ↓", "Read more ↓")}</button>` : ""}
           ` : ""}
         </div>
 
-        <button id="btnAbrirMod" class="btn-zoom-cta" type="button">Ampliar módulo · Ver ${m.files} arquivos →</button>
+        <button id="btnAbrirMod" class="btn-zoom-cta" type="button">${tr(`Ampliar módulo · Ver ${m.files} arquivos →`, `Expand module · View ${m.files} files →`)}</button>
 
         <div class="insp-stats">
-          <div class="stat-box"><div class="stat-label">Arquivos</div><div class="stat-val">${m.files.toLocaleString("pt-BR")}</div></div>
-          <div class="stat-box"><div class="stat-label">Linhas Dart</div><div class="stat-val">${m.lines.toLocaleString("pt-BR")}</div></div>
+          <div class="stat-box"><div class="stat-label">${tr("Arquivos", "Files")}</div><div class="stat-val">${fmtNum(m.files)}</div></div>
+          <div class="stat-box"><div class="stat-label">${tr("Linhas Dart", "Dart Lines")}</div><div class="stat-val">${fmtNum(m.lines)}</div></div>
         </div>
 
         <div>
-          <div class="insp-sec-title"><span>Camadas internas</span></div>
+          <div class="insp-sec-title"><span>${tr("Camadas internas", "Internal layers")}</span></div>
           <div class="layer-chips">${camadasHtml}</div>
         </div>
 
         <div class="insp-sec">
-          <div class="insp-sec-title"><span>Usa / importa</span><span>${outSorted.length}</span></div>
+          <div class="insp-sec-title"><span>${tr("Usa / importa", "Uses / imports")}</span><span>${outSorted.length}</span></div>
           <div class="dep-list scroll-oculto">
             ${outSorted.length ? outSorted.map(d => `
               <button class="dep-btn" data-nav-mod="${d.id}">
@@ -1172,12 +1204,12 @@
                 <span class="dep-name">${d.id}</span>
                 <span class="dep-right">${d.peso}</span>
               </button>
-            `).join("") : `<div class="empty-note">Nenhuma dependência interna.</div>`}
+            `).join("") : `<div class="empty-note">${tr("Nenhuma dependência interna.", "No internal dependencies.")}</div>`}
           </div>
         </div>
 
         <div class="insp-sec">
-          <div class="insp-sec-title"><span>Usado por</span><span>${inSorted.length}</span></div>
+          <div class="insp-sec-title"><span>${tr("Usado por", "Used by")}</span><span>${inSorted.length}</span></div>
           <div class="dep-list scroll-oculto">
             ${inSorted.length ? inSorted.map(d => `
               <button class="dep-btn" data-nav-mod="${d.id}">
@@ -1185,7 +1217,7 @@
                 <span class="dep-name">${d.id}</span>
                 <span class="dep-right">${d.peso}</span>
               </button>
-            `).join("") : `<div class="empty-note">Nenhum módulo importa este.</div>`}
+            `).join("") : `<div class="empty-note">${tr("Nenhum módulo importa este.", "No module imports this one.")}</div>`}
           </div>
         </div>
       `;
@@ -1197,7 +1229,7 @@
           const recolher = !descModEl.classList.contains("recolhida");
           descModEl.classList.toggle("recolhida", recolher);
           btnToggleMod.setAttribute("aria-expanded", String(!recolher));
-          btnToggleMod.textContent = recolher ? "Ler mais ↓" : "Recolher ↑";
+          btnToggleMod.textContent = recolher ? tr("Ler mais ↓", "Read more ↓") : tr("Recolher ↑", "Show less ↑");
         };
       }
 
@@ -1229,8 +1261,8 @@
       if (!a) return;
       const badgeClass = a.lines > 800 ? "perigo" : "";
       const badgeTxt = a.lines > 800
-        ? "Acima do teto de 800 linhas"
-        : (a.lines > 500 ? "Atenção · entre 500 e 800 linhas" : "Modular · até 500 linhas");
+        ? tr("Acima do teto de 800 linhas", "Above 800-line ceiling")
+        : (a.lines > 500 ? tr("Atenção · entre 500 e 800 linhas", "Watch · 500 to 800 lines") : tr("Modular · até 500 linhas", "Modular · up to 500 lines"));
 
       const mkArqItem = id => {
         const alvo = arqMap.get(id);
@@ -1247,7 +1279,15 @@
         `;
       };
 
-      const papelLabel = {
+      const papelLabel = (isEn() ? {
+        views: "App screen",
+        widgets: "Visual component",
+        dialogs: "Dialog / Modal",
+        state: "Memory / State",
+        services: "Background service",
+        models: "Data model",
+        outros: "Support file"
+      } : {
         views: "Tela do app",
         widgets: "Peça visual",
         dialogs: "Janela / Diálogo",
@@ -1255,7 +1295,7 @@
         services: "Serviço de bastidores",
         models: "Molde de dados",
         outros: "Arquivo de apoio"
-      }[a.layer] || a.layer;
+      })[a.layer] || a.layer;
 
       const arqSummary = a.summary || "";
       const arqTechDoc = a.techDoc || "";
@@ -1272,19 +1312,19 @@
               <div id="inspDescTexto" class="insp-desc ${arqDescExpansivel ? "recolhida" : ""}">${escaparHtml(arqSummary)}</div>
               <div id="inspDescExtra" class="insp-desc-extra" hidden>
                 ${arqTechDoc ? `
-                  <div class="insp-sub-kicker">Documentação técnica (.dart)</div>
+                  <div class="insp-sub-kicker">${tr("Documentação técnica (.dart)", "Technical doc (.dart)")}</div>
                   <p class="insp-tech-doc">${escaparHtml(arqTechDoc)}</p>
                 ` : ""}
                 ${(a.tables && a.tables.length) ? `
-                  <div class="insp-sub-kicker">Tabelas SQLite</div>
+                  <div class="insp-sub-kicker">${tr("Tabelas SQLite", "SQLite tables")}</div>
                   <div class="insp-mini-chips">${a.tables.map(t => `<span class="insp-mini-chip">${escaparHtml(t)}</span>`).join("")}</div>
                 ` : ""}
                 ${(a.endpoints && a.endpoints.length) ? `
-                  <div class="insp-sub-kicker">Rotas de rede</div>
+                  <div class="insp-sub-kicker">${tr("Rotas de rede", "Network routes")}</div>
                   <div class="insp-mini-chips">${a.endpoints.map(ep => `<span class="insp-mini-chip">${escaparHtml(ep)}</span>`).join("")}</div>
                 ` : ""}
               </div>
-              ${arqDescExpansivel ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">Ler mais ↓</button>` : ""}
+              ${arqDescExpansivel ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">${tr("Ler mais ↓", "Read more ↓")}</button>` : ""}
             </div>
           ` : ""}
           <div class="health-badge ${badgeClass}">${badgeTxt}</div>
@@ -1292,26 +1332,26 @@
 
         <button id="btnAbrirDidatico" class="btn-zoom-cta" type="button">
           ${(a.layer === "views" || a.layer === "widgets" || a.layer === "dialogs")
-            ? "Ver tela e código →"
-            : "Ver explicação e código →"}
+            ? tr("Ver tela e código →", "View screen and code →")
+            : tr("Ver explicação e código →", "View explanation and code →")}
         </button>
 
         <div class="insp-stats">
-          <div class="stat-box"><div class="stat-label">Linhas Dart</div><div class="stat-val">${a.lines.toLocaleString("pt-BR")}</div></div>
-          <div class="stat-box"><div class="stat-label">Conexões</div><div class="stat-val">${(a.outDeps.length + a.inDeps.length).toLocaleString("pt-BR")}</div></div>
+          <div class="stat-box"><div class="stat-label">${tr("Linhas Dart", "Dart Lines")}</div><div class="stat-val">${fmtNum(a.lines)}</div></div>
+          <div class="stat-box"><div class="stat-label">${tr("Conexões", "Connections")}</div><div class="stat-val">${fmtNum(a.outDeps.length + a.inDeps.length)}</div></div>
         </div>
 
         <div class="insp-sec">
-          <div class="insp-sec-title"><span>Importa</span><span>${a.outDeps.length}</span></div>
+          <div class="insp-sec-title"><span>${tr("Importa", "Imports")}</span><span>${a.outDeps.length}</span></div>
           <div class="dep-list scroll-oculto">
-            ${a.outDeps.length ? a.outDeps.map(mkArqItem).join("") : `<div class="empty-note">Sem imports internos de lib/src/.</div>`}
+            ${a.outDeps.length ? a.outDeps.map(mkArqItem).join("") : `<div class="empty-note">${tr("Sem imports internos de lib/src/.", "No internal imports from lib/src/.")}</div>`}
           </div>
         </div>
 
         <div class="insp-sec">
-          <div class="insp-sec-title"><span>Importado por</span><span>${a.inDeps.length}</span></div>
+          <div class="insp-sec-title"><span>${tr("Importado por", "Imported by")}</span><span>${a.inDeps.length}</span></div>
           <div class="dep-list scroll-oculto">
-            ${a.inDeps.length ? a.inDeps.map(mkArqItem).join("") : `<div class="empty-note">Nenhum arquivo importa este diretamente.</div>`}
+            ${a.inDeps.length ? a.inDeps.map(mkArqItem).join("") : `<div class="empty-note">${tr("Nenhum arquivo importa este diretamente.", "No file imports this one directly.")}</div>`}
           </div>
         </div>
       `;
@@ -1325,7 +1365,7 @@
           descArqEl.classList.toggle("recolhida", recolher);
           if (extraArqEl) extraArqEl.hidden = recolher;
           btnToggleArq.setAttribute("aria-expanded", String(!recolher));
-          btnToggleArq.textContent = recolher ? "Ler mais ↓" : "Recolher ↑";
+          btnToggleArq.textContent = recolher ? tr("Ler mais ↓", "Read more ↓") : tr("Recolher ↑", "Show less ↑");
         };
       }
 
@@ -1355,18 +1395,18 @@
 
     inspectorEl.innerHTML = `
       <div class="insp-head">
-        <div class="insp-kicker">Explorando Módulo · ${m.group}</div>
-        <div class="insp-title">${m.id}</div>
-        <div class="insp-desc">${m.desc}</div>
+        <div class="insp-kicker">${tr("Explorando Módulo", "Exploring Module")} · ${m.group}</div>
+        <div class="insp-title">${escaparHtml(m.id)}</div>
+        <div class="insp-desc">${escaparHtml(m.desc)}</div>
       </div>
 
       <div class="insp-stats">
-        <div class="stat-box"><div class="stat-label">Arquivos</div><div class="stat-val">${m.files.toLocaleString("pt-BR")}</div></div>
-        <div class="stat-box"><div class="stat-label">Conexões internas</div><div class="stat-val">${(estado.cenaArquivos?.edges.length || 0).toLocaleString("pt-BR")}</div></div>
+        <div class="stat-box"><div class="stat-label">${tr("Arquivos", "Files")}</div><div class="stat-val">${fmtNum(m.files)}</div></div>
+        <div class="stat-box"><div class="stat-label">${tr("Conexões internas", "Internal links")}</div><div class="stat-val">${fmtNum(estado.cenaArquivos?.edges.length || 0)}</div></div>
       </div>
 
       <div class="insp-sec">
-        <div class="insp-sec-title"><span>Maiores arquivos</span><span>Top ${maiores.length}</span></div>
+        <div class="insp-sec-title"><span>${tr("Maiores arquivos", "Largest files")}</span><span>Top ${maiores.length}</span></div>
         <div class="dep-list scroll-oculto">
           ${maiores.map(a => `
             <button class="dep-btn" data-focar-arq="${a.id}">
@@ -1395,7 +1435,7 @@
     const hitsMod = MODULOS
       .filter(m => m.id.toLowerCase().includes(q) || m.name.toLowerCase().includes(q))
       .slice(0, 4)
-      .map(m => ({ tipo: "mod", id: m.id, titulo: m.id, sub: `${m.files} arquivos · ${m.lines.toLocaleString("pt-BR")} linhas`, tag: "Módulo" }));
+      .map(m => ({ tipo: "mod", id: m.id, titulo: m.id, sub: `${m.files} ${tr("arquivos", "files")} · ${fmtNum(m.lines)} ${tr("linhas", "lines")}`, tag: tr("Módulo", "Module") }));
 
     const hitsArq = ARQUIVOS
       .filter(a => a.file.toLowerCase().includes(q) || a.id.toLowerCase().includes(q))
@@ -1404,7 +1444,7 @@
 
     const todos = [...hitsMod, ...hitsArq];
     if (!todos.length) {
-      searchResultsEl.innerHTML = `<div class="empty-note" style="padding: 8px 10px;">Nenhum módulo ou arquivo encontrado.</div>`;
+      searchResultsEl.innerHTML = `<div class="empty-note" style="padding: 8px 10px;">${tr("Nenhum módulo ou arquivo encontrado.", "No module or file found.")}</div>`;
     } else {
       searchResultsEl.innerHTML = todos.map((it, idx) => `
         <button class="search-item" data-idx="${idx}">
@@ -1475,7 +1515,7 @@
 
     const modsOrdenados = [...MODULOS].sort((a, b) => b.lines - a.lines);
     const maxModLinhas = Math.max(1, modsOrdenados[0]?.lines || 1);
-    setTxt("archModsCount", `${modsOrdenados.length} módulos`);
+    setTxt("archModsCount", `${modsOrdenados.length} ${tr("módulos", "modules")}`);
 
     modBarsEl.innerHTML = modsOrdenados.map(m => {
       const pct = Math.max(2, Math.round((m.lines / maxModLinhas) * 100));
@@ -1483,7 +1523,7 @@
         <button class="arch-bar-row" type="button" data-open-overview-mod="${escaparHtml(m.id)}">
           <span class="arch-bar-meta">
             <span class="arch-bar-name">${escaparHtml(m.id)}</span>
-            <span class="arch-bar-nums">${m.files} arq · ${m.lines.toLocaleString("pt-BR")}L</span>
+            <span class="arch-bar-nums">${m.files} ${tr("arq", "files")} · ${fmtNum(m.lines)}L</span>
           </span>
           <span class="arch-bar-track"><span class="arch-bar-fill ${m.group === "core" ? "core" : ""}" style="width:${pct}%"></span></span>
         </button>
@@ -1499,7 +1539,7 @@
 
     const camadasObj = META.camadas || {};
     const maxCamada = Math.max(1, ...ORDEM_CAMADAS.map(k => camadasObj[k] || 0));
-    setTxt("archLayersTotal", `${(META.totalArquivos || ARQUIVOS.length).toLocaleString("pt-BR")} arquivos`);
+    setTxt("archLayersTotal", `${fmtNum(META.totalArquivos || ARQUIVOS.length)} ${tr("arquivos", "files")}`);
 
     layerBarsEl.innerHTML = ORDEM_CAMADAS.map(k => {
       const q = camadasObj[k] || 0;
@@ -1507,7 +1547,7 @@
       return `
         <div class="arch-bar-static">
           <span class="arch-bar-meta">
-            <span class="arch-bar-name">${CAMADAS[k].label} <small class="arch-bar-tag">${CAMADAS[k].curto}</small></span>
+            <span class="arch-bar-name">${layerLabel(k)} <small class="arch-bar-tag">${CAMADAS[k].curto}</small></span>
             <span class="arch-bar-nums">${q} (${Math.round((q / totalArqBase) * 100)}%)</span>
           </span>
           <span class="arch-bar-track"><span class="arch-bar-fill core" style="width:${pct}%"></span></span>
@@ -1518,18 +1558,19 @@
     const pOk = (saude.saudaveis / totalArqBase) * 100;
     const pAt = (saude.atencao / totalArqBase) * 100;
     const pEx = (saude.acimaTeto / totalArqBase) * 100;
-    setTxt("archSaudeResumo", `${saude.saudaveis} saudáveis`);
+    const fmtDec = v => (isEn() ? v.toFixed(1) : v.toFixed(1).replace(".", ","));
+    setTxt("archSaudeResumo", `${saude.saudaveis} ${tr("saudáveis", "healthy")}`);
 
     saudeBarEl.innerHTML = `
-      <span class="hm-ok" style="width:${pOk.toFixed(2)}%" title="Até 500 linhas: ${saude.saudaveis}"></span>
-      <span class="hm-warn" style="width:${pAt.toFixed(2)}%" title="501 a 800 linhas: ${saude.atencao}"></span>
-      <span class="hm-danger" style="width:${Math.max(saude.acimaTeto ? 1.2 : 0, pEx).toFixed(2)}%" title="Acima de 800 linhas: ${saude.acimaTeto}"></span>
+      <span class="hm-ok" style="width:${pOk.toFixed(2)}%" title="${tr("Até 500 linhas", "Up to 500 lines")}: ${saude.saudaveis}"></span>
+      <span class="hm-warn" style="width:${pAt.toFixed(2)}%" title="${tr("501 a 800 linhas", "501 to 800 lines")}: ${saude.atencao}"></span>
+      <span class="hm-danger" style="width:${Math.max(saude.acimaTeto ? 1.2 : 0, pEx).toFixed(2)}%" title="${tr("Acima de 800 linhas", "Over 800 lines")}: ${saude.acimaTeto}"></span>
     `;
 
     saudeLegEl.innerHTML = `
-      <span><i class="hm-dot ok"></i>≤ 500L: <strong>${saude.saudaveis}</strong> (${pOk.toFixed(1).replace(".", ",")}%)</span>
-      <span><i class="hm-dot warn"></i>501–800L: <strong>${saude.atencao}</strong> (${pAt.toFixed(1).replace(".", ",")}%)</span>
-      <span><i class="hm-dot danger"></i>&gt; 800L: <strong>${saude.acimaTeto}</strong> (${pEx.toFixed(1).replace(".", ",")}%)</span>
+      <span><i class="hm-dot ok"></i>≤ 500L: <strong>${saude.saudaveis}</strong> (${fmtDec(pOk)}%)</span>
+      <span><i class="hm-dot warn"></i>501–800L: <strong>${saude.atencao}</strong> (${fmtDec(pAt)}%)</span>
+      <span><i class="hm-dot danger"></i>&gt; 800L: <strong>${saude.acimaTeto}</strong> (${fmtDec(pEx)}%)</span>
     `;
 
     if (acimaWrapEl) {
@@ -1538,8 +1579,8 @@
         acimaWrapEl.innerHTML = `
           <details class="did-accordion" style="margin-top:12px;">
             <summary class="did-accordion-sum">
-              <span>Ver ${listaAcima.length} arquivos acima de 800 linhas (candidatos a fatiar)</span>
-              <span class="did-accordion-hint">Expandir</span>
+              <span>${tr(`Ver ${listaAcima.length} arquivos acima de 800 linhas (candidatos a fatiar)`, `View ${listaAcima.length} files over 800 lines (split candidates)`)}</span>
+              <span class="did-accordion-hint">${tr("Expandir", "Expand")}</span>
             </summary>
             <div class="did-accordion-body">
               <div class="oversized-list">
@@ -1564,6 +1605,13 @@
       }
     }
   }
+
+  window.addEventListener("nous-lang-change", () => {
+    atualizarMetasTopo();
+    atualizarChrome();
+    renderizarQuadroGeral();
+    pedirFrame();
+  });
 
   // Inicialização
   atualizarChrome();

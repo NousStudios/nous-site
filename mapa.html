@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mapa Arquitetural • Nous Studios</title>
   <meta name="description" content="Explore visualmente todos os módulos, arquivos Dart, conexões e explicações didáticas do SuperApp Nous." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Nous Studios" />
+  <meta property="og:title" content="Mapa Arquitetural • Nous Studios" />
+  <meta property="og:description" content="Explore visualmente os módulos, arquivos Dart, conexões e o Quadro Geral da Arquitetura do SuperApp Nous." />
+  <meta property="og:url" content="https://www.nousstudios.com.br/mapa.html" />
+  <meta property="og:image" content="https://www.nousstudios.com.br/assets/logo.png" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Mapa Arquitetural • Nous Studios" />
+  <meta name="twitter:description" content="Explore visualmente os módulos, arquivos Dart, conexões e o código-fonte real do SuperApp Nous." />
+  <meta name="twitter:image" content="https://www.nousstudios.com.br/assets/logo.png" />
   <link rel="icon" href="assets/logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -51,7 +61,7 @@
         <a href="app.html" data-pt="Aplicativo" data-en="App">Aplicativo</a>
         <a href="mapa.html" data-pt="Mapa" data-en="Map">Mapa</a>
         <a href="rede.html" data-pt="Rede Nous" data-en="Nous Network">Rede Nous</a>
-        <a href="obra.html" data-pt="Jogos e Audiovisual" data-en="Games and Media">Jogos e Audiovisual</a>
+        <a href="obra.html" data-pt="Obras" data-en="Works">Obras</a>
         <a href="comunidade.html" data-pt="Comunidade" data-en="Community">Comunidade</a>
         <a href="apoio.html" data-pt="Apoio" data-en="Support">Apoio</a>
       </nav>
@@ -84,7 +94,7 @@
 
   <main class="mapa-site-wrap">
     <section class="hero-strip">
-      <div>
+      <div class="hero-strip-head">
         <p class="editorial-kicker" data-pt="Transparência Radical · Código Aberto" data-en="Radical Transparency · Open Source">Transparência Radical · Código Aberto</p>
         <h1 class="editorial-h1" data-pt="Anatomia Viva do SuperApp" data-en="Living Anatomy of the SuperApp">Anatomia Viva do SuperApp</h1>
         <p class="editorial-lead" data-pt="Clique em qualquer módulo para ampliar e explorar arquivo por arquivo, explicações em português simples para quem não programa e o código-fonte real de lib/src/." data-en="Click any module to zoom in and explore file by file, plain-language explanations for non-programmers, and the real source code from lib/src/.">
@@ -130,7 +140,7 @@
       <nav id="breadcrumb" class="breadcrumb" aria-label="Caminho no mapa"></nav>
       <div class="toolbar-controls">
         <div class="search-wrap">
-          <input id="busca" type="text" class="search-input" placeholder="Buscar módulo ou arquivo .dart..." autocomplete="off" />
+          <input id="busca" type="text" class="search-input" placeholder="Buscar módulo ou arquivo .dart..." data-placeholder-pt="Buscar módulo ou arquivo .dart..." data-placeholder-en="Search module or .dart file..." autocomplete="off" />
           <div id="searchResults" class="search-results scroll-oculto"></div>
         </div>
         <div id="filterPills" class="filter-pills"></div>
@@ -139,14 +149,19 @@
 
     <section class="workspace-grid">
       <div id="stageShell" class="stage-shell">
-        <div class="stage-top-left">
-          <button id="btnVoltarStage" class="btn-back-stage" type="button">← Ecossistema (Esc)</button>
-        </div>
-        <div class="stage-top-right">
-          <button id="btnZoomIn" class="stage-icon-btn" type="button" title="Ampliar">+</button>
-          <button id="btnZoomOut" class="stage-icon-btn" type="button" title="Reduzir">−</button>
-          <button id="btnFit" class="stage-icon-btn" type="button" title="Enquadrar visão">⌖</button>
-          <button id="btnFullscreen" class="stage-icon-btn" type="button" title="Tela cheia">⤢</button>
+        <div class="stage-top-bar">
+          <div class="stage-top-left">
+            <button id="btnVoltarStage" class="btn-back-stage" type="button">
+              <span class="back-label-desktop" data-pt="← Ecossistema (Esc)" data-en="← Ecosystem (Esc)">← Ecossistema (Esc)</span>
+              <span class="back-label-mobile" data-pt="← Voltar" data-en="← Back">← Voltar</span>
+            </button>
+          </div>
+          <div class="stage-top-right">
+            <button id="btnZoomIn" class="stage-icon-btn" type="button" title="Ampliar" data-title-pt="Ampliar" data-title-en="Zoom in">+</button>
+            <button id="btnZoomOut" class="stage-icon-btn" type="button" title="Reduzir" data-title-pt="Reduzir" data-title-en="Zoom out">−</button>
+            <button id="btnFit" class="stage-icon-btn" type="button" title="Enquadrar visão" data-title-pt="Enquadrar visão" data-title-en="Fit view">⌖</button>
+            <button id="btnFullscreen" class="stage-icon-btn" type="button" title="Tela cheia" data-title-pt="Tela cheia" data-title-en="Fullscreen">⤢</button>
+          </div>
         </div>
 
         <canvas id="grafo"></canvas>
