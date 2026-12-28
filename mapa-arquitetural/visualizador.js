@@ -205,8 +205,13 @@
     const a = arquivoAtual;
     const papel = PAPEL_DIDATICO[a.layer] || PAPEL_DIDATICO.outros;
     const resumo = gerarResumoAmigavel(a, papel);
+    const resumoLongo = resumo.length > 200;
+    const techDoc = (a.techDoc && a.techDoc.trim().length > 0) ? a.techDoc.trim() : "";
     const classes = Array.isArray(a.classes) ? a.classes : [];
+    const metodos = Array.isArray(a.methods) ? a.methods : [];
     const textos = Array.isArray(a.texts) ? a.texts : [];
+    const tabelas = Array.isArray(a.tables) ? a.tables : [];
+    const endpoints = Array.isArray(a.endpoints) ? a.endpoints : [];
     const ehVisual = a.layer === "views" || a.layer === "widgets" || a.layer === "dialogs";
 
     const saudeTxt = a.lines > 800
@@ -214,6 +219,10 @@
       : (a.lines > 500
         ? "Médio (500 a 800 linhas) — vale ficar atento ao crescimento."
         : "Saudável (até 500 linhas) — fácil de ler e manter.");
+
+    const origemBadge = a.curated
+      ? `<span class="did-origin-badge">Guia para leigos</span>`
+      : (techDoc === "" && a.summary ? `<span class="did-origin-badge">Doc. do código</span>` : "");
 
     const previaTelaHtml = ehVisual ? `
       <div class="did-section">
@@ -240,11 +249,55 @@
       </div>
     ` : "";
 
+    const techDocHtml = techDoc ? `
+      <details class="did-accordion">
+        <summary class="did-accordion-sum">
+          <span>Documentação técnica original do arquivo (.dart)</span>
+          <span class="did-accordion-hint">Expandir</span>
+        </summary>
+        <div class="did-accordion-body">
+          <p class="did-text-sub" style="margin-top:0;">${escaparHtml(techDoc)}</p>
+        </div>
+      </details>
+    ` : "";
+
+    const infraHtml = (tabelas.length || endpoints.length) ? `
+      <div class="did-section">
+        <div class="insp-sec-title"><span>Onde grava e como conversa</span><span>${tabelas.length + endpoints.length}</span></div>
+        <div class="did-infra-grid">
+          ${tabelas.length ? `
+            <div class="did-infra-box">
+              <div class="stat-label">Tabelas SQLite (${tabelas.length})</div>
+              <div class="layer-chips" style="margin-top:8px;">
+                ${tabelas.map(t => `<span class="mock-pill mono">${escaparHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+          ${endpoints.length ? `
+            <div class="did-infra-box">
+              <div class="stat-label">Rotas da Rede Local (${endpoints.length})</div>
+              <div class="layer-chips" style="margin-top:8px;">
+                ${endpoints.map(ep => `<span class="mock-pill mono">${escaparHtml(ep)}</span>`).join("")}
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      </div>
+    ` : "";
+
     body.innerHTML = `
       <div class="did-grid">
         <div class="did-card did-card-destaque">
-          <div class="did-label">Em português simples · ${papel.titulo}</div>
-          <p class="did-text-lg">${escaparHtml(resumo)}</p>
+          <div class="did-label-row">
+            <div class="did-label" style="margin-bottom:0;">Em português simples · ${papel.titulo}</div>
+            ${origemBadge}
+          </div>
+          <p id="didResumoTexto" class="did-text-lg ${resumoLongo ? "recolhido" : ""}">${escaparHtml(resumo)}</p>
+          ${resumoLongo ? `
+            <button id="btnToggleDidResumo" class="btn-ler-mais" type="button" aria-expanded="false">
+              Ler descrição completa ↓
+            </button>
+          ` : ""}
           <p class="did-text-sub">${escaparHtml(papel.explicacao)}</p>
         </div>
 
@@ -267,13 +320,26 @@
           <strong>Saúde modular:</strong> ${escaparHtml(saudeTxt)}
         </div>
 
+        ${techDocHtml}
+
         ${previaTelaHtml}
+
+        ${infraHtml}
 
         ${classes.length ? `
           <div class="did-section">
             <div class="insp-sec-title"><span>Peças principais dentro deste arquivo</span><span>${classes.length}</span></div>
             <div class="layer-chips">
               ${classes.map(c => `<span class="mock-pill mono">${escaparHtml(c)}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${metodos.length ? `
+          <div class="did-section">
+            <div class="insp-sec-title"><span>Principais funções públicas</span><span>${metodos.length}</span></div>
+            <div class="layer-chips">
+              ${metodos.map(fn => `<span class="mock-pill mono">${escaparHtml(fn)}()</span>`).join("")}
             </div>
           </div>
         ` : ""}
@@ -286,6 +352,17 @@
         </div>
       </div>
     `;
+
+    const btnToggle = body.querySelector("#btnToggleDidResumo");
+    const resumoEl = body.querySelector("#didResumoTexto");
+    if (btnToggle && resumoEl) {
+      btnToggle.onclick = () => {
+        const expandido = !resumoEl.classList.contains("recolhido");
+        resumoEl.classList.toggle("recolhido", expandido);
+        btnToggle.setAttribute("aria-expanded", String(!expandido));
+        btnToggle.textContent = expandido ? "Ler descrição completa ↓" : "Recolher texto ↑";
+      };
+    }
 
     const btnMock = body.querySelector("#btnVerCodigoFromMock");
     if (btnMock) {

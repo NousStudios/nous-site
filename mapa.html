@@ -87,29 +87,41 @@
       <div>
         <p class="editorial-kicker" data-pt="Transparência Radical · Código Aberto" data-en="Radical Transparency · Open Source">Transparência Radical · Código Aberto</p>
         <h1 class="editorial-h1" data-pt="Anatomia Viva do SuperApp" data-en="Living Anatomy of the SuperApp">Anatomia Viva do SuperApp</h1>
-        <p class="editorial-lead" data-pt="Clique em qualquer módulo para ampliar e explorar arquivo por arquivo, suas camadas, resumos didáticos e o código-fonte real de lib/src/." data-en="Click any module to zoom in and explore file by file, its layers, plain-language summaries, and the real source code from lib/src/.">
-          Clique em qualquer módulo para ampliar e explorar <strong>arquivo por arquivo</strong>, suas camadas, resumos didáticos e o código-fonte real de <span style="font-family: var(--font-mono); color: var(--text);">lib/src/</span>.
+        <p class="editorial-lead" data-pt="Clique em qualquer módulo para ampliar e explorar arquivo por arquivo, explicações em português simples para quem não programa e o código-fonte real de lib/src/." data-en="Click any module to zoom in and explore file by file, plain-language explanations for non-programmers, and the real source code from lib/src/.">
+          Clique em qualquer módulo para ampliar e explorar <strong>arquivo por arquivo</strong>, explicações em português simples para quem não programa e o código-fonte real de <span style="font-family: var(--font-mono); color: var(--text);">lib/src/</span>.
         </p>
-        <p style="margin-top: 10px; font-family: var(--font-mono); font-size: 11px; color: var(--subtle);">
-          <span id="metaVersao">v—</span> · <span id="metaData">—</span>
-        </p>
+        <div class="hero-meta-bar">
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--subtle);">
+            <span id="metaVersao">v—</span> · <span id="metaData">—</span>
+          </span>
+          <a href="#quadro-geral" class="hero-jump-link" data-pt="Quadro geral da arquitetura ↓" data-en="Architecture overview ↓">Quadro geral da arquitetura ↓</a>
+        </div>
       </div>
-      <div class="metrics-row">
-        <div class="metric-cell">
-          <div class="metric-label" data-pt="Módulos" data-en="Modules">Módulos</div>
-          <div id="kpiModulos" class="metric-value">—</div>
+      <div class="metrics-col">
+        <div class="metrics-row">
+          <div class="metric-cell">
+            <div class="metric-label" data-pt="Módulos" data-en="Modules">Módulos</div>
+            <div id="kpiModulos" class="metric-value">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label" data-pt="Arquivos Dart" data-en="Dart Files">Arquivos Dart</div>
+            <div id="kpiArquivos" class="metric-value">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label" data-pt="Linhas" data-en="Lines">Linhas</div>
+            <div id="kpiLinhas" class="metric-value">—</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-label" data-pt="Conexões" data-en="Connections">Conexões</div>
+            <div id="kpiConexoes" class="metric-value">—</div>
+          </div>
         </div>
-        <div class="metric-cell">
-          <div class="metric-label" data-pt="Arquivos Dart" data-en="Dart Files">Arquivos Dart</div>
-          <div id="kpiArquivos" class="metric-value">—</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-label" data-pt="Linhas" data-en="Lines">Linhas</div>
-          <div id="kpiLinhas" class="metric-value">—</div>
-        </div>
-        <div class="metric-cell">
-          <div class="metric-label" data-pt="Conexões" data-en="Connections">Conexões</div>
-          <div id="kpiConexoes" class="metric-value">—</div>
+        <div class="metrics-substrip">
+          <span class="sub-kpi"><strong id="kpiTabelas">—</strong> <span data-pt="tabelas SQLite" data-en="SQLite tables">tabelas SQLite</span></span>
+          <span class="sub-kpi"><strong id="kpiEndpoints">—</strong> <span data-pt="rotas REST e WS" data-en="REST and WS routes">rotas REST e WS</span></span>
+          <span class="sub-kpi"><strong id="kpiEventosWs">—</strong> <span data-pt="eventos em tempo real" data-en="realtime events">eventos em tempo real</span></span>
+          <span class="sub-kpi"><strong id="kpiTestes">—</strong> <span data-pt="arquivos de teste" data-en="test files">arquivos de teste</span></span>
+          <span class="sub-kpi"><strong id="kpiSaudePct">—</strong> <span data-pt="arquivos ≤ 500 linhas" data-en="files ≤ 500 lines">arquivos ≤ 500 linhas</span></span>
         </div>
       </div>
     </section>
@@ -146,6 +158,151 @@
       </div>
 
       <aside id="inspector" class="inspector scroll-oculto"></aside>
+    </section>
+
+    <section id="quadro-geral" class="arch-overview" aria-labelledby="quadroGeralTitulo">
+      <div class="arch-head">
+        <div>
+          <p class="editorial-kicker" data-pt="Visão de Engenharia · Leitura Rápida" data-en="Engineering Overview · Quick Scan">Visão de Engenharia · Leitura Rápida</p>
+          <h2 id="quadroGeralTitulo" class="arch-h2" data-pt="Quadro Geral da Arquitetura" data-en="Architecture Overview">Quadro Geral da Arquitetura</h2>
+        </div>
+        <p class="arch-lead" data-pt="Resumo honesto e atualizado diretamente do código-fonte para que tanto pessoas leigas quanto desenvolvedores entendam o que existe hoje no Nous." data-en="An honest summary pulled directly from the source code so both non-programmers and developers can read what exists today in Nous.">
+          Resumo honesto e atualizado diretamente do código-fonte para que tanto pessoas leigas quanto desenvolvedores entendam o que existe hoje no Nous.
+        </p>
+      </div>
+
+      <div class="arch-dual-intro">
+        <article class="arch-card arch-card-soft">
+          <div class="arch-card-kicker" data-pt="Para quem não programa" data-en="For non-programmers">Para quem não programa</div>
+          <h3 data-pt="Como ler este mapa" data-en="How to read this map">Como ler este mapa</h3>
+          <p data-pt="Cada círculo grande no mapa é uma área do aplicativo (como PDV, Chat, Rede Social ou Carteira). Ao clicar nele, você entra naquela área e vê as peças menores agrupadas por função: telas, janelas, botões, memória, serviços de bastidores e moldes de dados. Clique em qualquer arquivo e depois em “Ver explicação e código” para ler tudo em português simples." data-en="Each large circle on the map is an area of the app (such as POS, Chat, Social Network, or Wallet). Click it to zoom in and see smaller parts grouped by role: screens, dialogs, buttons, memory, background services, and data templates. Click any file and open the plain-language explanation.">
+            Cada círculo grande no mapa é uma área do aplicativo (como PDV, Chat, Rede Social ou Carteira). Ao clicar nele, você entra naquela área e vê as peças menores agrupadas por função: telas, janelas, botões, memória, serviços de bastidores e moldes de dados. Clique em qualquer arquivo e depois em <strong>“Ver explicação e código”</strong> para ler tudo em português simples.
+          </p>
+        </article>
+        <article class="arch-card arch-card-soft">
+          <div class="arch-card-kicker" data-pt="Para quem programa" data-en="For developers">Para quem programa</div>
+          <h3 data-pt="Leitura rápida em 30 segundos" data-en="30-second technical scan">Leitura rápida em 30 segundos</h3>
+          <p id="resumoTecnicoRapido">
+            Flutter e Dart em arquitetura feature-first, com estado via Provider, banco SQLite WAL individual por dispositivo, sincronização local-first por HTTP, WebSocket e descoberta UDP (porta 45454), mídia P2P em WebRTC e assinatura digital Ed25519/X25519. Zero dependência obrigatória de nuvem de terceiros.
+          </p>
+        </article>
+      </div>
+
+      <div class="arch-flow" aria-label="Fluxo de sincronização Local-First">
+        <div class="arch-flow-title" data-pt="Os 4 elos do contrato Local-First (cada dado alterado na rede)" data-en="The 4 links of the Local-First contract">Os 4 elos do contrato Local-First (cada dado alterado na rede)</div>
+        <div class="arch-flow-steps">
+          <div class="arch-flow-step">
+            <span class="flow-num">01</span>
+            <strong data-pt="Persistência local" data-en="Local persistence">Persistência local</strong>
+            <span data-pt="Gravação imediata no SQLite WAL do aparelho (resposta instantânea e offline)." data-en="Immediate write to the device SQLite WAL database (instant and offline).">Gravação imediata no SQLite WAL do aparelho (resposta instantânea e offline).</span>
+          </div>
+          <div class="arch-flow-arrow" aria-hidden="true">→</div>
+          <div class="arch-flow-step">
+            <span class="flow-num">02</span>
+            <strong data-pt="Outbox e WebSocket" data-en="Outbox and WebSocket">Outbox e WebSocket</strong>
+            <span data-pt="Se offline, entra na fila segura; se online, sai na hora por WebSocket e REST." data-en="Queued safely if offline; dispatched immediately over WebSocket and REST if online.">Se offline, entra na fila segura; se online, sai na hora por WebSocket e REST.</span>
+          </div>
+          <div class="arch-flow-arrow" aria-hidden="true">→</div>
+          <div class="arch-flow-step">
+            <span class="flow-num">03</span>
+            <strong data-pt="Recepção e autocura" data-en="Reception and self-healing">Recepção e autocura</strong>
+            <span data-pt="O destino mescla sem perder fiado (monotônico) e baixa mídias ausentes." data-en="Receiver merges safely (monotonic debt) and fetches any missing media.">O destino mescla sem perder fiado (monotônico) e baixa mídias ausentes.</span>
+          </div>
+          <div class="arch-flow-arrow" aria-hidden="true">→</div>
+          <div class="arch-flow-step">
+            <span class="flow-num">04</span>
+            <strong data-pt="Reatividade na UI" data-en="UI reactivity">Reatividade na UI</strong>
+            <span data-pt="Providers e notificadores atualizam todas as telas abertas sem reiniciar." data-en="Providers and notifiers refresh every open screen with no reload.">Providers e notificadores atualizam todas as telas abertas sem reiniciar.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-pillars">
+        <article class="arch-card">
+          <div class="arch-card-kicker" data-pt="Stack e fundações" data-en="Stack and foundations">Stack e fundações</div>
+          <h3 data-pt="Tecnologias principais" data-en="Core technologies">Tecnologias principais</h3>
+          <ul class="arch-list">
+            <li><strong>Flutter / Dart</strong> <span id="stackSdkMeta">(SDK)</span> — Windows e Android em produção, suporte a Web, Linux e iOS.</li>
+            <li><strong>Estado:</strong> <code>Provider</code> (<code>AuthProvider</code>, <code>PdvProvider</code>, <code>NotificacoesProvider</code>) e <code>ChangeNotifier</code>/<code>ValueNotifier</code>.</li>
+            <li><strong>Banco local:</strong> <code>sqflite_common_ffi</code> + <code>sqlite3</code> (SQLite em modo WAL) com backup completo em um único JSON.</li>
+            <li><strong>Rede nativa:</strong> <code>dart:io</code> (<code>HttpServer</code>, <code>WebSocket</code>, broadcast UDP <code>45454</code> e radar HTTP de sub-rede).</li>
+            <li><strong>Comunicação e mídia:</strong> <code>flutter_webrtc</code>, <code>media_kit</code>, <code>audioplayers</code>, <code>record</code> e <code>syncfusion_flutter_pdf</code>.</li>
+            <li><strong>Mapas abertos:</strong> <code>flutter_map</code> + OpenStreetMap + OSRM com cache local de rotas no SQLite.</li>
+          </ul>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-kicker" data-pt="Dados e sincronização" data-en="Data and sync">Dados e sincronização</div>
+          <h3 data-pt="Persistência em 3 escopos" data-en="Three-scope persistence">Persistência em 3 escopos</h3>
+          <ul class="arch-list">
+            <li><strong>1. Aparelho (Hardware):</strong> IP salvo, nome do terminal, biometria local e impressora física (<code>SharedPreferences</code>). Nunca é sobrescrito pela rede.</li>
+            <li><strong>2. Cidadão (CPF):</strong> ficha <code>UsuarioNous</code>, tema, fonte, privacidade e última aba sincronizados em tempo real via <code>preferencias_cpf_sync</code>.</li>
+            <li><strong>3. Loja e Coletivo:</strong> mesclagem LWW com <em>tombstones</em> de exclusão, pagamento de fiado monotônico e filas Outbox para PDV, chat e mídias.</li>
+            <li><strong>Isolamento rígido:</strong> conversas pessoais e de loja não se misturam; notificações fora da loja mostram só demandas da conta.</li>
+          </ul>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-kicker" data-pt="Segurança e integridade" data-en="Security and integrity">Segurança e integridade</div>
+          <h3 data-pt="Proteções já em código" data-en="Protections in production">Proteções já em código</h3>
+          <ul class="arch-list">
+            <li><strong>Criptografia soberana:</strong> chaves <code>Ed25519</code> (assinaturas de identidade) e <code>X25519</code> (sigilo/troca), protegidas no cofre nativo do sistema operacional.</li>
+            <li><strong>Sigilo fail-closed:</strong> prontuários médicos e notas individuais de alunos permanecem isolados e não vazam em feeds públicos.</li>
+            <li><strong>Controle de acesso (RBAC):</strong> permissões validadas no servidor local (ex.: movimentação de estoque e rotas privadas) e consentimento mútuo entre sócios.</li>
+            <li><strong>Auditoria e integridade:</strong> <code>RegistroAcao</code> para alterações sensíveis, valores da carteira em centavos inteiros e proteção contra Path Traversal no servidor HTTP.</li>
+          </ul>
+        </article>
+
+        <article class="arch-card">
+          <div class="arch-card-kicker" data-pt="Evolução planejada" data-en="Planned evolution">Evolução planejada</div>
+          <h3 data-pt="Dos aparelhos ao Servidor Mãe" data-en="From devices to the Mother Server">Dos aparelhos ao Servidor Mãe</h3>
+          <ul class="arch-list">
+            <li><strong>Hoje (ativo):</strong> modo <em>Local-First</em> offline em SQLite WAL + rede Wi-Fi + Catálogo Web e túnel Cloudflare por loja.</li>
+            <li><strong>Em preparação:</strong> base modular do <em>Banco Digital / Carteira Nous</em> (sandbox em centavos) e <em>Compras Multi-Loja</em>.</li>
+            <li><strong>Próxima etapa:</strong> <em>Servidores Particulares</em> para coletivos e lojas manterem sincronia externa própria fora da LAN.</li>
+            <li><strong>Horizonte:</strong> <em>Servidor Mãe Federado</em> — todas as entidades já nascem com ID único, <code>atualizadaEm</code>, exclusão lógica e consultas paginadas.</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="arch-data-grid">
+        <div class="arch-card">
+          <div class="insp-sec-title">
+            <span data-pt="Tamanho real por módulo" data-en="Real size by module">Tamanho real por módulo</span>
+            <span id="archModsCount">—</span>
+          </div>
+          <div id="archModBars" class="arch-bars"></div>
+        </div>
+
+        <div class="arch-stack-col">
+          <div class="arch-card">
+            <div class="insp-sec-title">
+              <span data-pt="Distribuição por camada (Feature-First)" data-en="Distribution by layer (Feature-First)">Distribuição por camada (Feature-First)</span>
+              <span id="archLayersTotal">—</span>
+            </div>
+            <div id="archLayerBars" class="arch-bars"></div>
+          </div>
+
+          <div class="arch-card">
+            <div class="insp-sec-title">
+              <span data-pt="Saúde modular (teto 500 a 800 linhas)" data-en="Modular health (500–800 line ceiling)">Saúde modular (teto 500 a 800 linhas)</span>
+              <span id="archSaudeResumo">—</span>
+            </div>
+            <div id="archSaudeBar" class="health-meter"></div>
+            <div id="archSaudeLegenda" class="health-legend"></div>
+            <div id="archAcimaTetoWrap" class="oversized-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-footer-note">
+        <span data-pt="Quer conferir diretamente no repositório?" data-en="Want to inspect directly in the repository?">Quer conferir diretamente no repositório?</span>
+        <div class="arch-footer-links">
+          <a href="https://github.com/NousStudios/nous" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="modulos/arquitetura.html" data-pt="Página de Arquitetura →" data-en="Architecture page →">Página de Arquitetura →</a>
+          <a href="app.html#download" data-pt="Baixar versão atual →" data-en="Download latest version →">Baixar versão atual →</a>
+        </div>
+      </div>
     </section>
   </main>
 

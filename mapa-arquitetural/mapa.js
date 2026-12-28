@@ -204,6 +204,15 @@
   const buscaInput = document.getElementById("busca");
   const searchResultsEl = document.getElementById("searchResults");
 
+  // Helper seguro para evitar quebra de HTML com genericos (<T>) ou aspas em docs
+  function escaparHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   // Preenche KPIs e Meta
   document.getElementById("metaVersao").textContent = META.versao ? `v${META.versao}` : "Nous";
   document.getElementById("metaData").textContent = META.geradoEm ? `Atualizado em ${META.geradoEm}` : "";
@@ -211,6 +220,32 @@
   document.getElementById("kpiArquivos").textContent = (META.totalArquivos || ARQUIVOS.length).toLocaleString("pt-BR");
   document.getElementById("kpiLinhas").textContent = (META.totalLinhas || 0).toLocaleString("pt-BR");
   document.getElementById("kpiConexoes").textContent = (META.totalConexoesArquivos || modArestas.length).toLocaleString("pt-BR");
+
+  const setTxt = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val;
+  };
+  const saude = META.saude || {
+    saudaveis: ARQUIVOS.filter(a => a.lines <= 500).length,
+    atencao: ARQUIVOS.filter(a => a.lines > 500 && a.lines <= 800).length,
+    acimaTeto: ARQUIVOS.filter(a => a.lines > 800).length
+  };
+  const totalArqBase = Math.max(1, META.totalArquivos || ARQUIVOS.length);
+  const pctSaudaveis = Math.round((saude.saudaveis / totalArqBase) * 1000) / 10;
+
+  setTxt("kpiTabelas", (META.totalTabelasSqlite || 0).toLocaleString("pt-BR"));
+  setTxt("kpiEndpoints", (META.totalEndpointsApi || 0).toLocaleString("pt-BR"));
+  setTxt("kpiEventosWs", (META.totalEventosWs || 0).toLocaleString("pt-BR"));
+  setTxt("kpiTestes", (META.totalArquivosTeste || 0).toLocaleString("pt-BR"));
+  setTxt("kpiSaudePct", `${pctSaudaveis.toLocaleString("pt-BR")}%`);
+  setTxt("stackSdkMeta", META.sdkDart ? `(SDK ${META.sdkDart} · ${META.totalDepsDiretas || 0} pacotes)` : "");
+
+  const resumoTecEl = document.getElementById("resumoTecnicoRapido");
+  if (resumoTecEl) {
+    const linTotal = (META.totalLinhasComMain || META.totalLinhas || 0).toLocaleString("pt-BR");
+    const arqTotal = (META.totalArquivosComMain || META.totalArquivos || 0).toLocaleString("pt-BR");
+    resumoTecEl.innerHTML = `Flutter e Dart em arquitetura <strong>feature-first</strong> (<strong>${arqTotal}</strong> arquivos, <strong>${linTotal}</strong> linhas incluindo <code>main.dart</code>), estado via <code>Provider</code>, banco SQLite WAL local com <strong>${META.totalTabelasSqlite || 0}</strong> tabelas, <strong>${META.totalEndpointsApi || 0}</strong> rotas REST e WebSocket, <strong>${META.totalEventosWs || 0}</strong> eventos em tempo real e <strong>${META.totalArquivosTeste || 0}</strong> arquivos de teste (${(META.totalCasosTeste || 0).toLocaleString("pt-BR")} casos).`;
+  }
 
   function easeOutCubic(t) {
     return 1 - Math.pow(1 - Math.max(0, Math.min(1, t)), 3);
@@ -1103,11 +1138,17 @@
         .map(k => `<button class="layer-chip" data-open-layer="${k}">${CAMADAS[k].label} · ${m.layers[k]}</button>`)
         .join("");
 
+      const modDesc = m.desc || "";
+      const modDescLonga = modDesc.length > 135;
+
       inspectorEl.innerHTML = `
         <div class="insp-head">
-          <div class="insp-kicker">${m.group === "feature" ? "Feature" : "Núcleo Core"}</div>
-          <div class="insp-title">${m.id}</div>
-          <div class="insp-desc">${m.desc}</div>
+          <div class="insp-kicker">${m.group === "feature" ? "Feature" : "Núcleo Core"}${m.label ? ` · ${escaparHtml(m.label)}` : ""}</div>
+          <div class="insp-title">${escaparHtml(m.id)}</div>
+          ${modDesc ? `
+            <div id="inspDescTexto" class="insp-desc ${modDescLonga ? "recolhida" : ""}">${escaparHtml(modDesc)}</div>
+            ${modDescLonga ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">Ler mais ↓</button>` : ""}
+          ` : ""}
         </div>
 
         <button id="btnAbrirMod" class="btn-zoom-cta" type="button">Ampliar módulo · Ver ${m.files} arquivos →</button>
@@ -1148,6 +1189,17 @@
           </div>
         </div>
       `;
+
+      const btnToggleMod = document.getElementById("btnToggleInspDesc");
+      const descModEl = document.getElementById("inspDescTexto");
+      if (btnToggleMod && descModEl) {
+        btnToggleMod.onclick = () => {
+          const recolher = !descModEl.classList.contains("recolhida");
+          descModEl.classList.toggle("recolhida", recolher);
+          btnToggleMod.setAttribute("aria-expanded", String(!recolher));
+          btnToggleMod.textContent = recolher ? "Ler mais ↓" : "Recolher ↑";
+        };
+      }
 
       document.getElementById("btnAbrirMod").onclick = () => entrarNoModulo(m.id);
       inspectorEl.querySelectorAll("[data-open-layer]").forEach(btn => {
@@ -1205,12 +1257,36 @@
         outros: "Arquivo de apoio"
       }[a.layer] || a.layer;
 
+      const arqSummary = a.summary || "";
+      const arqTechDoc = a.techDoc || "";
+      const arqTemExtra = Boolean(arqTechDoc || (a.tables && a.tables.length) || (a.endpoints && a.endpoints.length));
+      const arqDescExpansivel = arqSummary.length > 125 || arqTemExtra;
+
       inspectorEl.innerHTML = `
         <div class="insp-head">
-          <div class="insp-kicker">${papelLabel} · ${a.mod}</div>
-          <div class="insp-title mono-sm">${a.file}</div>
-          <div class="insp-path">lib/src/${a.id}</div>
-          ${a.summary ? `<div class="insp-desc">${a.summary}</div>` : ""}
+          <div class="insp-kicker">${escaparHtml(papelLabel)} · ${escaparHtml(a.mod)}</div>
+          <div class="insp-title mono-sm">${escaparHtml(a.file)}</div>
+          <div class="insp-path">lib/src/${escaparHtml(a.id)}</div>
+          ${arqSummary ? `
+            <div class="insp-desc-wrap">
+              <div id="inspDescTexto" class="insp-desc ${arqDescExpansivel ? "recolhida" : ""}">${escaparHtml(arqSummary)}</div>
+              <div id="inspDescExtra" class="insp-desc-extra" hidden>
+                ${arqTechDoc ? `
+                  <div class="insp-sub-kicker">Documentação técnica (.dart)</div>
+                  <p class="insp-tech-doc">${escaparHtml(arqTechDoc)}</p>
+                ` : ""}
+                ${(a.tables && a.tables.length) ? `
+                  <div class="insp-sub-kicker">Tabelas SQLite</div>
+                  <div class="insp-mini-chips">${a.tables.map(t => `<span class="insp-mini-chip">${escaparHtml(t)}</span>`).join("")}</div>
+                ` : ""}
+                ${(a.endpoints && a.endpoints.length) ? `
+                  <div class="insp-sub-kicker">Rotas de rede</div>
+                  <div class="insp-mini-chips">${a.endpoints.map(ep => `<span class="insp-mini-chip">${escaparHtml(ep)}</span>`).join("")}</div>
+                ` : ""}
+              </div>
+              ${arqDescExpansivel ? `<button id="btnToggleInspDesc" class="btn-ler-mais-inline" type="button" aria-expanded="false">Ler mais ↓</button>` : ""}
+            </div>
+          ` : ""}
           <div class="health-badge ${badgeClass}">${badgeTxt}</div>
         </div>
 
@@ -1239,6 +1315,19 @@
           </div>
         </div>
       `;
+
+      const btnToggleArq = document.getElementById("btnToggleInspDesc");
+      const descArqEl = document.getElementById("inspDescTexto");
+      const extraArqEl = document.getElementById("inspDescExtra");
+      if (btnToggleArq && descArqEl) {
+        btnToggleArq.onclick = () => {
+          const recolher = !descArqEl.classList.contains("recolhida");
+          descArqEl.classList.toggle("recolhida", recolher);
+          if (extraArqEl) extraArqEl.hidden = recolher;
+          btnToggleArq.setAttribute("aria-expanded", String(!recolher));
+          btnToggleArq.textContent = recolher ? "Ler mais ↓" : "Recolher ↑";
+        };
+      }
 
       const btnDid = document.getElementById("btnAbrirDidatico");
       if (btnDid && window.NousVisualizador) {
@@ -1375,8 +1464,110 @@
   window.addEventListener("resize", redimensionar);
   document.addEventListener("fullscreenchange", () => setTimeout(() => { redimensionar(); enquadrarAtual(); }, 80));
 
+  // Renderiza o Quadro Geral da Arquitetura abaixo do palco interativo
+  function renderizarQuadroGeral() {
+    const modBarsEl = document.getElementById("archModBars");
+    const layerBarsEl = document.getElementById("archLayerBars");
+    const saudeBarEl = document.getElementById("archSaudeBar");
+    const saudeLegEl = document.getElementById("archSaudeLegenda");
+    const acimaWrapEl = document.getElementById("archAcimaTetoWrap");
+    if (!modBarsEl || !layerBarsEl || !saudeBarEl) return;
+
+    const modsOrdenados = [...MODULOS].sort((a, b) => b.lines - a.lines);
+    const maxModLinhas = Math.max(1, modsOrdenados[0]?.lines || 1);
+    setTxt("archModsCount", `${modsOrdenados.length} módulos`);
+
+    modBarsEl.innerHTML = modsOrdenados.map(m => {
+      const pct = Math.max(2, Math.round((m.lines / maxModLinhas) * 100));
+      return `
+        <button class="arch-bar-row" type="button" data-open-overview-mod="${escaparHtml(m.id)}">
+          <span class="arch-bar-meta">
+            <span class="arch-bar-name">${escaparHtml(m.id)}</span>
+            <span class="arch-bar-nums">${m.files} arq · ${m.lines.toLocaleString("pt-BR")}L</span>
+          </span>
+          <span class="arch-bar-track"><span class="arch-bar-fill ${m.group === "core" ? "core" : ""}" style="width:${pct}%"></span></span>
+        </button>
+      `;
+    }).join("");
+
+    modBarsEl.querySelectorAll("[data-open-overview-mod]").forEach(btn => {
+      btn.onclick = () => {
+        entrarNoModulo(btn.dataset.openOverviewMod);
+        stageShell.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+    });
+
+    const camadasObj = META.camadas || {};
+    const maxCamada = Math.max(1, ...ORDEM_CAMADAS.map(k => camadasObj[k] || 0));
+    setTxt("archLayersTotal", `${(META.totalArquivos || ARQUIVOS.length).toLocaleString("pt-BR")} arquivos`);
+
+    layerBarsEl.innerHTML = ORDEM_CAMADAS.map(k => {
+      const q = camadasObj[k] || 0;
+      const pct = q > 0 ? Math.max(2, Math.round((q / maxCamada) * 100)) : 0;
+      return `
+        <div class="arch-bar-static">
+          <span class="arch-bar-meta">
+            <span class="arch-bar-name">${CAMADAS[k].label} <small class="arch-bar-tag">${CAMADAS[k].curto}</small></span>
+            <span class="arch-bar-nums">${q} (${Math.round((q / totalArqBase) * 100)}%)</span>
+          </span>
+          <span class="arch-bar-track"><span class="arch-bar-fill core" style="width:${pct}%"></span></span>
+        </div>
+      `;
+    }).join("");
+
+    const pOk = (saude.saudaveis / totalArqBase) * 100;
+    const pAt = (saude.atencao / totalArqBase) * 100;
+    const pEx = (saude.acimaTeto / totalArqBase) * 100;
+    setTxt("archSaudeResumo", `${saude.saudaveis} saudáveis`);
+
+    saudeBarEl.innerHTML = `
+      <span class="hm-ok" style="width:${pOk.toFixed(2)}%" title="Até 500 linhas: ${saude.saudaveis}"></span>
+      <span class="hm-warn" style="width:${pAt.toFixed(2)}%" title="501 a 800 linhas: ${saude.atencao}"></span>
+      <span class="hm-danger" style="width:${Math.max(saude.acimaTeto ? 1.2 : 0, pEx).toFixed(2)}%" title="Acima de 800 linhas: ${saude.acimaTeto}"></span>
+    `;
+
+    saudeLegEl.innerHTML = `
+      <span><i class="hm-dot ok"></i>≤ 500L: <strong>${saude.saudaveis}</strong> (${pOk.toFixed(1).replace(".", ",")}%)</span>
+      <span><i class="hm-dot warn"></i>501–800L: <strong>${saude.atencao}</strong> (${pAt.toFixed(1).replace(".", ",")}%)</span>
+      <span><i class="hm-dot danger"></i>&gt; 800L: <strong>${saude.acimaTeto}</strong> (${pEx.toFixed(1).replace(".", ",")}%)</span>
+    `;
+
+    if (acimaWrapEl) {
+      const listaAcima = ARQUIVOS.filter(a => a.lines > 800).sort((a, b) => b.lines - a.lines);
+      if (listaAcima.length) {
+        acimaWrapEl.innerHTML = `
+          <details class="did-accordion" style="margin-top:12px;">
+            <summary class="did-accordion-sum">
+              <span>Ver ${listaAcima.length} arquivos acima de 800 linhas (candidatos a fatiar)</span>
+              <span class="did-accordion-hint">Expandir</span>
+            </summary>
+            <div class="did-accordion-body">
+              <div class="oversized-list">
+                ${listaAcima.map(a => `
+                  <button class="dep-btn" type="button" data-jump-oversized="${escaparHtml(a.id)}">
+                    <span class="dep-name">${escaparHtml(a.file)} <small style="color:var(--subtle);">(${escaparHtml(a.mod)})</small></span>
+                    <span class="dep-right" style="color:var(--danger);">${a.lines}L</span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </details>
+        `;
+        acimaWrapEl.querySelectorAll("[data-jump-oversized]").forEach(btn => {
+          btn.onclick = () => {
+            const alvo = arqMap.get(btn.dataset.jumpOversized);
+            if (!alvo) return;
+            entrarNoModulo(alvo.mod, alvo.id);
+            stageShell.scrollIntoView({ behavior: "smooth", block: "center" });
+          };
+        });
+      }
+    }
+  }
+
   // Inicialização
   atualizarChrome();
+  renderizarQuadroGeral();
   redimensionar();
   enquadrarAtual(true);
 })();
