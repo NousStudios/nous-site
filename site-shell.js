@@ -319,6 +319,61 @@
       nextId: 'btnTutorialNext',
     });
   }
+  // Lightbox em tela cheia para as imagens dos jogos (.work-feature img)
+  const gameImages = document.querySelectorAll('.work-feature img');
+  if (gameImages.length) {
+    const lightbox = document.createElement('div');
+    lightbox.className = 'img-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightbox.innerHTML = `<button class="img-lightbox-close" type="button" aria-label="Fechar imagem">×</button>
+      <img class="img-lightbox-img" src="" alt="" />
+      <p class="img-lightbox-caption"></p>`;
+    document.body.appendChild(lightbox);
+
+    const lbImg = lightbox.querySelector('.img-lightbox-img');
+    const lbCaption = lightbox.querySelector('.img-lightbox-caption');
+    const lbClose = lightbox.querySelector('.img-lightbox-close');
+
+    function closeLightbox() {
+      lightbox.classList.remove('is-open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    function openLightbox(src, alt) {
+      lbImg.src = src;
+      lbImg.alt = alt || '';
+      lbCaption.textContent = alt || '';
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    gameImages.forEach((img) => {
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.addEventListener('click', () => openLightbox(img.currentSrc || img.src, img.alt));
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openLightbox(img.currentSrc || img.src, img.alt);
+        }
+      });
+    });
+
+    lbClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+        closeLightbox();
+      }
+    });
+  }
+
   // Frases rotativas da tela inicial (12s, sem redundâncias, alinhadas ao LoginView)
   const rotatingEl = document.getElementById('rotatingThesis');
   if (rotatingEl) {
