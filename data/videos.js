@@ -34,4 +34,7 @@ window.NOUS_VIDEOS = {
     { ep: 21, titulo: 'Ei, OCULTISTA! este video te INTERESSA #21', youtubeId: 'SgoseQeWht0' },
     { ep: 22, titulo: 'Ei, VOCÊ! este ÚLTIMO video te INTERESSA #22', youtubeId: 'JHXGG65aWDQ' },
   ],
+  tutoriais: [
+    { ep: 1, titulo: 'O fim dos políticos?', youtubeId: 'rVk6Faii-Pw' },
+  ],
 };

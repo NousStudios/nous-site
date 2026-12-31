@@ -229,9 +229,8 @@
       .catch(() => {});
   }
 
-  // Vídeo manifesto e série de 22 episódios em obra.html (chaves reais de data/videos.js)
+  // Vídeo manifesto e séries verticais em obra.html (chaves reais de data/videos.js)
   const mainVideoBox = document.getElementById('mainVideoBox');
-  const reelBox = document.getElementById('reelBox');
   if (mainVideoBox && window.NOUS_VIDEOS && window.NOUS_VIDEOS.principal) {
     const p = window.NOUS_VIDEOS.principal;
     const id = p.youtubeId;
@@ -239,26 +238,66 @@
       mainVideoBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${p.titulo || 'Manifesto Nous'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     }
   }
-  if (reelBox && window.NOUS_VIDEOS && Array.isArray(window.NOUS_VIDEOS.reels) && window.NOUS_VIDEOS.reels.length) {
-    const reels = window.NOUS_VIDEOS.reels;
+
+  function initReelCarousel({ items, boxId, titleId, counterId, prevId, nextId }) {
+    const box = document.getElementById(boxId);
+    if (!box || !Array.isArray(items) || !items.length) return;
     let idx = 0;
-    const titleEl = document.getElementById('reelTitleOriginal');
-    const counterEl = document.getElementById('reelCounter');
-    const prevBtn = document.getElementById('btnReelPrev');
-    const nextBtn = document.getElementById('btnReelNext');
-    function renderReel() {
-      const item = reels[idx];
+    const titleEl = document.getElementById(titleId);
+    const counterEl = document.getElementById(counterId);
+    const prevBtn = document.getElementById(prevId);
+    const nextBtn = document.getElementById(nextId);
+    const hasMultiple = items.length > 1;
+
+    function render() {
+      const item = items[idx];
       const vid = item.youtubeId || '';
       const ttl = item.titulo || '';
       if (vid) {
-        reelBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${ttl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${ttl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
       }
       if (titleEl) titleEl.textContent = ttl;
-      if (counterEl) counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(reels.length).padStart(2, '0')}`;
+      if (counterEl) {
+        counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+      }
+      if (prevBtn) prevBtn.disabled = !hasMultiple;
+      if (nextBtn) nextBtn.disabled = !hasMultiple;
     }
-    if (prevBtn) prevBtn.addEventListener('click', () => { idx = (idx - 1 + reels.length) % reels.length; renderReel(); });
-    if (nextBtn) nextBtn.addEventListener('click', () => { idx = (idx + 1) % reels.length; renderReel(); });
-    renderReel();
+
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        if (!hasMultiple) return;
+        idx = (idx - 1 + items.length) % items.length;
+        render();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        if (!hasMultiple) return;
+        idx = (idx + 1) % items.length;
+        render();
+      });
+    }
+    render();
+  }
+
+  if (window.NOUS_VIDEOS) {
+    initReelCarousel({
+      items: window.NOUS_VIDEOS.reels,
+      boxId: 'reelBox',
+      titleId: 'reelTitleOriginal',
+      counterId: 'reelCounter',
+      prevId: 'btnReelPrev',
+      nextId: 'btnReelNext',
+    });
+    initReelCarousel({
+      items: window.NOUS_VIDEOS.tutoriais,
+      boxId: 'tutorialBox',
+      titleId: 'tutorialTitleOriginal',
+      counterId: 'tutorialCounter',
+      prevId: 'btnTutorialPrev',
+      nextId: 'btnTutorialNext',
+    });
   }
   // Frases rotativas da tela inicial (12s, sem redundâncias, alinhadas ao LoginView)
   const rotatingEl = document.getElementById('rotatingThesis');
