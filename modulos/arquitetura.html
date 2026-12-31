@@ -42,7 +42,7 @@
     <section class="mod-section">
       <div class="container">
         <h2>Fundamentos técnicos em produção</h2>
-        <p class="mod-section-sub"><strong>311.416 linhas</strong> de código Dart em <strong>1.020 arquivos</strong>, <strong>63 tabelas SQLite</strong>, <strong>42 rotas REST e WebSocket</strong> e <strong>93 arquivos de teste</strong> (575 casos) validando integridade financeira, rede, responsividade e segurança. <a href="../mapa.html" style="color: var(--text); text-decoration: underline;">Explorar no Mapa Arquitetural →</a></p>
+        <p class="mod-section-sub"><strong>296.145 linhas</strong> de código Dart em <strong>1.022 arquivos</strong>, <strong>63 tabelas SQLite</strong>, <strong>42 rotas REST e WebSocket</strong> e <strong>94 arquivos de teste</strong> (582 casos) validando isolamento por CPF, integridade financeira, rede, responsividade e segurança. <a href="../mapa.html" style="color: var(--text); text-decoration: underline;">Explorar no Mapa Arquitetural →</a></p>
 
         <div class="mod-features mod-features--2col">
           <article class="mod-feature">
@@ -58,8 +58,8 @@
             <p>Fotos, áudios e PDFs ausentes em um aparelho são recuperados automaticamente do servidor local quando o usuário abre a tela correspondente.</p>
           </article>
           <article class="mod-feature">
-            <h3>Assinaturas Ed25519 e Backup Único</h3>
-            <p>Atestos de identidade assinados criptograficamente, validação de sandbox contra Path Traversal no servidor HTTP e backup/restauração completos em um único arquivo JSON.</p>
+            <h3>Autenticação HTTP Ed25519 e Isolamento por CPF</h3>
+            <p>Cada conta acessa somente seus próprios dados (carrinho, timeline privada, chat, filas offline e preferências). Requisições HTTP locais usam assinatura Ed25519 com proteção anti-replay, visão pública controlada no WebSocket pré-identificação e backup/restauração em um único JSON.</p>
           </article>
         </div>
       </div>
