@@ -229,14 +229,36 @@
       .catch(() => {});
   }
 
+  // Player leve do YouTube (capa limpa em P&B; carrega o iframe só ao clicar)
+  function mountYoutubeLite(container, youtubeId, title) {
+    if (!container || !youtubeId) return;
+    const safeTitle = String(title || 'Vídeo Nous Studios').replace(/"/g, '&quot;');
+    const thumbUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+    container.innerHTML = `<button class="yt-lite" type="button" aria-label="Reproduzir: ${safeTitle}">
+      <img class="yt-lite-thumb" src="${thumbUrl}" alt="${safeTitle}" loading="lazy" />
+      <span class="yt-lite-scrim" aria-hidden="true"></span>
+      <span class="yt-lite-play" aria-hidden="true"></span>
+    </button>`;
+    const btn = container.querySelector('.yt-lite');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        const params = new URLSearchParams({
+          autoplay: '1',
+          rel: '0',
+          playsinline: '1',
+          modestbranding: '1',
+          iv_load_policy: '3',
+        });
+        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${youtubeId}?${params.toString()}" title="${safeTitle}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      });
+    }
+  }
+
   // Vídeo manifesto e séries verticais em obra.html (chaves reais de data/videos.js)
   const mainVideoBox = document.getElementById('mainVideoBox');
   if (mainVideoBox && window.NOUS_VIDEOS && window.NOUS_VIDEOS.principal) {
     const p = window.NOUS_VIDEOS.principal;
-    const id = p.youtubeId;
-    if (id) {
-      mainVideoBox.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0" title="${p.titulo || 'Manifesto Nous'}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-    }
+    mountYoutubeLite(mainVideoBox, p.youtubeId, p.titulo || 'Manifesto Nous');
   }
 
   function initReelCarousel({ items, boxId, titleId, counterId, prevId, nextId }) {
@@ -253,9 +275,7 @@
       const item = items[idx];
       const vid = item.youtubeId || '';
       const ttl = item.titulo || '';
-      if (vid) {
-        box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${ttl}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-      }
+      mountYoutubeLite(box, vid, ttl);
       if (titleEl) titleEl.textContent = ttl;
       if (counterEl) {
         counterEl.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
